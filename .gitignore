@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.env
+*.log
+
+.env.*
+!.env.example
+*.zip
+*.egg-info/
+build/
+dist/

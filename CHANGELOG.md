@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 - 2026-12-08
+
+- Initial MIT-licensed source release.
+- MCP tools for supply/demand, fuel mix, catalog discovery, report queries and configuration status.
+- Stdio and localhost Streamable HTTP transports.
+- Provenance, short-lived bounded cache, response limit and explicit errors.
+- Seven automated tests plus a real MCP stdio protocol smoke test.
+- Both dashboard feeds returned HTTP 200 during initial development verification.
+- Authenticated ERCOT report requests remain unverified without credentials.

@@ -1,0 +1,98 @@
+# SP33D ERCOT MCP
+
+Connect an MCP-compatible AI assistant to ERCOT supply/demand, generation fuel mix, and the authenticated public-report catalog. An independent open-source project by SP33D. Not affiliated with or endorsed by ERCOT.
+
+Licensed under the MIT License. See [LICENSE](LICENSE). The license covers this project's code, not ERCOT data or third-party dependencies. ERCOT data access and use remain subject to ERCOT terms.
+
+## What is included
+
+| Tool | Data | Credentials |
+| --- | --- | --- |
+| get_supply_demand | Raw dashboard supply, demand and forecasts | None |
+| get_fuel_mix | Raw dashboard generation mix | None |
+| list_public_reports | Official catalog with artifact links | ERCOT key and ID token |
+| get_public_report | One filtered page from a catalog endpoint | ERCOT key and ID token |
+| ercot_connection_status | Local configuration status | None |
+
+Responses preserve upstream JSON, source URL, fetch timestamp and cache state. Fetch time is not measurement time. Source timestamps must be checked before calling values current. Dashboard JSON is a website feed and may change independently of the documented Public API. The server does not silently substitute sample or stale data on failures.
+
+## Windows setup
+
+Install Python 3.12 or newer. Extract this folder somewhere permanent, for example `C:\SP33D\ercot-mcp`. In PowerShell:
+
+```powershell
+cd C:\SP33D\ercot-mcp
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe tests\protocol_smoke.py
+```
+
+A local MCP client that supports stdio can launch this configuration (replace paths with your actual extraction path):
+
+```json
+{
+  "mcpServers": {
+    "ercot": {
+      "command": "C:\\SP33D\\ercot-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\SP33D\\ercot-mcp\\server.py"]
+    }
+  }
+}
+```
+
+Restart that client after saving its configuration. A stdio server waits for protocol messages; running it alone does not show a dashboard.
+
+## Linux/macOS setup
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python tests/protocol_smoke.py
+```
+
+Use the absolute `.venv/bin/python` and `server.py` paths in your client's equivalent MCP config.
+
+## Optional detailed report access
+
+Register at https://developer.ercot.com and follow ERCOT's authentication instructions. Set `ERCOT_SUBSCRIPTION_KEY` and `ERCOT_ID_TOKEN` in the server process environment or your local MCP client's secret configuration. Do not paste them into chat or commit them. A client's environment may differ from your terminal. ID tokens expire; this release requires replacing them manually. It does not store passwords or automatically renew tokens.
+
+First call `list_public_reports`, then pass a returned product/artifact path to `get_public_report`. Example from ERCOT documentation: `np3-233-cd/hourly_res_outage_cap`. Use API Explorer for that endpoint's filter names. Query one page at a time using `page` and `size`; retain upstream pagination metadata. Prices, outages and forecast availability depend on the catalog and your access. No hardcoded price endpoint is claimed verified here.
+
+## Local HTTP option
+
+```sh
+python server.py --transport streamable-http
+```
+
+Listens on `http://127.0.0.1:8000/mcp`. This is local only. Connecting ChatGPT from another device requires an accessible HTTPS deployment with authentication; that deployment and ChatGPT connector installation have not been performed. Do not expose this unauthenticated local service directly to the internet.
+
+## Prompts to try
+
+- Show ERCOT supply and demand, cite the measurement timestamps and source URL, and explain the next forecast peak.
+- Show generation by fuel from ERCOT. Keep source units and check the data date.
+- Find the catalog report for settlement-point prices, then retrieve the first page using its documented filters.
+- Assess conditions for a mining load, stating what the available data can and cannot establish. Do not issue dispatch instructions.
+
+## Scope and limitations
+
+Read-only data retrieval. No power control, trades, dispatch, automated curtailment, subscriptions, background schedules or billing calculations. No private interconnection records. A grid-data connector alone cannot establish a site's approved capacity or eligibility.
+
+Network requests have a 20-second timeout, no automatic retries, no redirects, an 8 MB decoded response limit, a 60-second cache and a 32-entry cache bound. Paths are restricted to ERCOT catalog components to prevent arbitrary URL fetches. Errors fail explicitly. Cache is process-local and is not a historical database.
+
+## Sources
+
+- ERCOT public API overview: https://www.ercot.com/services/mdt/data-portal
+- ERCOT API headers and report example: https://developer.ercot.com/applications/pubapi/user-guide/using-api/
+- ERCOT API Explorer: https://apiexplorer.ercot.com
+- Dashboard interpretation: https://www.ercot.com/gridmktinfo/dashboards/supplyanddemand
+- Supply/demand feed: https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json
+- Fuel mix feed: https://www.ercot.com/api/1/services/read/dashboards/fuel-mix.json
+- MCP: https://modelcontextprotocol.io/docs/develop/build-server
+
+Dashboard demand excludes energy storage charging per ERCOT's description. Preserve this distinction when analyzing total grid load.
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and changes, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes.

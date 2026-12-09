@@ -5,7 +5,7 @@ import os
 import re
 import time
 from datetime import datetime, timezone
-from typing import Literal
+from pathlib import Path
 
 import httpx
 from mcp.server.fastmcp import FastMCP
@@ -14,6 +14,14 @@ DASHBOARDS = {
     'supply-demand': 'https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json',
     'fuel-mix': 'https://www.ercot.com/api/1/services/read/dashboards/fuel-mix.json',
 }
+PACK = Path(__file__).resolve().parent / 'big_dawg_pack'
+CATALOG = json.loads((PACK / 'emil_catalog.json').read_text())
+# Feed paths discovered in ERCOT's own dashboard page, then checked live.
+for _name in ['daily-prc','generation-outages','energy-storage-resources',
+              'combine-wind-solar','system-wide-demand','ancillary-services','dc-tie-flows',
+              'weather-forecast','system-wide-prices']:
+    DASHBOARDS[_name] = f'https://www.ercot.com/api/1/services/read/dashboards/{_name}.json'
+
 REPORT_BASE = 'https://api.ercot.com/api/public-reports'
 MAX_BYTES = 8_000_000
 TTL = 60
@@ -125,6 +133,63 @@ def ercot_connection_status() -> dict:
             'credential_validation': 'Not performed by this tool',
             'developer_portal': 'https://developer.ercot.com',
             'scope': 'Read-only public data; no dispatch, trading or equipment control'}
+
+
+@mcp.tool()
+def search_data_catalog(query: str = '', offset: int = 0, limit: int = 25) -> dict:
+    """BIG DAWG PACK: search the saved public-audience ERCOT EMIL metadata.
+
+    Catalog discovery does not establish file availability or permission to use
+    restricted products. No restricted report contents are bundled.
+    """
+    if not 0 <= offset <= 10000 or not 1 <= limit <= 100:
+        raise ValueError('offset must be 0..10000 and limit 1..100')
+    if len(query)>256: raise ValueError('Query too long')
+    terms=query.casefold().split()
+    rows=[r for r in CATALOG if all(t in json.dumps(r).casefold() for t in terms)]
+    return {'total':len(rows),'offset':offset,'results':rows[offset:offset+limit],
+            'source_url':'https://www.ercot.com/mp/data-products',
+            'snapshot_note':'Saved discovery snapshot; consult current ERCOT product page for access and revisions.'}
+
+
+@mcp.tool()
+def list_dashboard_feeds() -> dict:
+    """List website dashboard feeds and the saved live verification results."""
+    return {'feeds':DASHBOARDS,'verification':json.loads((PACK/'verification.json').read_text()),
+            'note':'A successful JSON fetch does not prove measurement freshness. Website schemas may change.'}
+
+
+@mcp.tool()
+async def get_dashboard(feed: str) -> dict:
+    """Fetch a named, allowlisted ERCOT website feed, preserving raw JSON and source timestamps."""
+    if feed not in DASHBOARDS: raise ValueError('Unknown feed; call list_dashboard_feeds')
+    return await client.fetch(DASHBOARDS[feed])
+
+
+@mcp.tool()
+async def list_report_files(report_type_id: int, limit: int = 25) -> dict:
+    """Discover current public files for a public-classified catalog report type.
+
+    Returns download URLs, dates and file metadata; does not parse XLSX/ZIP files.
+    Some publicly listed reports still require portal credentials or have no files.
+    """
+    if not 1<=limit<=100:raise ValueError('limit must be 1..100')
+    allowed={str(r['report_type_id']) for r in CATALOG if r.get('classification')=='Public'}
+    if str(report_type_id) not in allowed:raise ValueError('Report type must be public-classified in the saved catalog')
+    url=f'https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId={report_type_id}'
+    result=await client.fetch(url)
+    try: documents=result['data']['ListDocsByRptTypeRes']['DocumentList'] or []
+    except (KeyError,TypeError):raise ValueError('Unexpected ERCOT file-list schema') from None
+    files=[]
+    for item in documents:
+        d=item.get('Document',{})
+        ident=str(d.get('DocID',''))
+        if d.get('SecurityStatus')!='P' or not ident.isdigit():continue
+        files.append({k:d.get(k) for k in ['DocID','FriendlyName','PublishDate','Extension','ContentSize','ReportTypeID']})
+        files[-1]['download_url']=f'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId={ident}'
+    files.sort(key=lambda x:x.get('PublishDate') or '',reverse=True)
+    return {**result,'data':{'total_public_files':len(files),'files':files[:limit]},
+            'note':'Download links only; returned file contents have not been fetched or parsed by this tool.'}
 
 
 if __name__ == '__main__':

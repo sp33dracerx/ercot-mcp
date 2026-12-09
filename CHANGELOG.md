@@ -2,11 +2,10 @@
 
 ## 0.2.0 - 2026-12-08
 
-- BIG DAWG PACK, Andrew R Challenge Edition, with 425 public-audience EMIL metadata entries.
+- BIG DAWG PACK, with 425 public-audience EMIL metadata entries.
 - Eleven working dashboard feeds and a saved verification ledger; failed locational-map feed excluded.
 - Four new MCP tools for catalog search, dashboard discovery/retrieval and public file discovery.
 - OSINT source map, refresh script and five additional tests.
-- No contribution, authorship or endorsement by Andrew R is claimed.
 
 ## 0.1.0 - 2026-12-08
 

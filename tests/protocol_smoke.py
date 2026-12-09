@@ -1,0 +1,21 @@
+"""Real MCP stdio handshake, tool discovery and tool call, no upstream needed."""
+import asyncio
+import sys
+from pathlib import Path
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+async def main():
+    script = Path(__file__).resolve().parents[1] / 'server.py'
+    async with stdio_client(StdioServerParameters(command=sys.executable, args=[str(script)])) as (reader, writer):
+        async with ClientSession(reader, writer) as session:
+            await session.initialize()
+            names = {t.name for t in (await session.list_tools()).tools}
+            assert names == {'get_supply_demand', 'get_fuel_mix', 'list_public_reports', 'get_public_report', 'ercot_connection_status'}, names
+            result = await session.call_tool('ercot_connection_status', {})
+            assert not result.isError, result
+            bad = await session.call_tool('get_public_report', {'report_path': '../secret'})
+            assert bad.isError, bad
+            print('PASS: MCP initialize, five tools discovered, status call, invalid-path tool error.')
+
+asyncio.run(main())

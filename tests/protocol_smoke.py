@@ -11,11 +11,11 @@ async def main():
         async with ClientSession(reader, writer) as session:
             await session.initialize()
             names = {t.name for t in (await session.list_tools()).tools}
-            assert names == {'get_supply_demand', 'get_fuel_mix', 'list_public_reports', 'get_public_report', 'ercot_connection_status'}, names
+            assert names == {'get_supply_demand', 'get_fuel_mix', 'list_public_reports', 'get_public_report', 'ercot_connection_status', 'search_data_catalog', 'list_dashboard_feeds', 'get_dashboard', 'list_report_files'}, names
             result = await session.call_tool('ercot_connection_status', {})
             assert not result.isError, result
             bad = await session.call_tool('get_public_report', {'report_path': '../secret'})
             assert bad.isError, bad
-            print('PASS: MCP initialize, five tools discovered, status call, invalid-path tool error.')
+            print('PASS: MCP initialize, nine tools discovered, status call, invalid-path tool error.')
 
 asyncio.run(main())

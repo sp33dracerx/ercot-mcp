@@ -4,9 +4,9 @@ Connect an MCP-compatible AI assistant to ERCOT supply/demand, generation fuel m
 
 Licensed under the MIT License. See [LICENSE](LICENSE). The license covers this project's code, not ERCOT data or third-party dependencies. ERCOT data access and use remain subject to ERCOT terms.
 
-## BIG DAWG PACK · Andrew R Challenge Edition
+## BIG DAWG PACK
 
-[Explore the pack](big_dawg_pack/README.md): 425 public-audience ERCOT product metadata entries, eleven verified dashboard feeds, searchable catalog tools, public report-file discovery, source checks and a broader OSINT research map. Named for Andrew R’s public challenge; no authorship or endorsement implied. This is expanded documented coverage, not a claim to possess every ERCOT dataset.
+[Explore the pack](big_dawg_pack/README.md): 425 public-audience ERCOT product metadata entries, eleven verified dashboard feeds, searchable catalog tools, public report-file discovery, source checks and a broader OSINT research map. This is expanded documented coverage, not a claim to possess every ERCOT dataset.
 
 New tools: `search_data_catalog`, `list_dashboard_feeds`, `get_dashboard`, `list_report_files`. Keep the `big_dawg_pack` folder beside `server.py` when installing.
 

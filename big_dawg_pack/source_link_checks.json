@@ -1,0 +1,203 @@
+{
+  "checked_at_utc": "2026-12-09T03:52:01.751819+00:00",
+  "checks": [
+    {
+      "url": "https://developer.ercot.com/applications/pubapi/user-guide/using-api/",
+      "http_status": 200,
+      "final_url": "https://developer.ercot.com/applications/pubapi/user-guide/using-api/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://github.com/sp33dracerx/ercot-queue-explorer",
+      "http_status": 200,
+      "final_url": "https://github.com/sp33dracerx/ercot-queue-explorer",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://interchange.puc.texas.gov/",
+      "http_status": 200,
+      "final_url": "https://interchange.puc.texas.gov/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "http_status": 200,
+      "final_url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.eia.gov/electricity/data/eia860/",
+      "http_status": 200,
+      "final_url": "https://www.eia.gov/electricity/data/eia860/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.eia.gov/electricity/data/eia860m/",
+      "http_status": 200,
+      "final_url": "https://www.eia.gov/electricity/data/eia860m/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.eia.gov/electricity/data/eia923/",
+      "http_status": 200,
+      "final_url": "https://www.eia.gov/electricity/data/eia923/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.eia.gov/opendata/",
+      "http_status": 200,
+      "final_url": "https://www.eia.gov/opendata/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/committees/tac/llwg",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/committees/tac/llwg",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/gridinfo/csc/index",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/gridinfo/csc/index",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/gridinfo/generation",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/gridinfo/generation",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/gridinfo/load",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/gridinfo/load",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/gridinfo/load/load_hist",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/gridinfo/load/load_hist",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/gridinfo/planning",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/gridinfo/planning",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/gridinfo/resource",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/gridinfo/resource",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/gridinfo/transmission",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/gridinfo/transmission",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/gridmktinfo/dashboards",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/gridmktinfo/dashboards",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/mktinfo",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/mktinfo",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/mktrules",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/mktrules",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/mp/data-products",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/mp/data-products",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/mp/data-products/data-product-details?id=pg7-201-er",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/mp/data-products/data-product-details?id=pg7-201-er",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/services/comm/mkt_notices",
+      "http_status": 404,
+      "final_url": "https://www.ercot.com/services/comm/mkt_notices",
+      "verification_scope": "HTTP reachability only; not a full content audit",
+      "superseded_by": "https://www.ercot.com/services/comm/archives"
+    },
+    {
+      "url": "https://www.ercot.com/services/mdt/data-portal",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/services/mdt/data-portal",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/services/rq/large-load-integration",
+      "http_status": 200,
+      "final_url": "https://www.ercot.com/services/rq/large-load-integration",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ferc.gov/general-information-0/electric-industry-forms",
+      "http_status": 200,
+      "final_url": "https://www.ferc.gov/general-information-0/electric-industry-forms",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ferc.gov/power-sales-and-markets/electric-quarterly-reports-eqr",
+      "http_status": 200,
+      "final_url": "https://www.ferc.gov/power-sales-and-markets/electric-quarterly-reports-eqr",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ncei.noaa.gov/",
+      "http_status": 200,
+      "final_url": "https://www.ncei.noaa.gov/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.puc.texas.gov/",
+      "http_status": 200,
+      "final_url": "https://www.puc.texas.gov/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.sec.gov/edgar/search/",
+      "http_status": 200,
+      "final_url": "https://www.sec.gov/edgar/search/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.tceq.texas.gov/",
+      "http_status": 200,
+      "final_url": "https://www.tceq.texas.gov/",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.weather.gov/documentation/services-web-api",
+      "http_status": 200,
+      "final_url": "https://www.weather.gov/documentation/services-web-api",
+      "verification_scope": "HTTP reachability only; not a full content audit"
+    },
+    {
+      "url": "https://www.ercot.com/services/comm/archives",
+      "http_status": 302,
+      "verification_scope": "HTTP reachability only"
+    }
+  ]
+}

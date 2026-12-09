@@ -1,0 +1,106 @@
+{
+  "emil": {
+    "source_url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
+    "records": 5916,
+    "sha256": "c817a8d2978058f8dbe768114b2461d2cce9a729247d3ba629995f7f4437df2f",
+    "retrieved_at_utc": "2026-12-09T03:49:16.135972+00:00",
+    "public_audience_records_retained": 425,
+    "snapshot_file": "emil_catalog.json",
+    "hash_note": "sha256 identifies the original full public website index response, before retaining public-audience metadata only."
+  },
+  "dashboards": [
+    {
+      "name": "supply-demand",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 80021,
+      "verified_at_utc": "2026-12-09T03:48:55.038416+00:00"
+    },
+    {
+      "name": "daily-prc",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/daily-prc.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 871402,
+      "verified_at_utc": "2026-12-09T03:48:56.949673+00:00"
+    },
+    {
+      "name": "lmpContourMap",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/lmpContourMap.json",
+      "error": "HTTPStatusError"
+    },
+    {
+      "name": "generation-outages",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/generation-outages.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 509890,
+      "verified_at_utc": "2026-12-09T03:49:00.992020+00:00"
+    },
+    {
+      "name": "fuel-mix",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/fuel-mix.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 208894,
+      "verified_at_utc": "2026-12-09T03:49:03.026720+00:00"
+    },
+    {
+      "name": "energy-storage-resources",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/energy-storage-resources.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 103305,
+      "verified_at_utc": "2026-12-09T03:49:04.983326+00:00"
+    },
+    {
+      "name": "combine-wind-solar",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/combine-wind-solar.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 17207,
+      "verified_at_utc": "2026-12-09T03:49:06.812290+00:00"
+    },
+    {
+      "name": "system-wide-demand",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/system-wide-demand.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 15027,
+      "verified_at_utc": "2026-12-09T03:49:08.692215+00:00"
+    },
+    {
+      "name": "ancillary-services",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/ancillary-services.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 216608,
+      "verified_at_utc": "2026-12-09T03:49:10.685396+00:00"
+    },
+    {
+      "name": "dc-tie-flows",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/dc-tie-flows.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 21959,
+      "verified_at_utc": "2026-12-09T03:49:12.274721+00:00"
+    },
+    {
+      "name": "weather-forecast",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/weather-forecast.json",
+      "http_status": 200,
+      "json_type": "list",
+      "bytes": 2123,
+      "verified_at_utc": "2026-12-09T03:49:14.480352+00:00"
+    },
+    {
+      "name": "system-wide-prices",
+      "url": "https://www.ercot.com/api/1/services/read/dashboards/system-wide-prices.json",
+      "http_status": 200,
+      "json_type": "dict",
+      "bytes": 37261,
+      "verified_at_utc": "2026-12-09T03:49:16.118069+00:00"
+    }
+  ]
+}

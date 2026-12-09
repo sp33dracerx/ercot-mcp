@@ -1,8 +1,6 @@
 # BIG DAWG PACK
 
-## Andrew R Challenge Edition
-
-Named in response to Andrew R (@andrew_r)'s public "big dawg" challenge about data coverage. Andrew did not author this pack and no endorsement, contribution or affiliation is implied. Research and implementation: SP33D / George Pate. This is a constructive coverage expansion, not a profile or investigation of a person.
+A public-data coverage expansion for ERCOT dashboards and report discovery.
 
 ## What is actually included
 

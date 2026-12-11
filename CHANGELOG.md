@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - 2026-12-11
+
+- Add bounded public NP6-905-CD settlement-price CSV/ZIP retrieval.
+- Validate public catalog membership, file/schema/row limits and provenance.
+- Preserve source delivery fields and negative price strings without conversion.
+- Add parser and access-boundary tests; MCP interface now exposes ten tools.
+
 ## 0.2.0 - 2026-12-08
 
 - BIG DAWG PACK, with 425 public-audience EMIL metadata entries.

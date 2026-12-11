@@ -10,6 +10,14 @@ Licensed under the MIT License. See [LICENSE](LICENSE). The license covers this 
 
 New tools: `search_data_catalog`, `list_dashboard_feeds`, `get_dashboard`, `list_report_files`. Keep the `big_dawg_pack` folder beside `server.py` when installing.
 
+## Public settlement-price file reader
+
+`get_settlement_point_prices(doc_id="", limit=100)` reads the latest public CSV variant of report NP6-905-CD (type 12301). It checks the public catalog first, downloads only a listed DocID, then validates plain UTF-8 CSV or a ZIP containing one CSV. An explicit ID must appear among the 100 newest public entries. No API credentials are needed.
+
+The response includes source/catalog URLs, retrieval and publication times, SHA-256, archive member, total/returned row counts and a truncation flag. All delivery fields, point metadata and price strings are preserved, including negative prices. DeliveryHour, DeliveryInterval and DSTFlag remain source values; they are not inferred UTC times. Consult ERCOT's specification for price units. No trading, dispatch or monetary calculations are performed.
+
+Limits: 2 MB downloaded, 8 MB decompressed, one non-encrypted stored/deflated CSV member, 50,000 validated rows, at most 1,000 returned rows, exact seven-column schema and bounded fields. Unsafe member paths, arbitrary URLs, nonpublic/unlisted IDs, unsupported formats, malformed rows and schema drift fail explicitly. It is not a general ZIP/XLSX/XML parser. Keep `price_report.py` beside `server.py` when installing.
+
 ## What is included
 
 | Tool | Data | Credentials |
@@ -19,6 +27,11 @@ New tools: `search_data_catalog`, `list_dashboard_feeds`, `get_dashboard`, `list
 | list_public_reports | Official catalog with artifact links | ERCOT key and ID token |
 | get_public_report | One filtered page from a catalog endpoint | ERCOT key and ID token |
 | ercot_connection_status | Local configuration status | None |
+| search_data_catalog | Saved public-audience EMIL metadata | None |
+| list_dashboard_feeds | Allowlisted feed URLs and verification ledger | None |
+| get_dashboard | One allowlisted raw dashboard feed | None |
+| list_report_files | Public-classified report file links and metadata | None |
+| get_settlement_point_prices | Bounded NP6-905-CD CSV/ZIP price rows | None |
 
 Responses preserve upstream JSON, source URL, fetch timestamp and cache state. Fetch time is not measurement time. Source timestamps must be checked before calling values current. Dashboard JSON is a website feed and may change independently of the documented Public API. The server does not silently substitute sample or stale data on failures.
 
@@ -102,3 +115,5 @@ Dashboard demand excludes energy storage charging per ERCOT's description. Prese
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and changes, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes.
+
+Optional live validation (performs two public network reads): `python tests/live_price_smoke.py`. Use `--evidence /path/to/evidence.json` to save provenance and counts. This is separate from mocked unit tests.

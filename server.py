@@ -4,11 +4,13 @@ import json
 import os
 import re
 import time
+import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
 from mcp.server.fastmcp import FastMCP
+from price_report import MAX_DOWNLOAD, parse_prices
 
 DASHBOARDS = {
     'supply-demand': 'https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json',
@@ -190,6 +192,52 @@ async def list_report_files(report_type_id: int, limit: int = 25) -> dict:
     files.sort(key=lambda x:x.get('PublishDate') or '',reverse=True)
     return {**result,'data':{'total_public_files':len(files),'files':files[:limit]},
             'note':'Download links only; returned file contents have not been fetched or parsed by this tool.'}
+
+
+@mcp.tool()
+async def get_settlement_point_prices(doc_id: str = '', limit: int = 100) -> dict:
+    """Read bounded public NP6-905-CD CSV/ZIP price rows, without API keys.
+
+    By default select the latest CSV among the 100 newest public file entries.
+    An explicit DocID must be in that same recent, public listing. Values remain
+    strings; delivery hour/interval/DST are not converted to inferred UTC times.
+    This is source retrieval, not trading or dispatch advice.
+    """
+    if isinstance(limit, bool) or not 1 <= limit <= 1000:
+        raise ValueError('limit must be 1..1000')
+    if doc_id and (not doc_id.isascii() or not doc_id.isdigit()):
+        raise ValueError('doc_id must be numeric; arbitrary URLs are not accepted')
+    listing = await list_report_files(12301, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '12301'
+                  and str(f.get('FriendlyName', '')).lower().endswith('_csv')
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public CSV price file')
+    document = candidates[0]
+    # Construct from validated catalog ID rather than accepting a URL argument.
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    content.extend(chunk)
+                    if len(content) > MAX_DOWNLOAD:
+                        raise ValueError('Price download exceeds 2 MB')
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT price download HTTP {exc.response.status_code}; no price data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT price file; no price data returned') from None
+    parsed = parse_prices(bytes(content), limit)
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'retrieved_at_utc': datetime.now(timezone.utc).isoformat(),
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(),
+            'interpretation': 'Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.',
+            'data': parsed}
 
 
 if __name__ == '__main__':

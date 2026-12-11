@@ -20,7 +20,8 @@ The original full website metadata index returned 5,916 entries with a mixture o
 | EMIL public-audience metadata | Captured and searchable | Bundled snapshot |
 | Public report file catalogs | GIS live-tested; generic connector included | Anonymous where ERCOT publishes files |
 | API public-report catalog and filtered reports | Existing connector; user authentication untested | ERCOT subscription key + current ID token |
-| XLSX / ZIP / CSV report contents | File links discoverable; not parsed by MCP | Download and use a format-specific parser |
+| NP6-905-CD CSV / single-CSV ZIP contents | Bounded MCP reader, live-tested | Anonymous public catalog-listed files |
+| Other XLSX / ZIP / CSV report contents | File links discoverable; not parsed by MCP | Download and use a format-specific parser |
 | GIS workbook processing | Separate open-source Queue Explorer | See linked project |
 | Historical archives | Product-dependent | Public website or ERCOT Data Access Portal |
 | PUCT / EIA / FERC / NOAA / SEC | Research source guide only | Not connected through this server |
@@ -58,3 +59,9 @@ Contribute source links, format adapters, reproducible validation and documented
 ## License
 
 MIT covers original code and documentation. ERCOT and other providers retain their applicable data terms and third-party rights. No source provider affiliation is implied.
+
+## Settlement-price reader
+
+`get_settlement_point_prices` validates and reads public CSV/ZIP variants of NP6-905-CD. See the root README for limits and provenance. Other report formats remain unsupported.
+
+The first real MCP price retrieval is recorded in [settlement_price_verification.json](settlement_price_verification.json), including document publication time, URLs, SHA-256 and row counts. It is a bounded validation record, not a continuously current price snapshot.

@@ -1,0 +1,40 @@
+{
+  "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1309217660",
+  "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
+  "catalog_retrieved_at_utc": "2026-12-11T14:28:15.034148+00:00",
+  "catalog_cached": false,
+  "retrieved_at_utc": "2026-12-11T14:28:18.262010+00:00",
+  "published_at": "2026-12-11T08:17:02-06:00",
+  "document": {
+    "DocID": "1309217660",
+    "FriendlyName": "SPPHLZNP6905_20261211_0815_csv",
+    "PublishDate": "2026-12-11T08:17:02-06:00",
+    "Extension": "zip",
+    "ContentSize": "8665",
+    "ReportTypeID": "12301",
+    "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1309217660"
+  },
+  "sha256": "af9df82bcabe2f82342b1abadabc84e77473c07df24f234b9461452ca92263f4",
+  "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.",
+  "parsed": {
+    "columns": [
+      "DeliveryDate",
+      "DeliveryHour",
+      "DeliveryInterval",
+      "SettlementPointName",
+      "SettlementPointType",
+      "SettlementPointPrice",
+      "DSTFlag"
+    ],
+    "total_rows": 1155,
+    "returned_rows": 5,
+    "truncated": true,
+    "archive_member": "cdr.00012301.0000000000000000.20261211.081702.SPPHLZNP6905_20261211_0815.csv"
+  },
+  "validation": {
+    "method": "Real MCP stdio call against public ERCOT catalog and download; no mock transport",
+    "result": "passed",
+    "scope": "Single public NP6-905-CD CSV in ZIP; all 1155 rows validated, 5 returned",
+    "limits": "Not proof of other report formats, authenticated API validity or future schema stability"
+  }
+}

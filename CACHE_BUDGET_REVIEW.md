@@ -49,3 +49,26 @@ remain unverified without authorized credentials.
 ERCOT remains the source publisher; code licensing grants no additional rights
 to upstream data. No credentials, private reports, new accounts or paid services
 are required by this change.
+
+## Indicative offline timing, 2026-12-15
+
+Measured against main revision `7abbf268cc2a7e946e1aa38e2df7a005700c04f7` and proposal
+revision `0f1d195d7088381de93628c018a644e286b05fd1`, using Python 3.12.16.
+Five samples per condition followed warmup, with baseline/proposal order
+alternated. Only the fetch call was timed; source equality assertions ran outside
+the timing. HTTP transport replay was offline and made no upstream requests.
+
+| Condition | Main median (ms) | Proposal median (ms) |
+| --- | ---: | ---: |
+| Uncached admission | 25.512 | 37.566 |
+| Cached response | 13.280 | 13.301 |
+
+Uncached ranges were 24.491-72.985 ms for main and 30.886-131.206 ms for the proposal.
+The observed extra median admission cost was 12.054 ms. This is a small, noisy
+single-host sample, not a production latency guarantee or acceptance threshold.
+It excludes live network delay, process RSS and authenticated report shapes.
+The result does not authorize merging the policy.
+
+The replay used 488075 bytes from the official outage dashboard linked
+above, raw SHA-256 `141d7846b7f3464bb0e4d4c4d0910f1cea4071d0d6197a820233336e6905db02`.
+Exact source JSON and cached/uncached flags were preserved in every sample.

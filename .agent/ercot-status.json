@@ -1,20 +1,21 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T18:24:49.929294+00:00",
+  "checked_at": "2026-12-15T19:34:56.445352+00:00",
   "status": "partial",
-  "inspected_revision": "5605824858ff5d01787ac86ff8a060f927842dbc",
+  "inspected_revision": "4b43f086a488ec0181e5e495cd698ea138cbae12",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
-    "source_refresh_tests_and_measurement": "passed",
-    "publish": "verify final heartbeat commit bytes independently"
+    "refresh_and_test": "passed",
+    "review_capability": "published unmerged PR",
+    "publish_domain_heartbeat": "verify bytes independently after commit"
   },
   "checks": [
-    "26 Python unit tests passed",
-    "Actual stdio MCP initialize, ten-tool discovery, status and invalid-path smoke passed",
-    "Separate live stdio price smoke passed: 1155 validated rows; five returned",
-    "Official refresh_catalog.py passed: 425 public-audience entries unchanged; 11 JSON dashboards success; excluded map 404",
-    "Offline real-payload cache assessment and 33-key entry-eviction check completed",
+    "Review branch:32 Python unit tests passed, including six new budget acceptance cases",
+    "Fresh published review checkout:32 tests and actual stdio ten-tool initialize/discovery/status/error smoke passed",
+    "Separate real stdio price smoke on proposed code:1155 validated rows, five returned",
+    "Official catalog refresh completed:425 public-audience entries unchanged; eleven JSON dashboards success; excluded map404",
+    "Captured official outage-feed offline replay:33 admissions,31 retained entries,66666422 accounted bytes within67108864 budget; every result and accounting invariant preserved",
     "git diff --check passed"
   ],
   "source_freshness": {
@@ -24,25 +25,25 @@
       "public_audience_records_retained": 425,
       "sha256": "c817a8d2978058f8dbe768114b2461d2cce9a729247d3ba629995f7f4437df2f",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-15T18:23:40.813621+00:00"
+      "retrieved_at_utc": "2026-12-15T19:29:26.254664+00:00"
     },
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310847212",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310863349",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-15T18:23:37.076957+00:00",
+      "catalog_retrieved_at_utc": "2026-12-15T19:29:19.599335+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-15T18:23:40.132010+00:00",
-      "published_at": "2026-12-15T12:17:01-06:00",
+      "retrieved_at_utc": "2026-12-15T19:29:22.904562+00:00",
+      "published_at": "2026-12-15T13:17:01-06:00",
       "document": {
-        "DocID": "1310847212",
-        "FriendlyName": "SPPHLZNP6905_20261215_1215_csv",
-        "PublishDate": "2026-12-15T12:17:01-06:00",
+        "DocID": "1310863349",
+        "FriendlyName": "SPPHLZNP6905_20261215_1315_csv",
+        "PublishDate": "2026-12-15T13:17:01-06:00",
         "Extension": "zip",
-        "ContentSize": "8572",
+        "ContentSize": "8504",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310847212"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310863349"
       },
-      "sha256": "dca75bc73b95c7ee90c005dd6823c234dff766bde1e1a43f2cbc267782f03914",
+      "sha256": "234410131671cb4eae79f913fecc54149c609e069c4efeabc1648c569ddcbaed",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.",
       "parsed": {
         "columns": [
@@ -57,32 +58,22 @@
         "total_rows": 1155,
         "returned_rows": 5,
         "truncated": true,
-        "archive_member": "cdr.00012301.0000000000000000.20261215.121701.SPPHLZNP6905_20261215_1215.csv"
+        "archive_member": "cdr.00012301.0000000000000000.20261215.131701.SPPHLZNP6905_20261215_1315.csv"
       }
     },
-    "dashboard_supply_demand": {
+    "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-15T18:23:35.824359+00:00",
-      "retrieved_at_utc": "2026-12-15T18:23:35.928975+00:00",
-      "bytes": 82148,
-      "sha256": "7e61d8681cf309cbe7c1caf3828db95f8862db5a6ff4c5f06b5e402914ce4330",
+      "fetch_started_at_utc": "2026-12-15T19:29:20.964250+00:00",
+      "retrieved_at_utc": "2026-12-15T19:29:21.058923+00:00",
+      "bytes": 81918,
+      "sha256": "67d04a9e67b798214108632c5ac9b5bd5bbca9caee6780e289b6873f1d8e17e2",
       "source_time_fields": {
-        "lastUpdated": "2026-12-15 12:20:00-0600"
+        "lastUpdated": "2026-12-15 13:25:00-0600"
       }
     },
     "dashboard_success_count": 11,
-    "map_http": 404,
-    "note": "Fresh raw feed captures retained privately by SHA-256. Measurement strings are not normalized or inferred. Routine timestamp/size-only pack ledger churn omitted."
-  },
-  "github_actions": {
-    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49602398794",
-    "checked_at": "2026-12-15T17:27:00.240727+00:00",
-    "inspected_revision": "ace166f3de067c7b235e34b525b2f1234728e71e",
-    "reported_status": "partial",
-    "behavior_checks": "passed; no newer run returned",
-    "product_code_unchanged_since_verified_run": true,
-    "harness_pin": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
-    "note": "Existing deployed workflow/report verified; no new dispatch warranted for heartbeat-only changes. Actions is separate from engineering and does not refresh source data."
+    "excluded_map_http": 404,
+    "note": "Raw-byte hashes/fetch times retained privately. Timestamp/size-only verification churn not committed to pack data."
   },
   "evidence": {
     "instructions": [
@@ -90,47 +81,64 @@
       "MAINTENANCE.md",
       "infrastructure-toolkit/.agent/README.md"
     ],
-    "prior_domain_commit": "5605824858ff5d01787ac86ff8a060f927842dbc",
-    "open_issues": 0,
-    "dependencies": "No dependency or product-code changes"
+    "open_issues_before_PR": 0,
+    "dependencies": "No dependency changes",
+    "prior_domain_revision": "4b43f086a488ec0181e5e495cd698ea138cbae12"
+  },
+  "github_actions": {
+    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49623566173",
+    "checked_at": "2026-12-15T19:09:01.804438+00:00",
+    "inspected_revision": "802aa3ca56bed2d5963243e820283ca819d83055",
+    "conclusion": "success",
+    "runtime_status": "partial",
+    "domain_checkpoint_fresh": true,
+    "harness_pin": "183a5548be3ff19f653e51836e722d5423067700",
+    "harness_tests": 15,
+    "main_behavior_tests": 26,
+    "verification": "Actual deployed logs, pinned workflow and repository-specific VERIFIED_PUBLICATION receipt inspected; separate from engineering/live refreshes"
   },
   "publication": {
-    "connector": "403 integration denial on one probe; no repeat",
+    "connector": "One probe denied403 integration access; stopped",
     "cli": "No authenticated GitHub host",
-    "browser": "Use authorized signed-in session; independent receipt recorded after publication",
+    "browser": "Existing signed-in session published review branch/PR; heartbeat receipt recorded separately",
     "runtime_status_file": "Workflow-owned; engineering did not modify it"
   },
   "unresolved_gaps": [
-    "Authenticated report calls and token renewal unverified; credentials absent",
-    "Hosted/browser Queue Explorer QA unfinished; no homepage and has_pages=false",
-    "Locational-map website feed remains excluded after 404",
+    "Authenticated API calls and token renewal unverified; credentials absent",
+    "Queue Explorer hosted/browser QA unfinished",
+    "Locational-map website feed excluded after404",
     "External regulatory/plant/weather sources remain guides"
   ],
   "lessons": [
-    "Retrieval/check time is not measurement or source publication time.",
-    "Offline replay measurements and mocked tests are not live integration evidence.",
-    "No timestamp-only domain-data churn; operational freshness evidence belongs here.",
-    "Historical Git identities remain exposed in history; no rewrite, account identity change or restored credits."
+    "Fetch/check time is not measurement or source publication time.",
+    "Mocked tests/offline captured-byte replay are not live integration validation.",
+    "Review new policy choices without self-approval; preserve main product behavior pending review.",
+    "Historical personal identities remain in Git history; no rewrite or restored credits."
   ],
-  "cache_assessment": {
-    "checked_at": "2026-12-15T18:23:42.444041+00:00",
-    "method": "sys.getsizeof recursively with object-identity deduplication; CPython object-size estimate, not RSS or total process memory",
-    "runtime": "3.12.16",
-    "integration_classification": "Offline ErcotClient replay of newly captured official dashboard bytes; no replay request reached upstream",
-    "observed_dashboard_count": 11,
-    "observed_dashboard_cache_estimated_bytes": 6074092,
-    "largest_observed_dashboard": {
+  "review_proposal": {
+    "url": "https://github.com/sp33dracerx/ercot-mcp/pull/1",
+    "branch": "ercot-cache-budget-review",
+    "head": "0f1d195d7088381de93628c018a644e286b05fd1",
+    "state": "open; unmerged; no self-approval",
+    "verification": "Four remote branch files exactly match tested local bytes; fresh published checkout passes 32 tests and actual ten-tool protocol smoke",
+    "policy": "Proposed 64 MiB estimated result-graph budget plus existing 32-entry/60-second limits; oldest-admission eviction; oversized valid results returned without retention",
+    "limits": "Accounting excludes keys, allocator/process overhead and transient/returned copies. Policy choice requires review; no RSS claim.",
+    "replay": {
+      "checked_at": "2026-12-15T19:30:18.671777+00:00",
+      "classification": "Offline replay of freshly captured official bytes; no upstream replay requests",
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/generation-outages.json",
-      "source_raw_sha256": "692fac7fdca5631f613aa9fb9575d1af9db73b473891442d9487f60d0810e42a",
-      "raw_bytes": 481907,
-      "parsed_estimated_bytes": 2135174
-    },
-    "simulated_32_largest_payload_entries_estimated_bytes": 68348336,
-    "entry_eviction_after_33_distinct_replay_keys": 32,
-    "engineering_assessment_target_bytes": 67108864,
-    "target_note": "Assessment target only, not a configured product guarantee; inputs and parsed-memory expansion can differ for authenticated reports",
-    "decision": "Eleven captured feeds occupy about 5.8 MiB estimated cache storage. The synthetic 32-largest-feed replay reaches about 65.2 MiB, above the provisional 64 MiB assessment target. Entry-count eviction works; it is not a memory cap. Review a byte-accounting design before changing product policy; this is not an observed production failure.",
-    "simulation_exceeds_assessment_target": true
+      "raw_sha256": "b5e9d6ffc87102c3ee91419e0298dc633adf346eff5ee40e86e6c9bf2a8a571e",
+      "admissions": 33,
+      "retained_entries": 31,
+      "accounted_bytes": 66666422,
+      "budget_bytes": 67108864,
+      "checks": "Every admission stayed within accounted budget and 32 entries; oldest entry evicted; exact source JSON and accounting preserved",
+      "limits": "Estimate excludes keys, allocator/process overhead and transient/returned copies; no RSS guarantee"
+    }
   },
-  "next_task": "Design a byte-accounting cache-admission budget with no-new-dependency alternatives and acceptance tests for eviction, oversized single entries and preserved provenance; review evidence before changing policy."
+  "attempts": [
+    "Six acceptance tests had missing budget API errors on baseline; all pass after implementation.",
+    "Legacy replay expected32 retained entries and failed under the proposed budget. Reused successful raw captures with budget-aware assertions; passed. No repeated upstream fetch for replay."
+  ],
+  "next_task": "Review PR1 policy/accounting limits and acceptance evidence; do not merge without required review. Assess traversal/copy cost before choosing the final budget."
 }

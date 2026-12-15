@@ -1,0 +1,45 @@
+name: Hourly repository agent
+on:
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/hourly-agent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: hourly-repository-agent
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout current product
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: product
+          persist-credentials: false
+      - name: Checkout reviewed verification harness
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: sp33dracerx/infrastructure-toolkit
+          ref: 59172bf8c21cb7f08208c54185faa1b2a353dab0
+          path: harness
+          persist-credentials: false
+      - name: Verify runtime rejection checks
+        run: python3 -m unittest discover -s harness/.agent -v
+      - name: Install declared product dependencies
+        if: hashFiles('product/requirements.txt') != ''
+        continue-on-error: true
+        working-directory: product
+        run: python3 -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Check product and publish verified operational state
+        working-directory: product
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 ../harness/.agent/hourly_agent.py --publish

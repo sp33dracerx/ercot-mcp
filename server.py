@@ -1,5 +1,6 @@
 """SP33D ERCOT MCP: read-only ERCOT data with explicit provenance."""
 import asyncio
+import copy
 import json
 import os
 import re
@@ -52,7 +53,7 @@ class ErcotClient:
         async with self.lock:
             cached = self.cache.get(cache_key)
             if cached and time.monotonic() - cached[0] < TTL:
-                return dict(cached[1], cached=True)
+                return copy.deepcopy(dict(cached[1], cached=True))
             try:
                 async with httpx.AsyncClient(timeout=20, follow_redirects=False,
                         transport=self.transport) as client:
@@ -78,7 +79,9 @@ class ErcotClient:
                       'cached': False, 'cache_ttl_seconds': TTL,
                       'measurement_time_note': 'Use timestamps inside data. Fetch time does not establish freshness.',
                       'data': payload}
-            self.cache[cache_key] = (time.monotonic(), result)
+            # A caller may transform its result; never let that rewrite cached
+            # timestamps, forecast labels or any other upstream source facts.
+            self.cache[cache_key] = (time.monotonic(), copy.deepcopy(result))
             # Bound memory across distinct report queries.
             while len(self.cache) > 32:
                 del self.cache[next(iter(self.cache))]

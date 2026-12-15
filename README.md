@@ -98,7 +98,7 @@ Listens on `http://127.0.0.1:8000/mcp`. This is local only. Connecting ChatGPT f
 
 Read-only data retrieval. No power control, trades, dispatch, automated curtailment, subscriptions, background schedules or billing calculations. No private interconnection records. A grid-data connector alone cannot establish a site's approved capacity or eligibility.
 
-Network requests have a 20-second timeout, no automatic retries, no redirects, an 8 MB decoded response limit, a 60-second cache and a 32-entry cache bound. Paths are restricted to ERCOT catalog components to prevent arbitrary URL fetches. Errors fail explicitly. Cache is process-local and is not a historical database.
+Network requests have a 20-second timeout, no automatic retries, no redirects, an 8 MB decoded response limit, a 60-second cache and a 32-entry cache bound. Paths are restricted to ERCOT catalog components to prevent arbitrary URL fetches. Errors fail explicitly. Cache is process-local and is not a historical database. Returned JSON objects are isolated from cached source facts: caller edits cannot rewrite cached timestamps, forecast labels or values. Missing source timestamps stay missing; expired-cache request failures return errors rather than stale data. Isolation copies parsed JSON and adds memory overhead; it is not a process memory bound.
 
 ## Sources
 

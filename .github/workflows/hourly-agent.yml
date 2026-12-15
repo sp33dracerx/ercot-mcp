@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: sp33dracerx/infrastructure-toolkit
-          ref: 59172bf8c21cb7f08208c54185faa1b2a353dab0
+          ref: e3355f187accbe4a8279dc26b7b28221a5ebe706
           path: harness
           persist-credentials: false
       - name: Verify runtime rejection checks

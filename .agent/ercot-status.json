@@ -1,21 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T20:30:06.958042+00:00",
+  "checked_at": "2026-12-15T21:30:11.730863+00:00",
   "status": "partial",
-  "inspected_revision": "7abbf268cc2a7e946e1aa38e2df7a005700c04f7",
+  "inspected_revision": "0d2fbcf045f555f5b23389912b1e4d19eccfece8",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
-    "source_refresh_tests_and_review_measurement": "passed",
-    "publish": "verify final heartbeat bytes independently"
+    "official_refresh_and_tests": "passed",
+    "publish": "Verify checkpoint commit and bytes independently after submission"
   },
   "checks": [
-    "Main:26 Python unit tests and actual stdio ten-tool initialize/discovery/status/error smoke passed",
-    "Main:separate real upstream MCP price smoke passed;1155 validated rows,five returned",
-    "Review branch:32 tests and actual stdio protocol smoke passed; subsequent published change is documentation only",
-    "Official catalog refresh completed:425 public-audience entries unchanged;11 dashboard JSON successes;excluded map404",
-    "Offline timing replay preserved exact source payload and correct cache flags in all samples",
-    "Published timing document bytes match local checked document; source/test code unchanged",
+    "26 Python unit tests passed",
+    "Actual stdio MCP initialize,ten-tool discovery,status and invalid-path smoke passed",
+    "Separate real upstream MCP price smoke passed:1155 validated rows,five returned",
+    "Official refresh_catalog.py completed:425 public-audience entries unchanged;11 dashboard JSON successes;excluded map404",
     "git diff --check passed"
   ],
   "source_freshness": {
@@ -25,25 +23,25 @@
       "public_audience_records_retained": 425,
       "sha256": "c817a8d2978058f8dbe768114b2461d2cce9a729247d3ba629995f7f4437df2f",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-15T20:26:59.761143+00:00"
+      "retrieved_at_utc": "2026-12-15T21:28:58.891607+00:00"
     },
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310878347",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310899257",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-15T20:26:56.395977+00:00",
+      "catalog_retrieved_at_utc": "2026-12-15T21:28:53.080004+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-15T20:26:59.690149+00:00",
-      "published_at": "2026-12-15T14:17:01-06:00",
+      "retrieved_at_utc": "2026-12-15T21:28:55.607145+00:00",
+      "published_at": "2026-12-15T15:17:02-06:00",
       "document": {
-        "DocID": "1310878347",
-        "FriendlyName": "SPPHLZNP6905_20261215_1415_csv",
-        "PublishDate": "2026-12-15T14:17:01-06:00",
+        "DocID": "1310899257",
+        "FriendlyName": "SPPHLZNP6905_20261215_1515_csv",
+        "PublishDate": "2026-12-15T15:17:02-06:00",
         "Extension": "zip",
-        "ContentSize": "8579",
+        "ContentSize": "8602",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310878347"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310899257"
       },
-      "sha256": "019e448782c6e308a0460de74df65410a0a9a0fa2f6ca852b3efc0c6eec8942f",
+      "sha256": "885cc5f5d9f1c5197567de94bc94ff74450ce55f0867c0d8029660d66211807f",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.",
       "parsed": {
         "columns": [
@@ -58,31 +56,36 @@
         "total_rows": 1155,
         "returned_rows": 5,
         "truncated": true,
-        "archive_member": "cdr.00012301.0000000000000000.20261215.141701.SPPHLZNP6905_20261215_1415.csv"
+        "archive_member": "cdr.00012301.0000000000000000.20261215.151702.SPPHLZNP6905_20261215_1515.csv"
       }
     },
     "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-15T20:26:56.252410+00:00",
-      "retrieved_at_utc": "2026-12-15T20:26:56.355175+00:00",
-      "bytes": 81690,
-      "sha256": "80a1dd8659b05c334119b5ffb2054a65aef1b2a2e014e5299b180325d2d6dca4",
+      "fetch_started_at_utc": "2026-12-15T21:28:53.928085+00:00",
+      "retrieved_at_utc": "2026-12-15T21:28:53.987775+00:00",
+      "bytes": 81457,
+      "sha256": "961cb1a86cd7622c2e781530cf511c04478d7f89d1f14fff716602d8f714ef51",
       "source_time_fields": {
-        "lastUpdated": "2026-12-15 14:25:00-0600"
+        "lastUpdated": "2026-12-15 15:25:00-0600"
       }
     },
     "dashboard_success_count": 11,
     "excluded_map_http": 404,
-    "note": "Raw captures and hashes retained privately; routine time/size-only pack ledger churn omitted."
+    "note": "Current raw captures and hashes retained privately; routine timestamp/size-only ledger churn omitted from pack data."
   },
   "github_actions": {
-    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49623566173",
-    "checked_at": "2026-12-15T19:09:01.804438+00:00",
-    "inspected_revision": "802aa3ca56bed2d5963243e820283ca819d83055",
-    "reported_status": "partial",
-    "behavior_results": "passed; no newer run returned",
-    "harness_pin": "183a5548be3ff19f653e51836e722d5423067700",
-    "note": "Existing deployed workflow and runtime state inspected separately; no new workflow run claimed. Engineering does not edit runtime-status.json."
+    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49648538239",
+    "checked_at": "2026-12-15T21:12:32.947693+00:00",
+    "inspected_revision": "8480d542df75f42ddf499f6b32ed96308a19222a",
+    "conclusion": "success",
+    "runtime_status": "partial",
+    "domain_checkpoint_fresh": true,
+    "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
+    "harness_tests": 17,
+    "main_behavior_tests": 26,
+    "published_runtime_commit": "0d2fbcf045f555f5b23389912b1e4d19eccfece8",
+    "verification": "Actual job logs, remote workflow pin and repository-specific VERIFIED_PUBLICATION receipt match the fetched runtime file",
+    "note": "GitHub Actions execution is separate from engineering and does not refresh domain sources. runtime-status.json is untouched."
   },
   "evidence": {
     "instructions": [
@@ -90,104 +93,34 @@
       "MAINTENANCE.md",
       "infrastructure-toolkit/.agent/README.md"
     ],
-    "prior_domain_commit": "7abbf268cc2a7e946e1aa38e2df7a005700c04f7",
+    "prior_domain_revision": "0d2fbcf045f555f5b23389912b1e4d19eccfece8",
     "open_non_PR_issues": 0,
-    "dependencies": "No dependency or product-code changes this run"
+    "dependencies": "No product-code or dependency changes"
   },
   "publication": {
-    "connector": "One403 integration-denied probe; stopped",
+    "connector": "One SHA-checked MCP checkpoint replacement denied403 integration access; no repeated denied writes",
     "cli": "No authenticated GitHub host",
-    "browser": "Signed-in session published timing documentation on review branch; heartbeat receipt recorded separately",
-    "runtime_status_file": "Workflow-owned; untouched"
+    "browser": "Authorized browser fallback; final commit/byte verification receipt is stored separately",
+    "runtime_status_file": "Workflow-owned; engineering did not modify it"
   },
   "unresolved_gaps": [
-    "Authenticated API calls and token renewal unverified; credentials absent",
-    "Hosted/browser Queue Explorer QA unfinished; no public deployment identified",
+    "Authenticated API calls and token renewal unverified; required credentials absent",
+    "Queue Explorer hosted/browser QA unfinished; no homepage and has_pages=false",
     "Locational-map website feed remains excluded after404",
     "External regulatory/plant/weather sources remain guides"
   ],
   "lessons": [
-    "Raw-source measurement/publication/retrieval times remain distinct.",
-    "Offline captured-byte replay and mocked tests are not live integration validation.",
-    "Small noisy timing samples do not establish a production latency guarantee.",
+    "Source measurement/publication/fetch times are separate from this check time.",
+    "Offline tests and captured-byte replay do not establish live integration.",
+    "Preserve passed proposal checks when its code is unchanged; do not manufacture feature or source-data churn.",
     "Historical identities remain in Git history; no rewrite or restored personal credits."
   ],
   "review_proposal": {
     "url": "https://github.com/sp33dracerx/ercot-mcp/pull/1",
     "head": "b8e954dd4b8908a0cc4e97acaee466d7912c45dd",
-    "state": "open;unmerged;no review comments returned;no self-approval",
-    "change_this_run": "Documentation records measured timing cost, source raw SHA-256, alternatives and limitations",
-    "documentation_commit": "b8e954dd4b8908a0cc4e97acaee466d7912c45dd",
-    "benchmark": {
-      "checked_at": "2026-12-15T20:27:36.904786+00:00",
-      "classification": "Offline MockTransport replay of current official bytes; zero upstream benchmark requests",
-      "method": "Five samples per condition after warmup; alternating baseline/proposal order; perf_counter_ns; assertions outside timing",
-      "python": "3.12.16",
-      "source_url": "https://www.ercot.com/api/1/services/read/dashboards/generation-outages.json",
-      "raw_sha256": "141d7846b7f3464bb0e4d4c4d0910f1cea4071d0d6197a820233336e6905db02",
-      "raw_bytes": 488075,
-      "baseline_revision": "7abbf268cc2a7e946e1aa38e2df7a005700c04f7",
-      "proposal_revision": "0f1d195d7088381de93628c018a644e286b05fd1",
-      "timings": {
-        "baseline": {
-          "uncached_ms": {
-            "samples_ms": [
-              24.490651,
-              72.985298,
-              25.512306,
-              26.740629,
-              24.498881
-            ],
-            "median_ms": 25.512306,
-            "min_ms": 24.490651,
-            "max_ms": 72.985298
-          },
-          "cached_ms": {
-            "samples_ms": [
-              13.187343,
-              15.631274,
-              12.340739,
-              14.531092,
-              13.279637
-            ],
-            "median_ms": 13.279637,
-            "min_ms": 12.340739,
-            "max_ms": 15.631274
-          }
-        },
-        "proposal": {
-          "uncached_ms": {
-            "samples_ms": [
-              131.205615,
-              30.885769,
-              37.566317,
-              36.634745,
-              64.234256
-            ],
-            "median_ms": 37.566317,
-            "min_ms": 30.885769,
-            "max_ms": 131.205615
-          },
-          "cached_ms": {
-            "samples_ms": [
-              14.792761,
-              15.187231,
-              13.300932,
-              12.811007,
-              12.053813
-            ],
-            "median_ms": 13.300932,
-            "min_ms": 12.053813,
-            "max_ms": 15.187231
-          }
-        }
-      },
-      "uncached_added_median_ms": 12.054011,
-      "cached_added_median_ms": 0.021295000000000286,
-      "acceptance": "Exact source payload and cached/uncached flags preserved in all timed samples; measurements only, no global latency threshold claimed",
-      "limits": "Small single-host sample; excludes live network, process RSS and authenticated report schemas; does not authorize a policy merge"
-    },
-    "scope": "Main source code unchanged; budget remains a review policy choice."
+    "state": "Open;unmerged;no feedback returned;no self-approval",
+    "verification_scope": "Prior verified32-test proposal/protocol results retained; proposal code is unchanged and not retested this run",
+    "timing_evidence": "Measured offline timing and limits remain in the review document; no repeated benchmark or policy change is claimed."
   },
-  "next_task": "Check PR1 for independent review feedback and address concrete findings without self-approval or automatic merge; keep the policy open if review remains absent."
+  "next_task": "Check PR1 for independent review feedback and address concrete findings; leave the policy unmerged without required review, while maintaining bounded source checks."
 }

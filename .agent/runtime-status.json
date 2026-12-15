@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-15T14:44:59.531806+00:00",
+  "checks": [
+    {
+      "name": "readme",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tests/protocol_smoke.py"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "consecutive_failed_checks": 0,
+  "domain_checkpoints": [
+    {
+      "domain": "ercot",
+      "fresh": false,
+      "status": "unknown"
+    }
+  ],
+  "execution": "github_actions",
+  "graph": {
+    "inspect": "passed",
+    "publish": "verify_in_workflow_log",
+    "verify": "partial"
+  },
+  "inspected_revision": "6f6f233a1885c7e8c71e1f6b2d579dfa39efe0b5",
+  "last_passing_checks_revision": "6f6f233a1885c7e8c71e1f6b2d579dfa39efe0b5",
+  "lessons": [
+    "A recent heartbeat does not establish source freshness or product correctness.",
+    "Missing, stale or blocked domain checkpoints cannot produce a healthy status."
+  ],
+  "limits": {
+    "automatic_code_repair": false,
+    "live_source_checks": "domain_agent",
+    "publication_receipt": "workflow log contains verified commit; this candidate has no self-referential receipt"
+  },
+  "next_task": "Repair failed checks, then recover missing/stale domain checkpoints.",
+  "owner": "ercot",
+  "previous_checked_at": null,
+  "repository": "sp33dracerx/ercot-mcp",
+  "schema_version": 1,
+  "status": "partial",
+  "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49566726474"
+}

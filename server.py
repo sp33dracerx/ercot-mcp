@@ -5,6 +5,7 @@ import json
 import os
 import re
 import time
+import sys
 import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +29,32 @@ for _name in ['daily-prc','generation-outages','energy-storage-resources',
 REPORT_BASE = 'https://api.ercot.com/api/public-reports'
 MAX_BYTES = 8_000_000
 TTL = 60
+CACHE_BUDGET_BYTES = 64 * 1024 * 1024
+
+
+def cache_weight(value):
+    """Estimate one retained result graph; excludes keys and process overhead.
+
+    Per-entry identity deduplication conservatively counts objects shared across
+    separate entries again. This accounting limit is not a process RSS limit.
+    """
+    seen = set()
+    pending = [value]
+    total = 0
+    while pending:
+        item = pending.pop()
+        if id(item) in seen:
+            continue
+        seen.add(id(item))
+        total += sys.getsizeof(item)
+        if isinstance(item, dict):
+            pending.extend(item.keys())
+            pending.extend(item.values())
+        elif isinstance(item, (list, tuple)):
+            pending.extend(item)
+    return total
+
+
 mcp = FastMCP('SP33D ERCOT', host='127.0.0.1', port=8000,
     instructions='Read-only ERCOT data. Cite source_url and source timestamps in payload. '
     'retrieved_at_utc is fetch time, not measurement time. Dashboard schemas can change. '
@@ -39,7 +66,13 @@ class ErcotClient:
     def __init__(self, transport=None):
         self.transport = transport
         self.cache = {}
+        self.cache_weights = {}
+        self.cache_bytes = 0
         self.lock = asyncio.Lock()
+
+    def _discard(self, key):
+        self.cache.pop(key, None)
+        self.cache_bytes -= self.cache_weights.pop(key, 0)
 
     async def fetch(self, url, params=None, authenticated=False):
         headers = {'Accept': 'application/json', 'User-Agent': 'SP33D-ERCOT-MCP/0.1'}
@@ -54,6 +87,8 @@ class ErcotClient:
             cached = self.cache.get(cache_key)
             if cached and time.monotonic() - cached[0] < TTL:
                 return copy.deepcopy(dict(cached[1], cached=True))
+            if cached:
+                self._discard(cache_key)
             try:
                 async with httpx.AsyncClient(timeout=20, follow_redirects=False,
                         transport=self.transport) as client:
@@ -81,10 +116,16 @@ class ErcotClient:
                       'data': payload}
             # A caller may transform its result; never let that rewrite cached
             # timestamps, forecast labels or any other upstream source facts.
-            self.cache[cache_key] = (time.monotonic(), copy.deepcopy(result))
-            # Bound memory across distinct report queries.
-            while len(self.cache) > 32:
-                del self.cache[next(iter(self.cache))]
+            weight = cache_weight(result)
+            # Oversized valid results are returned normally, without retention.
+            # Evict oldest admissions only; cache hits keep existing ordering.
+            if weight <= CACHE_BUDGET_BYTES:
+                while self.cache and (len(self.cache) >= 32 or
+                        self.cache_bytes + weight > CACHE_BUDGET_BYTES):
+                    self._discard(next(iter(self.cache)))
+                self.cache[cache_key] = (time.monotonic(), copy.deepcopy(result))
+                self.cache_weights[cache_key] = weight
+                self.cache_bytes += weight
             return result
 
 client = ErcotClient()

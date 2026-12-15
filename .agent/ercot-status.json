@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T17:24:26.948029+00:00",
+  "checked_at": "2026-12-15T17:28:25.514203+00:00",
   "status": "partial",
-  "inspected_revision": "64525c21741f489813ba59b4d2b9fbbd0feba4a8",
+  "inspected_revision": "3a8ac033bc245d9965f616484b537bf6a06266eb",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
-    "repair_and_verify": "passed",
-    "publish": "independently verify submitted file bytes; receipts outside this file"
+    "repair_and_live_verify": "passed",
+    "published_code_and_prior_checkpoint": "remote bytes matched tested files",
+    "deployed_runtime": "success; actual logs and runtime bytes verified; domain remains partial"
   },
   "checks": [
     "26 Python tests passed; one new cache provenance test failed before repair and all three new tests now pass",
@@ -15,7 +16,8 @@
     "Separate real stdio price smoke: 1155 rows validated, five returned",
     "Live dashboard cached-copy mutation isolation passed using one real public fetch",
     "Official catalog refresh: 425 public-audience entries unchanged; 11 JSON dashboard successes; excluded map 404",
-    "git diff --check passed"
+    "git diff --check passed",
+    "Manual GitHub Actions verification passed 13 harness tests and all repository behavior checks; published runtime bytes verified"
   ],
   "source_freshness": {
     "emil": {
@@ -90,22 +92,28 @@
     "prior_domain_commit": "64525c21741f489813ba59b4d2b9fbbd0feba4a8"
   },
   "github_actions": {
-    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49585512407",
+    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49602398794",
     "conclusion": "success",
+    "checked_at": "2026-12-15T17:27:00.240727+00:00",
+    "inspected_revision": "ace166f3de067c7b235e34b525b2f1234728e71e",
+    "published_runtime_commit": "3a8ac033bc245d9965f616484b537bf6a06266eb",
+    "harness_pin": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
+    "harness_tests": 13,
+    "behavior_tests": 26,
     "domain_checkpoint_fresh": true,
     "runtime_status": "partial",
-    "harness_pin": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
-    "note": "Latest report is valid/fresh but partial and predates the archive guard. Manual dispatch planned after publication; inspect its actual run before claiming CI validation. runtime-status.json remains workflow-owned.",
-    "latest_observed_run_predates_current_fix": true
+    "publication_evidence": "Repository-specific VERIFIED_PUBLICATION log line and independently fetched runtime JSON; harness simulated fixture receipt excluded",
+    "note": "Manual dispatch verified deployed code; Actions does not refresh domain data. runtime-status.json untouched by engineering."
   },
   "publication": {
     "connector": "403 integration denial on one probe; stopped",
     "cli": "No authenticated GitHub host",
-    "browser": "Signed-in owner session recovered; submitted files require independent remote verification",
+    "browser": "Engineering files verified byte-for-byte; workflow published its own runtime state; final heartbeat receipt is recorded separately.",
     "prior_verified_commits": {
       "mcp": "64525c21741f489813ba59b4d2b9fbbd0feba4a8",
       "queue": "009ffe43b2a1bd87d8cfbe92549bb5a532136980"
-    }
+    },
+    "prior_verified_engineering_commit": "ace166f3de067c7b235e34b525b2f1234728e71e"
   },
   "unresolved_gaps": [
     "Authenticated API calls and token renewal unverified; credentials absent",
@@ -120,7 +128,7 @@
     "Fresh passing domain checks do not prove that an older workflow run tested a newer commit.",
     "Protect cached source facts against mutation on initial and cached return paths."
   ],
-  "next_task": "Verify the dispatched runtime checks 26 MCP tests and publishes matching runtime bytes; then assess cache memory limits against observed payloads before adding any new report adapter.",
+  "next_task": "Measure parsed-payload cache residency against a bounded memory budget before proposing byte-based eviction; preserve the new source-provenance contract.",
   "repair": {
     "failure": "Nested returned payloads shared references with the source cache, allowing caller mutation of source timestamps/forecast labels",
     "change": "Deep-copy cache admission and cached responses using standard library; missing source dates stay missing and expired-cache failures remain explicit",

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T23:30:37.403403+00:00",
+  "checked_at": "2026-12-15T23:34:45.378421+00:00",
   "status": "partial",
-  "inspected_revision": "2c07364a7a68cf01a99d792f2a71ea2b112ca353",
+  "inspected_revision": "8f88fdca1feb72acba44c218e5b6d7f39d65499c",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
@@ -14,7 +14,8 @@
     "Actual stdio MCP initialize,ten-tool discovery,status and invalid-path smoke passed",
     "Separate actual upstream price smoke:1155 validated rows,five returned",
     "Official refresh_catalog.py completed:425 public entries unchanged;11 dashboard JSON successes;excluded map404",
-    "Current GitHub blob comparison found only local verification-ledger changes"
+    "Current GitHub blob comparison found only local verification-ledger changes",
+    "Manually dispatched deployed runtime passed17 harness rejection tests and repository behavior checks; published runtime bytes independently verified"
   ],
   "source_freshness": {
     "emil": {
@@ -74,20 +75,18 @@
     "note": "425 retained public metadata entries unchanged. Raw captures/full refresh ledger retained privately; timestamp/size-only pack changes omitted."
   },
   "github_actions": {
-    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49648538239",
-    "checked_at": "2026-12-15T21:12:32.947693+00:00",
-    "inspected_revision": "8480d542df75f42ddf499f6b32ed96308a19222a",
+    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49674797097",
+    "checked_at": "2026-12-15T23:33:07.572206+00:00",
+    "inspected_revision": "4572bf17dd31050574eb5d2294b2202e7a881cb3",
     "conclusion": "success",
     "runtime_status": "partial",
     "domain_checkpoint_fresh": true,
     "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "harness_tests": 17,
     "main_behavior_tests": 26,
-    "published_runtime_commit": "0d2fbcf045f555f5b23389912b1e4d19eccfece8",
-    "verification": "Fresh deployed workflow/runtime bytes and latest run listing inspected. Workflows active; latest returned runs are successful push events at21:12UTC; no newer run returned. Manual dispatch will be attempted after domain publication; receipt saved separately.",
-    "note": "GitHub Actions execution is separate from engineering and does not refresh domain sources. runtime-status.json is untouched.",
-    "runtime_report_age_seconds": 8284,
-    "runtime_report_over_two_hours_old": true
+    "published_runtime_commit": "8f88fdca1feb72acba44c218e5b6d7f39d65499c",
+    "verification": "Actual job logs, current remote runtime bytes at the VERIFIED_PUBLICATION commit, and inspected domain revision agree. Manual workflow dispatch succeeded; scheduled hourly delivery remains unverified.",
+    "note": "Actions execution is separate from engineering and does not refresh domain data. runtime-status.json remains workflow-owned."
   },
   "evidence": {
     "instructions": [
@@ -102,7 +101,8 @@
     "credentials_present": {
       "ERCOT_SUBSCRIPTION_KEY": false,
       "ERCOT_ID_TOKEN": false
-    }
+    },
+    "initial_inspected_revision": "2c07364a7a68cf01a99d792f2a71ea2b112ca353"
   },
   "publication": {
     "connector": "One concrete SHA-checked MCP status update denied403 integration access; no repeated denied writes",
@@ -115,7 +115,7 @@
     "Queue Explorer hosted/browser QA unfinished; no homepage and has_pages=false",
     "Locational-map website feed remains excluded after404",
     "External regulatory/plant/weather sources remain guides",
-    "Latest observed Actions runtime report exceeds two hours; hourly scheduler liveness not established by active workflow state"
+    "Scheduled hourly Actions delivery remains unverified; manual dispatch restored fresh runtime evidence"
   ],
   "lessons": [
     "Measurement, publication, retrieval and check times have separate meanings.",
@@ -130,5 +130,5 @@
     "verification_scope": "Prior verified32-test proposal/protocol results retained; proposal code is unchanged and not retested this run",
     "timing_evidence": "Measured offline timing and limits remain in the review document; no repeated benchmark or policy change is claimed."
   },
-  "next_task": "Check PR1 for independent review feedback and address concrete findings; leave the policy unmerged without required review, while maintaining bounded source checks."
+  "next_task": "Inspect next scheduled Actions event for delivery and current checkpoint consumption; if absent, investigate scheduler evidence without treating manual dispatch as proof of hourly delivery."
 }

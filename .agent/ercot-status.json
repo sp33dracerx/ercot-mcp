@@ -1,19 +1,21 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T16:30:48.580637+00:00",
+  "checked_at": "2026-12-15T17:24:26.948029+00:00",
   "status": "partial",
-  "inspected_revision": "dce774f2723044ac2cf10228d59f75f0bb036461",
+  "inspected_revision": "64525c21741f489813ba59b4d2b9fbbd0feba4a8",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
-    "repair_and_live_verify": "passed",
-    "publish": "commit receipt verified separately"
+    "repair_and_verify": "passed",
+    "publish": "independently verify submitted file bytes; receipts outside this file"
   },
   "checks": [
-    "23 unit tests passed",
-    "Actual stdio initialize/discovery/status/error smoke passed: ten tools",
-    "Separate real MCP price smoke: 1155 validated rows, five returned",
-    "Catalog refresh: 425 public-audience entries unchanged; 11 dashboard JSON successes; excluded map 404"
+    "26 Python tests passed; one new cache provenance test failed before repair and all three new tests now pass",
+    "Actual stdio initialize/ten-tool discovery/status/error smoke passed",
+    "Separate real stdio price smoke: 1155 rows validated, five returned",
+    "Live dashboard cached-copy mutation isolation passed using one real public fetch",
+    "Official catalog refresh: 425 public-audience entries unchanged; 11 JSON dashboard successes; excluded map 404",
+    "git diff --check passed"
   ],
   "source_freshness": {
     "emil": {
@@ -22,25 +24,25 @@
       "public_audience_records_retained": 425,
       "sha256": "c817a8d2978058f8dbe768114b2461d2cce9a729247d3ba629995f7f4437df2f",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-15T16:29:03.220710+00:00"
+      "retrieved_at_utc": "2026-12-15T17:22:51.076905+00:00"
     },
     "price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310815281",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310831328",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-15T16:29:09.747205+00:00",
+      "catalog_retrieved_at_utc": "2026-12-15T17:22:57.965420+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-15T16:29:12.746242+00:00",
-      "published_at": "2026-12-15T10:17:03-06:00",
+      "retrieved_at_utc": "2026-12-15T17:23:00.924037+00:00",
+      "published_at": "2026-12-15T11:17:01-06:00",
       "document": {
-        "DocID": "1310815281",
-        "FriendlyName": "SPPHLZNP6905_20261215_1015_csv",
-        "PublishDate": "2026-12-15T10:17:03-06:00",
+        "DocID": "1310831328",
+        "FriendlyName": "SPPHLZNP6905_20261215_1115_csv",
+        "PublishDate": "2026-12-15T11:17:01-06:00",
         "Extension": "zip",
-        "ContentSize": "8539",
+        "ContentSize": "8558",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310815281"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310831328"
       },
-      "sha256": "c8aa0e92f4aac79f9145e48cbe95a9584f8a96af7cd6b4dbc105dce251fa31fd",
+      "sha256": "36ce9b84cfb4ef714e8c50a434626c184a19bd41b51b13d1967412a2cf6857b8",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.",
       "parsed": {
         "columns": [
@@ -55,18 +57,27 @@
         "total_rows": 1155,
         "returned_rows": 5,
         "truncated": true,
-        "archive_member": "cdr.00012301.0000000000000000.20261215.101703.SPPHLZNP6905_20261215_1015.csv"
+        "archive_member": "cdr.00012301.0000000000000000.20261215.111701.SPPHLZNP6905_20261215_1115.csv"
       }
     },
-    "dashboards": {
-      "successful_json": 11,
+    "dashboard_live": {
+      "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
+      "retrieved_at_utc": "2026-12-15T17:24:01.098596+00:00",
+      "source_lastUpdated": "2026-12-15 11:20:00-0600",
+      "cache_isolation": "Live source fetch plus cached-copy mutation check passed; no second upstream request",
+      "canonical_payload_sha256": "04685940a7e207eba090aa089a8c2a9ef0627301fd35c9dfb537d81bb42b1bc8",
+      "hash_note": "Hash of canonical parsed JSON, not raw HTTP bytes",
+      "interpretation": "Source lastUpdated is retained; not inferred measurement time for every series"
+    },
+    "dashboard_checks": {
+      "successful_json_feeds": 11,
       "excluded_map_http": 404,
-      "checked_interval_utc": [
-        "2026-12-15T16:28:59.335689+00:00",
-        "2026-12-15T16:29:03.106305+00:00"
+      "checked_at_utc": [
+        "2026-12-15T17:22:46.833455+00:00",
+        "2026-12-15T17:22:50.893771+00:00"
       ]
     },
-    "note": "Routine time/size-only verification changes omitted from data files; current ledger summarized here."
+    "note": "Routine timestamp/size-only catalog verification churn not committed; refreshed ledger summarized here."
   },
   "evidence": {
     "instructions": [
@@ -76,7 +87,7 @@
     ],
     "open_issues": 0,
     "dependencies": "No new dependencies; existing pinned requirements",
-    "prior_domain_commit": "b088f51a9dc7b062e4f91145733346dfb991824d"
+    "prior_domain_commit": "64525c21741f489813ba59b4d2b9fbbd0feba4a8"
   },
   "github_actions": {
     "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49585512407",
@@ -84,12 +95,17 @@
     "domain_checkpoint_fresh": true,
     "runtime_status": "partial",
     "harness_pin": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
-    "note": "Separate deterministic runtime; consumes domain state, does not refresh sources. runtime-status.json untouched."
+    "note": "Latest report is valid/fresh but partial and predates the archive guard. Manual dispatch planned after publication; inspect its actual run before claiming CI validation. runtime-status.json remains workflow-owned.",
+    "latest_observed_run_predates_current_fix": true
   },
   "publication": {
-    "connector": "One write attempt denied 403 integration access; stopped",
+    "connector": "403 integration denial on one probe; stopped",
     "cli": "No authenticated GitHub host",
-    "browser": "Signed-in session recovered; candidate files require remote verification"
+    "browser": "Signed-in owner session recovered; submitted files require independent remote verification",
+    "prior_verified_commits": {
+      "mcp": "64525c21741f489813ba59b4d2b9fbbd0feba4a8",
+      "queue": "009ffe43b2a1bd87d8cfbe92549bb5a532136980"
+    }
   },
   "unresolved_gaps": [
     "Authenticated API calls and token renewal unverified; credentials absent",
@@ -100,7 +116,14 @@
   "lessons": [
     "Check time is not measurement/publication time.",
     "Offline tests are not live integration validation.",
-    "Historical identity exposure remains in Git history; no rewrite or restored credits."
+    "Historical identity exposure remains in Git history; no rewrite or restored credits.",
+    "Fresh passing domain checks do not prove that an older workflow run tested a newer commit.",
+    "Protect cached source facts against mutation on initial and cached return paths."
   ],
-  "next_task": "Add dashboard source timestamp preservation regression coverage; preserve raw fields and do not infer missing measurement times."
+  "next_task": "Verify the dispatched runtime checks 26 MCP tests and publishes matching runtime bytes; then assess cache memory limits against observed payloads before adding any new report adapter.",
+  "repair": {
+    "failure": "Nested returned payloads shared references with the source cache, allowing caller mutation of source timestamps/forecast labels",
+    "change": "Deep-copy cache admission and cached responses using standard library; missing source dates stay missing and expired-cache failures remain explicit",
+    "limits": "Copies add parsed-JSON memory overhead; not a total process-memory bound"
+  }
 }

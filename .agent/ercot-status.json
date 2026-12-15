@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T22:32:39.855672+00:00",
+  "checked_at": "2026-12-15T23:30:37.403403+00:00",
   "status": "partial",
-  "inspected_revision": "c0247f6b6467252defd1c204a5081b658e5fa0a8",
+  "inspected_revision": "2c07364a7a68cf01a99d792f2a71ea2b112ca353",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
     "official_refresh_and_tests": "passed",
-    "publish": "Verify remote commit and bytes after submission; receipt saved separately"
+    "publish": "Verify remote commit and exact bytes after submission; receipt saved separately"
   },
   "checks": [
-    "26 Python unit tests passed",
+    "26 unit tests passed",
     "Actual stdio MCP initialize,ten-tool discovery,status and invalid-path smoke passed",
-    "Separate real upstream MCP price smoke passed:1155 validated rows,five returned",
-    "Official refresh_catalog.py completed:425 public-audience entries unchanged;unfiltered index5922 records,new raw hash;11 dashboards JSON succeeded;excluded map404",
-    "Connector baseline blob-hash comparison: no product/data differences except local refresh ledger"
+    "Separate actual upstream price smoke:1155 validated rows,five returned",
+    "Official refresh_catalog.py completed:425 public entries unchanged;11 dashboard JSON successes;excluded map404",
+    "Current GitHub blob comparison found only local verification-ledger changes"
   ],
   "source_freshness": {
     "emil": {
@@ -23,25 +23,25 @@
       "public_audience_records_retained": 425,
       "sha256": "9debc20fc67f9c1718768a220926445c834c939685bca836f5dbe5c692c7aae8",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-15T22:31:34.230838+00:00"
+      "retrieved_at_utc": "2026-12-15T23:29:18.868990+00:00"
     },
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310913787",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310929831",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-15T22:31:32.356629+00:00",
+      "catalog_retrieved_at_utc": "2026-12-15T23:29:11.575613+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-15T22:31:36.212922+00:00",
-      "published_at": "2026-12-15T16:17:01-06:00",
+      "retrieved_at_utc": "2026-12-15T23:29:16.299963+00:00",
+      "published_at": "2026-12-15T17:17:02-06:00",
       "document": {
-        "DocID": "1310913787",
-        "FriendlyName": "SPPHLZNP6905_20261215_1615_csv",
-        "PublishDate": "2026-12-15T16:17:01-06:00",
+        "DocID": "1310929831",
+        "FriendlyName": "SPPHLZNP6905_20261215_1715_csv",
+        "PublishDate": "2026-12-15T17:17:02-06:00",
         "Extension": "zip",
-        "ContentSize": "8447",
+        "ContentSize": "6020",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310913787"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310929831"
       },
-      "sha256": "97e95f64558c4822b389be2dbe1e64b8162740a7dbd0cb256c746694d9356644",
+      "sha256": "c7b58b1b106e0c91f203421ac71614b3570fe5fb6826abf1db17291fd4980723",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.",
       "parsed": {
         "columns": [
@@ -56,12 +56,22 @@
         "total_rows": 1155,
         "returned_rows": 5,
         "truncated": true,
-        "archive_member": "cdr.00012301.0000000000000000.20261215.161701.SPPHLZNP6905_20261215_1615.csv"
+        "archive_member": "cdr.00012301.0000000000000000.20261215.171702.SPPHLZNP6905_20261215_1715.csv"
       }
     },
     "dashboard_success_count": 11,
     "excluded_map_http": 404,
-    "note": "Unfiltered EMIL index changed from5916 to5922 records; retained425 public metadata entries are byte-identical. Current full refresh ledger retained privately; no timestamp/size-only pack changes published. No claim about restricted content."
+    "supply_demand": {
+      "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
+      "fetch_started_at_utc": "2026-12-15T23:29:14.292168+00:00",
+      "sha256": "b1827282578975e3141d116ebd931b522d08d2de78d21199727bc09d66133650",
+      "bytes": 80997,
+      "retrieved_at_utc": "2026-12-15T23:29:14.373669+00:00",
+      "source_time_fields": {
+        "lastUpdated": "2026-12-15 17:25:00-0600"
+      }
+    },
+    "note": "425 retained public metadata entries unchanged. Raw captures/full refresh ledger retained privately; timestamp/size-only pack changes omitted."
   },
   "github_actions": {
     "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49648538239",
@@ -74,8 +84,10 @@
     "harness_tests": 17,
     "main_behavior_tests": 26,
     "published_runtime_commit": "0d2fbcf045f555f5b23389912b1e4d19eccfece8",
-    "verification": "Fresh workflow/runtime files and latest run listing agree; no newer run returned. Prior job-log receipt is historical, not rerun this invocation.",
-    "note": "GitHub Actions execution is separate from engineering and does not refresh domain sources. runtime-status.json is untouched."
+    "verification": "Fresh deployed workflow/runtime bytes and latest run listing inspected. Workflows active; latest returned runs are successful push events at21:12UTC; no newer run returned. Manual dispatch will be attempted after domain publication; receipt saved separately.",
+    "note": "GitHub Actions execution is separate from engineering and does not refresh domain sources. runtime-status.json is untouched.",
+    "runtime_report_age_seconds": 8284,
+    "runtime_report_over_two_hours_old": true
   },
   "evidence": {
     "instructions": [
@@ -83,32 +95,33 @@
       "MAINTENANCE.md",
       "infrastructure-toolkit/.agent/README.md"
     ],
-    "prior_domain_revision": "0d2fbcf045f555f5b23389912b1e4d19eccfece8",
+    "prior_domain_revision": "2c07364a7a68cf01a99d792f2a71ea2b112ca353",
     "open_non_PR_issues": 0,
-    "dependencies": "Existing pinned dependencies installed; no dependency or product code changes",
-    "recovery": "Fresh GitHub connector files at inspected revision; direct Git TLS validation failed twice and was not weakened",
+    "dependencies": "Existing pinned dependencies available; no product-code or dependency changes",
+    "recovery": "Fresh authoritative GitHub tree; reused local bytes verified against current blob SHA; missing ledger fetched at inspected revision.",
     "credentials_present": {
       "ERCOT_SUBSCRIPTION_KEY": false,
       "ERCOT_ID_TOKEN": false
     }
   },
   "publication": {
-    "connector": "One SHA-checked MCP status update returned403 integration denial; no repeated denied writes",
+    "connector": "One concrete SHA-checked MCP status update denied403 integration access; no repeated denied writes",
     "cli": "No authenticated GitHub host",
-    "browser": "Authorized signed-in browser fallback; commit and bytes verified separately after upload",
-    "runtime_status_file": "Workflow-owned; untouched"
+    "browser": "Authorized signed-in fallback; publication receipt verified separately after upload",
+    "runtime_status_file": "Workflow-owned; untouched by engineering"
   },
   "unresolved_gaps": [
     "Authenticated API calls and token renewal unverified; required credentials absent",
     "Queue Explorer hosted/browser QA unfinished; no homepage and has_pages=false",
     "Locational-map website feed remains excluded after404",
-    "External regulatory/plant/weather sources remain guides"
+    "External regulatory/plant/weather sources remain guides",
+    "Latest observed Actions runtime report exceeds two hours; hourly scheduler liveness not established by active workflow state"
   ],
   "lessons": [
-    "Source measurement/publication/fetch times are separate from this check time.",
-    "Offline tests and captured-byte replay do not establish live integration.",
-    "Preserve passed proposal checks when its code is unchanged; do not manufacture feature or source-data churn.",
-    "Historical identities remain in Git history; no rewrite or restored personal credits."
+    "Measurement, publication, retrieval and check times have separate meanings.",
+    "Offline tests do not establish live integration.",
+    "Active workflow state and historical push success do not establish hourly scheduler liveness.",
+    "Historical identity exposure remains in Git history; no rewrite or restored credits."
   ],
   "review_proposal": {
     "url": "https://github.com/sp33dracerx/ercot-mcp/pull/1",

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T05:30:51.326627+00:00",
+  "checked_at": "2026-12-16T06:28:29.992131+00:00",
   "status": "partial",
-  "inspected_revision": "d7645d7d6db801154b9a601de7aba0212a0625ca",
+  "inspected_revision": "8166280d74b28039261ed61866f3dd807ca12b01",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
@@ -24,25 +24,25 @@
       "public_audience_records_retained": 425,
       "sha256": "9debc20fc67f9c1718768a220926445c834c939685bca836f5dbe5c692c7aae8",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-16T05:30:18.158530+00:00"
+      "retrieved_at_utc": "2026-12-16T06:27:44.981692+00:00"
     },
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311023341",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311038578",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-16T05:30:15.102409+00:00",
+      "catalog_retrieved_at_utc": "2026-12-16T06:27:42.211811+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-16T05:30:18.771016+00:00",
-      "published_at": "2026-12-15T23:17:01-06:00",
+      "retrieved_at_utc": "2026-12-16T06:27:47.641954+00:00",
+      "published_at": "2026-12-16T00:17:02-06:00",
       "document": {
-        "DocID": "1311023341",
-        "FriendlyName": "SPPHLZNP6905_20261215_2315_csv",
-        "PublishDate": "2026-12-15T23:17:01-06:00",
+        "DocID": "1311038578",
+        "FriendlyName": "SPPHLZNP6905_20261216_0015_csv",
+        "PublishDate": "2026-12-16T00:17:02-06:00",
         "Extension": "zip",
-        "ContentSize": "8784",
+        "ContentSize": "8744",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311023341"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311038578"
       },
-      "sha256": "3ad3828292ce208156620abc7061aa378115185e5befd0507273c77159fd30f0",
+      "sha256": "ec4a503de9a2301c119e4bf616bd96349151050c292dcb621c3f6911c5b1487f",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.",
       "parsed": {
         "columns": [
@@ -57,17 +57,17 @@
         "total_rows": 1155,
         "returned_rows": 5,
         "truncated": true,
-        "archive_member": "cdr.00012301.0000000000000000.20261215.231701.SPPHLZNP6905_20261215_2315.csv"
+        "archive_member": "cdr.00012301.0000000000000000.20261216.001702.SPPHLZNP6905_20261216_0015.csv"
       }
     },
     "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-16T05:30:13.281951+00:00",
-      "sha256": "34d8d2c9305a8e3c6f7cc9e96449b1a85c5ef1383dfc042947a8d854085c784d",
-      "bytes": 79694,
-      "retrieved_at_utc": "2026-12-16T05:30:13.360763+00:00",
+      "fetch_started_at_utc": "2026-12-16T06:27:33.255562+00:00",
+      "sha256": "4fbce906532c10c9c275dfb9f745399bd60cdc4072876646697bff279fe656c7",
+      "bytes": 84847,
+      "retrieved_at_utc": "2026-12-16T06:27:38.030771+00:00",
       "source_time_fields": {
-        "lastUpdated": "2026-12-15 23:25:00-0600"
+        "lastUpdated": "2026-12-16 00:25:00-0600"
       }
     },
     "note": "Current raw captures and full ledger retained privately. Timestamp/size-only pack churn omitted; public gates preserved."
@@ -81,14 +81,15 @@
       0,
       0
     ],
-    "runtime_report_age_seconds": 6980,
+    "runtime_report_age_seconds": 10438,
     "workflow_state": "active",
     "scheduled_run_total": 0,
     "latest_event": "workflow_dispatch",
     "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "verification": "Fresh workflow/runtime bytes and latest manual run listing agree. Retained prior17-test harness and repository results;no new Actions execution claimed.",
+    "verification": "Current deployed workflow/runtime bytes inspected. Prior manual execution retained; runtime is now older than two hours. No scheduled event returned and no new Actions run claimed.",
     "note": "Actions runtime is separate from engineering; it does not refresh domain data.",
-    "runtime_report_over_two_hours_old": false
+    "runtime_report_over_two_hours_old": false,
+    "runtime_report_stale": true
   },
   "evidence": {
     "recovery": "Current GitHub tree and ownership verified; all reused local bytes matched current blob SHA. Missing baseline files fetched at inspected revision.",
@@ -110,9 +111,9 @@
     }
   },
   "publication": {
-    "connector": "Last concrete SHA-checked contents replacement403 retained from prior checkpoint;no evidence of access change,so identical denied mutation not repeated",
-    "cli": "No authenticated GitHub host",
-    "browser": "Authorized signed-in fallback;verify final commit and bytes separately",
+    "connector": "Last actual contents replacement returned403; no evidence of changed access; repeated identical denied write omitted.",
+    "cli": "gh auth status: no authenticated host this invocation",
+    "browser": "Authorized signed-in fallback; verify final remote commit and bytes; receipt retained separately",
     "runtime_status_file": "Workflow-owned; untouched"
   },
   "unresolved_gaps": [
@@ -128,7 +129,7 @@
     "Scheduler delay/drop is documented by GitHub but is not a proven cause here.",
     "Historical identity exposure remains in Git history; no rewrite or restored personal credits."
   ],
-  "next_task": "Verify mobile viewport and a second browser when supported;monitor public asset hashes after meaningful changes. Preserve source gates and investigate absent scheduled Actions events separately.",
+  "next_task": "Verify mobile and a second browser when supported; otherwise monitor hosted asset parity, official source gates and the first actual scheduled Actions event. Preserve pending independent review and source histories.",
   "review_proposal": {
     "url": "https://github.com/sp33dracerx/ercot-mcp/pull/1",
     "head": "b8e954dd4b8908a0cc4e97acaee466d7912c45dd",
@@ -188,29 +189,29 @@
     "current_asset_checks": [
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/index.html",
-        "retrieved_at": "2026-12-16T05:30:10.629278+00:00",
+        "retrieved_at": "2026-12-16T06:27:32.894405+00:00",
         "sha256": "db40f746db6c68b79e50a06ad035a71490e9adfa76987ab2542ff31a4322d28a",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/app.js",
-        "retrieved_at": "2026-12-16T05:30:10.772433+00:00",
+        "retrieved_at": "2026-12-16T06:27:33.048873+00:00",
         "sha256": "cfc4e55be605076a35a67822773c2c6c2855a69e1ea74c0f353e11de11c662b6",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/style.css",
-        "retrieved_at": "2026-12-16T05:30:10.900668+00:00",
+        "retrieved_at": "2026-12-16T06:27:33.317063+00:00",
         "sha256": "fde5bc3b5c3160b36dbd94863db0a407762db00bf82a461edc402912ffb564fc",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/data/queue.json",
-        "retrieved_at": "2026-12-16T05:30:11.300375+00:00",
+        "retrieved_at": "2026-12-16T06:27:33.756431+00:00",
         "sha256": "6c328d358b1b2b814b750587f1facdac6973fc5b9e4bd1298227353824cbceeb",
         "matches_current_repository": true
       }
     ],
-    "scope_note": "Prior actual desktop browser QA retained;this invocation independently compared all four live asset bytes. No new browser or mobile/second-engine validation claimed."
+    "scope_note": "Prior actual desktop QA retained with original timestamp. Current four hosted asset hashes rechecked; no new mobile or second-engine validation."
   }
 }

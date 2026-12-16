@@ -1,3 +1,54 @@
+# Public catalog refresh: 2026-12-16
+
+The current official website index now yields 423 public-audience records,
+compared with 425 in the prior snapshot. NP6-651-M and NP6-652-M are absent
+from the raw index; all 423 retained normalized records are otherwise unchanged.
+The index contains 5,921 total records. Its original SHA-256 is
+6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea,
+fetched 2026-12-16T18:29:38.377907+00:00. This is retrieval time, not product
+publication, measurement or an effective retirement date.
+
+NP6-653-M remains Public in the current index. Earlier descriptions of both
+legacy entries identify it as their successor. Live legacy detail URLs returned
+HTTP200 generic pages without the expected EMIL content; this does not prove
+cancellation or changed access. Cached search pages still show the prior
+metadata. The refresh follows the current public index and makes no status
+inference from absence. Historical snapshot content remains in Git history.
+
+Public audience filtering is unchanged: 422 retained entries explicitly have
+Public classification; the remaining entry lacks classification and remains
+excluded from automatic report-file lookup. Both removed report types now fail
+that gate. No private or authenticated report data were collected.
+
+The 38 MCP tests and actual eleven-tool stdio smoke passed again after the
+catalog change. A separate actual MCP catalog smoke confirmed 423 entries,
+absent legacy searches, the retained successor and explicit rejection of both
+removed report types. The first private catalog smoke omitted the SDK text-result
+fallback for its final count check; corrected on the second attempt. This was
+a verification-script failure, not a product failure. Existing live price/outage calls passed; their report
+metadata remain unchanged. Queue's 24 tests and JavaScript checks passed;
+November/October GIS snapshots are unchanged. No new tool or dependency.
+
+The verification ledger accompanies the meaningful catalog update. Readme
+counts are corrected, and pack coverage notes now reflect the existing public
+outage reader and verified public price reader. Code licenses and ERCOT data
+terms remain separate; third-party notices are unchanged.
+
+Official primary sources:
+- https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json
+- https://www.ercot.com/mp/data-products/data-product-details?id=np6-653-m
+- https://www.ercot.com/mp/data-products/data-product-details?id=np6-651-m
+- https://www.ercot.com/mp/data-products/data-product-details?id=np6-652-m
+
+No new GitHub Actions execution is claimed. The previous manual MCP runtime
+report and Queue runtime report are now stale; hourly scheduling remains
+unverified. Queue heartbeat publication remains policy-blocked. The independent
+cache-budget proposal remains open and unapproved.
+
+Next: inspect the next official catalog revision and scheduled Actions event;
+verify any new source change or runtime publication against its actual bytes.
+Preserve source gates and do not treat absence as cancellation.
+
 # Public outage-reader checkpoint: 2026-12-16
 
 Added one bounded public capability, `get_resource_outage_capacity`, for report

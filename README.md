@@ -6,7 +6,7 @@ Licensed under the MIT License. See [LICENSE](LICENSE). The license covers this 
 
 ## BIG DAWG PACK
 
-[Explore the pack](big_dawg_pack/README.md): 425 public-audience ERCOT product metadata entries, eleven verified dashboard feeds, searchable catalog tools, public report-file discovery, source checks and a broader OSINT research map. This is expanded documented coverage, not a claim to possess every ERCOT dataset.
+[Explore the pack](big_dawg_pack/README.md): 423 public-audience ERCOT product metadata entries, eleven verified dashboard feeds, searchable catalog tools, public report-file discovery, source checks and a broader OSINT research map. This is expanded documented coverage, not a claim to possess every ERCOT dataset.
 
 New tools: `search_data_catalog`, `list_dashboard_feeds`, `get_dashboard`, `list_report_files`. Keep the `big_dawg_pack` folder beside `server.py` when installing.
 

@@ -117,3 +117,10 @@ Dashboard demand excludes energy storage charging per ERCOT's description. Prese
 See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and changes, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Optional live validation (performs two public network reads): `python tests/live_price_smoke.py`. Use `--evidence /path/to/evidence.json` to save provenance and counts. This is separate from mocked unit tests.
+
+### Cache budget review
+
+This branch proposes an estimated 64 MiB retained-result budget in addition to
+the 32-entry cache. See [CACHE_BUDGET_REVIEW.md](CACHE_BUDGET_REVIEW.md) for
+measurements, alternatives, admission behavior and accounting limitations.
+The policy remains subject to review before merging.

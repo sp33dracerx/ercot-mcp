@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T01:26:39.912023+00:00",
+  "checked_at": "2026-12-16T01:31:35.117303+00:00",
   "status": "partial",
-  "inspected_revision": "348f53df4059d4bf460c5689fa3348c6d05c673d",
+  "inspected_revision": "28eb6e089d8365b78328e2bb1d926e212b1b0bc9",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
@@ -23,14 +23,14 @@
       "public_audience_records_retained": 425,
       "sha256": "9debc20fc67f9c1718768a220926445c834c939685bca836f5dbe5c692c7aae8",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-16T01:25:59.152827+00:00"
+      "retrieved_at_utc": "2026-12-16T01:31:28.103062+00:00"
     },
     "live_price": {
       "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310962419",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-16T01:25:54.318481+00:00",
+      "catalog_retrieved_at_utc": "2026-12-16T01:31:20.394962+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-16T01:25:57.787461+00:00",
+      "retrieved_at_utc": "2026-12-16T01:31:23.518423+00:00",
       "published_at": "2026-12-15T19:17:01-06:00",
       "document": {
         "DocID": "1310962419",
@@ -61,12 +61,12 @@
     },
     "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-16T01:25:55.271963+00:00",
-      "sha256": "d11752ed0abc7cdf0990f41efb8fe401eda6c59b82a30c200dd797a064332de2",
-      "bytes": 80578,
-      "retrieved_at_utc": "2026-12-16T01:25:55.354526+00:00",
+      "fetch_started_at_utc": "2026-12-16T01:31:23.403104+00:00",
+      "sha256": "3cfb5bfc50d902fd2e158188e8935d0b6bd99e92ff47077ee6e67581d87da057",
+      "bytes": 80542,
+      "retrieved_at_utc": "2026-12-16T01:31:23.637085+00:00",
       "source_time_fields": {
-        "lastUpdated": "2026-12-15 19:20:00-0600"
+        "lastUpdated": "2026-12-15 19:30:00-0600"
       }
     },
     "note": "Current raw captures and full ledger retained privately. Timestamp/size-only pack churn omitted; public gates preserved."
@@ -80,13 +80,14 @@
       0,
       0
     ],
-    "runtime_report_age_seconds": 6812,
+    "runtime_report_age_seconds": 7108,
     "workflow_state": "active",
     "scheduled_run_total": 0,
     "latest_event": "workflow_dispatch",
     "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "verification": "Current workflow/runtime bytes and run listing agree. Prior manual execution/publication receipt remains historical; no new Actions execution claimed.",
-    "note": "Actions runtime is separate from engineering; it does not refresh domain data."
+    "note": "Actions runtime is separate from engineering; it does not refresh domain data.",
+    "runtime_report_over_two_hours_old": false
   },
   "evidence": {
     "recovery": "Current GitHub tree and ownership verified; all reused local bytes matched current blob SHA. Missing baseline files fetched at inspected revision.",
@@ -113,12 +114,14 @@
       "actions_status": "operational",
       "reported_active_incidents": 0,
       "interpretation": "Aggregate status counterevidence only; does not establish scheduler health for these repositories or root cause."
-    }
+    },
+    "platform_status_note": "Prior aggregate status observation retained as historical evidence;not fetched again this invocation.",
+    "publication_access": "Current CLI auth check still has no authenticated GitHub host;read access does not establish write access."
   },
   "publication": {
-    "connector": "One concrete SHA-checked status replacement denied403 integration access;no repeated denied writes",
+    "connector": "Recent concrete SHA-checked contents replacement403 retained from prior checkpoint;not retried minutes later",
     "cli": "No authenticated GitHub host",
-    "browser": "Authorized signed-in fallback; final remote commit and exact-byte receipt stored separately",
+    "browser": "Authorized signed-in fallback;final remote commit and exact-byte verification stored separately",
     "runtime_status_file": "Workflow-owned; untouched"
   },
   "unresolved_gaps": [

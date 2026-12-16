@@ -1,6 +1,6 @@
 # SP33D ERCOT MCP
 
-Connect an MCP-compatible AI assistant to ERCOT supply/demand, generation fuel mix, and the authenticated public-report catalog. An independent open-source project by SP33D. Not affiliated with or endorsed by ERCOT.
+Connect an MCP-compatible AI assistant to ERCOT supply/demand, generation fuel mix, and the authenticated public-report catalog. An independent open-source project. Not affiliated with or endorsed by ERCOT.
 
 Licensed under the MIT License. See [LICENSE](LICENSE). The license covers this project's code, not ERCOT data or third-party dependencies. ERCOT data access and use remain subject to ERCOT terms.
 

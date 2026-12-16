@@ -1,3 +1,47 @@
+# Response-buffer checkpoint: 2026-12-16
+
+The JSON and settlement-price downloaders appended each decoded HTTP chunk
+before checking their existing 8 MB and 2 MB limits. An oversized chunk could
+therefore grow the retained response buffer beyond its cap before rejection.
+Both paths now check the prospective size before appending. Existing caps,
+explicit errors, public catalog/document gates, source values and cache behavior
+are preserved. No dependency or tool signature changed.
+
+Two regression methods reproduced the failure: with a four-byte fixture cap,
+both buffers retained five bytes before raising. After the fix they stay within
+the cap, close rejected streams, stop before consuming further chunks and accept
+valid responses exactly at the cap. Rejected JSON is not cached. The fixtures
+simulate decoded chunks and measure retained bytearray length; they are not live
+integration or process-memory measurements. A chunk already exists when the
+application receives it. HTTP decoding, parser objects, cache copies and allocator
+overhead remain outside this retained-buffer bound.
+
+All 28 MCP unit tests and the actual ten-tool stdio initialize/discovery/status/
+error smoke passed. A separate real MCP price call through the modified JSON
+catalog and price download paths validated 1,155 rows and returned five from
+DocID 1311152595, published 2026-12-16T07:17:01-06:00. Exact source hashes and
+retrieval times are recorded in the domain checkpoint; publication/retrieval
+times are not delivery times. All 24 Queue tests and JavaScript checks remained
+passed. Both official refreshes found no substantive catalog/GIS change, and
+monthly histories were retained. No new adapter was added.
+
+This local ordering repair required repository evidence and failing resource
+regressions; additional external research would not establish that invariant.
+Live validation used official sources:
+
+- https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301
+- https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311152595
+
+Applicable ERCOT data terms still govern upstream use; the code license grants
+no additional data rights. Authenticated calls/token renewal remain unverified.
+The separate cache-budget proposal still requires independent review and is not
+part of this fix. Historical identities and license notices were not rewritten.
+
+Next: inspect one recent public NP3-233-CD CSV using the existing public metadata
+and document-security gates before proposing an outage reader. Current EMIL
+metadata describes an Outage Scheduler lookahead for the next 168 hours, not
+observed telemetry; actual file schema and units remain unverified.
+
 # Maintenance checkpoint: 2026-12-11
 
 ## Scope and acceptance

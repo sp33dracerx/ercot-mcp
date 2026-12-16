@@ -61,9 +61,10 @@ class ErcotClient:
                         response.raise_for_status()
                         chunks = bytearray()
                         async for chunk in response.aiter_bytes():
-                            chunks.extend(chunk)
-                            if len(chunks) > MAX_BYTES:
+                            # Reject before retaining a chunk that crosses the cap.
+                            if len(chunks) + len(chunk) > MAX_BYTES:
                                 raise ValueError('ERCOT response exceeds 8 MB. Narrow filters or page size.')
+                            chunks.extend(chunk)
                         payload = json.loads(chunks)
                         source = str(response.url)
             except httpx.HTTPStatusError as exc:
@@ -226,9 +227,9 @@ async def get_settlement_point_prices(doc_id: str = '', limit: int = 100) -> dic
                 response.raise_for_status()
                 content = bytearray()
                 async for chunk in response.aiter_bytes():
-                    content.extend(chunk)
-                    if len(content) > MAX_DOWNLOAD:
+                    if len(content) + len(chunk) > MAX_DOWNLOAD:
                         raise ValueError('Price download exceeds 2 MB')
+                    content.extend(chunk)
     except httpx.HTTPStatusError as exc:
         raise ValueError(f'ERCOT price download HTTP {exc.response.status_code}; no price data returned') from None
     except (httpx.HTTPError, ImportError):

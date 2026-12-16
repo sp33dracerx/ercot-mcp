@@ -2,6 +2,49 @@
 
 A public-data coverage expansion for ERCOT dashboards and report discovery.
 
+## Refresh downloader buffer checkpoint: 2026-12-16
+
+`refresh_catalog.py` now checks the prospective decoded-response size before
+appending a chunk. Previously the retained buffer could exceed its configured
+cap before rejection. The existing limits remain 50 MB for the website index
+and 8 MB for each dashboard; source audience/classification gates, hashes and
+explicit errors are unchanged. No dependency or tool signature changed.
+
+Two offline regression methods cover oversized first/later chunks, rejection
+before retained-buffer growth, stream closure, an unread tail and acceptance
+exactly at the cap. Both oversized subcases retained five bytes with a four-byte
+fixture cap before the repair; they now stay within the cap. These are simulated
+decoded chunks, not live integration or process-memory measurements. A chunk
+already exists when the helper receives it; HTTP decoding, parser objects and
+allocator overhead are outside this retained-buffer bound.
+
+All 40 MCP tests and actual eleven-tool stdio smoke passed after the repair.
+The real modified refresh script retained the same 423 public-audience entries
+and checked eleven JSON feeds successfully; the locational-map404 stays excluded.
+The separate Queue refresh found no November/October workbook change. Its 24
+tests and JavaScript checks passed, and four hosted assets matched current source
+bytes. Separate real MCP price/outage calls validated 1,155/192 rows. Mocked
+resource tests remain distinct from these bounded live reads.
+
+A new scheduled Actions run in each repository passed and published its own
+runtime report, independently verified from logs, commit scope and exact source
+bytes. Those runs predate this repair: MCP ran 38 tests, Queue ran 24, and both
+ran 17 harness rejection tests. This engineering run's 40-test result is separate.
+One new scheduled event establishes later execution, not reliable hourly cadence.
+Queue's domain heartbeat remains stale because its publication route is still
+policy-blocked; its passing product checks do not refresh that heartbeat.
+
+This local ordering repair was established by source inspection and failing
+resource regressions; additional web research would not prove that invariant.
+Live primary sources remain the official index and allowlisted dashboard URLs
+recorded in the verification ledger and current domain checkpoint. ERCOT data
+terms remain separate from the code license. No private report data, personal
+credits, credentials or permissions were added; required notices are unchanged.
+
+Next: verify the next scheduled runtime executes the new 40-test suite and
+publishes matching bytes; continue official source rollover checks and preserve
+monthly histories. Do not repeat manual dispatch as a substitute for scheduling.
+
 ## What is actually included
 
 - 423 public-audience ERCOT EMIL product metadata records captured from ERCOT's own website index. 422 explicitly carry a Public security classification; one lacks classification and is excluded from automatic report-file lookup.

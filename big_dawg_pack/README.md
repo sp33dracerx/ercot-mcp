@@ -4,13 +4,13 @@ A public-data coverage expansion for ERCOT dashboards and report discovery.
 
 ## What is actually included
 
-- 425 public-audience ERCOT EMIL product metadata records captured from ERCOT's own website index. 424 explicitly carry a Public security classification; one lacks classification and is excluded from automatic report-file lookup.
+- 423 public-audience ERCOT EMIL product metadata records captured from ERCOT's own website index. 422 explicitly carry a Public security classification; one lacks classification and is excluded from automatic report-file lookup.
 - Eleven live-verified JSON dashboard feeds, covering supply/demand, PRC, generation outages, fuel mix, storage, combined wind/solar, system demand, ancillary services, DC ties, weather and system prices.
 - A searchable MCP catalog, feed discovery, allowlisted dashboard retrieval and public-classified report-file discovery.
 - A verification ledger containing source URLs, check timestamps, response sizes and outcomes.
 - An OSINT source guide for historical prices, queue reports, disclosures, adequacy, transmission, policy, weather, plant data and company filings.
 
-The original full website metadata index returned 5,916 entries with a mixture of audiences. Only public-audience records were retained. The saved metadata index is not a dump of underlying reports. Some products are inactive, unavailable, credential-dependent or metadata-only; consult each product page.
+The current full website metadata index returned 5,921 entries with a mixture of audiences, fetched on 2026-12-16 at 18:29 UTC. Only 423 public-audience records were retained. The verification ledger records the original index SHA-256 and retrieval time; these are not product publication or measurement times. Two previously included legacy entries, NP6-651-M and NP6-652-M, are absent from this index. Absence does not establish cancellation, changed permissions or an effective retirement date. NP6-653-M remains listed; the earlier product descriptions identify it as their successor. The saved metadata index is not a dump of underlying reports. Some products are inactive, unavailable, credential-dependent or metadata-only; consult each product page.
 
 ## Coverage status
 
@@ -21,13 +21,14 @@ The original full website metadata index returned 5,916 entries with a mixture o
 | Public report file catalogs | GIS live-tested; generic connector included | Anonymous where ERCOT publishes files |
 | API public-report catalog and filtered reports | Existing connector; user authentication untested | ERCOT subscription key + current ID token |
 | NP6-905-CD CSV / single-CSV ZIP contents | Bounded MCP reader, live-tested | Anonymous public catalog-listed files |
+| NP3-233-CD CSV / single-CSV ZIP contents | Bounded MCP outage-capacity reader, live-tested; scheduler records, not observed telemetry | Anonymous public catalog-listed files |
 | Other XLSX / ZIP / CSV report contents | File links discoverable; not parsed by MCP | Download and use a format-specific parser |
 | GIS workbook processing | Separate open-source Queue Explorer | See linked project |
 | Historical archives | Product-dependent | Public website or ERCOT Data Access Portal |
 | PUCT / EIA / FERC / NOAA / SEC | Research source guide only | Not connected through this server |
 | Private or restricted operational data | Not collected | No claim of access |
 
-The website-listed lmpContourMap.json feed failed its HTTP check and is recorded as failed, not exposed as a working feed. Real-time settlement-point pricing and detailed locational data can be discovered separately through EMIL and the authenticated API; those payloads have not been tested here.
+The website-listed lmpContourMap.json feed failed its HTTP check and is recorded as failed, not exposed as a working feed. The NP6-905-CD public CSV price reader has been tested live. Authenticated price/report calls and detailed locational payloads remain unverified; public file parsing does not validate authenticated API access.
 
 ## Use through MCP
 

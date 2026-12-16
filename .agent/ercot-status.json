@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T01:31:35.117303+00:00",
+  "checked_at": "2026-12-16T02:38:58.784693+00:00",
   "status": "partial",
-  "inspected_revision": "28eb6e089d8365b78328e2bb1d926e212b1b0bc9",
+  "inspected_revision": "a4cfeabd27abd53ce1f5896156b78d374c4e8653",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
@@ -14,7 +14,8 @@
     "Actual stdio initialize,ten-tool discovery,status and invalid-path smoke passed",
     "Separate real upstream MCP price smoke:1155 validated rows,five returned",
     "Official refresh_catalog.py passed:425 public metadata entries unchanged;11 dashboard JSON successes;excluded map404",
-    "Baseline comparison:only local refresh ledger changes;no product/data patch"
+    "Baseline comparison:only local refresh ledger changes;no product/data patch",
+    "Public dashboard asset bytes verified and actual desktop browser search/filter/Changes/ledger/CSV checks passed"
   ],
   "source_freshness": {
     "emil": {
@@ -23,25 +24,25 @@
       "public_audience_records_retained": 425,
       "sha256": "9debc20fc67f9c1718768a220926445c834c939685bca836f5dbe5c692c7aae8",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-16T01:31:28.103062+00:00"
+      "retrieved_at_utc": "2026-12-16T02:30:19.563637+00:00"
     },
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310962419",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310977257",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-16T01:31:20.394962+00:00",
+      "catalog_retrieved_at_utc": "2026-12-16T02:30:10.766762+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-16T01:31:23.518423+00:00",
-      "published_at": "2026-12-15T19:17:01-06:00",
+      "retrieved_at_utc": "2026-12-16T02:30:16.107577+00:00",
+      "published_at": "2026-12-15T20:17:01-06:00",
       "document": {
-        "DocID": "1310962419",
-        "FriendlyName": "SPPHLZNP6905_20261215_1915_csv",
-        "PublishDate": "2026-12-15T19:17:01-06:00",
+        "DocID": "1310977257",
+        "FriendlyName": "SPPHLZNP6905_20261215_2015_csv",
+        "PublishDate": "2026-12-15T20:17:01-06:00",
         "Extension": "zip",
-        "ContentSize": "7991",
+        "ContentSize": "8444",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310962419"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310977257"
       },
-      "sha256": "1a6d6be25cb7444f920db54ec33da16f26cd75d4c0c7847398751d1afa1331dc",
+      "sha256": "4fc5d14c12349eea424dbeac413164e114f90be92bedf01fc3781c913eeed1f0",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.",
       "parsed": {
         "columns": [
@@ -56,17 +57,17 @@
         "total_rows": 1155,
         "returned_rows": 5,
         "truncated": true,
-        "archive_member": "cdr.00012301.0000000000000000.20261215.191701.SPPHLZNP6905_20261215_1915.csv"
+        "archive_member": "cdr.00012301.0000000000000000.20261215.201701.SPPHLZNP6905_20261215_2015.csv"
       }
     },
     "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-16T01:31:23.403104+00:00",
-      "sha256": "3cfb5bfc50d902fd2e158188e8935d0b6bd99e92ff47077ee6e67581d87da057",
-      "bytes": 80542,
-      "retrieved_at_utc": "2026-12-16T01:31:23.637085+00:00",
+      "fetch_started_at_utc": "2026-12-16T02:30:14.575344+00:00",
+      "sha256": "099f82801cabfcf8ea4b791c0a2e08536d65bc00fdc24e9ca976ed61467bb669",
+      "bytes": 80345,
+      "retrieved_at_utc": "2026-12-16T02:30:14.664135+00:00",
       "source_time_fields": {
-        "lastUpdated": "2026-12-15 19:30:00-0600"
+        "lastUpdated": "2026-12-15 20:25:00-0600"
       }
     },
     "note": "Current raw captures and full ledger retained privately. Timestamp/size-only pack churn omitted; public gates preserved."
@@ -80,14 +81,14 @@
       0,
       0
     ],
-    "runtime_report_age_seconds": 7108,
+    "runtime_report_age_seconds": 11045,
     "workflow_state": "active",
     "scheduled_run_total": 0,
     "latest_event": "workflow_dispatch",
     "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "verification": "Current workflow/runtime bytes and run listing agree. Prior manual execution/publication receipt remains historical; no new Actions execution claimed.",
     "note": "Actions runtime is separate from engineering; it does not refresh domain data.",
-    "runtime_report_over_two_hours_old": false
+    "runtime_report_over_two_hours_old": true
   },
   "evidence": {
     "recovery": "Current GitHub tree and ownership verified; all reused local bytes matched current blob SHA. Missing baseline files fetched at inspected revision.",
@@ -106,30 +107,20 @@
       "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule",
       "reviewed_at": "2026-12-16T00:28:35.670452+00:00",
       "finding": "Prior reviewed GitHub documentation remains applicable; no new documentation read this invocation. Current workflow active; event=schedule total_count0. No cron or permission change justified."
-    },
-    "platform_status": {
-      "source_url": "https://www.githubstatus.com/api/v2/summary.json",
-      "observed_at_utc": "2026-12-16T01:26:40.207823+00:00",
-      "page_updated_at": "2026-12-15T23:57:34.071Z",
-      "actions_status": "operational",
-      "reported_active_incidents": 0,
-      "interpretation": "Aggregate status counterevidence only; does not establish scheduler health for these repositories or root cause."
-    },
-    "platform_status_note": "Prior aggregate status observation retained as historical evidence;not fetched again this invocation.",
-    "publication_access": "Current CLI auth check still has no authenticated GitHub host;read access does not establish write access."
+    }
   },
   "publication": {
-    "connector": "Recent concrete SHA-checked contents replacement403 retained from prior checkpoint;not retried minutes later",
+    "connector": "One SHA-checked concrete Queue README replacement denied403 integration access;not repeated",
     "cli": "No authenticated GitHub host",
-    "browser": "Authorized signed-in fallback;final remote commit and exact-byte verification stored separately",
+    "browser": "Authorized signed-in publication;verify final commit/bytes separately",
     "runtime_status_file": "Workflow-owned; untouched"
   },
   "unresolved_gaps": [
     "Authenticated API calls and token renewal unverified; credentials absent",
-    "Hosted Queue Explorer browser QA unfinished",
     "Locational-map feed excluded after404",
     "External regulatory/plant/weather sources remain guides",
-    "No scheduled Actions run returned; active workflow state and prior manual success do not prove hourly delivery"
+    "No scheduled Actions run returned; active workflow state and prior manual success do not prove hourly delivery",
+    "Hosted desktop Chrome checks passed;mobile and cross-browser QA remain unverified"
   ],
   "lessons": [
     "Source measurement, publication, retrieval and check times are distinct.",
@@ -137,12 +128,62 @@
     "Scheduler delay/drop is documented by GitHub but is not a proven cause here.",
     "Historical identity exposure remains in Git history; no rewrite or restored personal credits."
   ],
-  "next_task": "Inspect the next scheduled Actions event and domain checkpoint consumption; retain absent-event evidence and investigate repository-specific scheduling before changing cron or permissions.",
+  "next_task": "Verify mobile viewport and a second browser when supported;monitor public asset hashes after meaningful changes. Preserve source gates and investigate absent scheduled Actions events separately.",
   "review_proposal": {
     "url": "https://github.com/sp33dracerx/ercot-mcp/pull/1",
     "head": "b8e954dd4b8908a0cc4e97acaee466d7912c45dd",
     "state": "Open;unmerged;no feedback returned;no self-approval",
     "verification_scope": "Prior verified32-test proposal/protocol results retained; proposal code is unchanged and not retested this run",
     "timing_evidence": "Measured offline timing and limits remain in the review document; no repeated benchmark or policy change is claimed."
+  },
+  "hosting": {
+    "site_url": "https://sp33dracerx.github.io/ercot-queue-explorer/",
+    "deployment_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49702312473",
+    "deployed_revision": "8c4c28761c57f1ffa20f2f476354af1cef892e56",
+    "verified_at": "2026-12-16T02:36:07.265104+00:00",
+    "asset_checks": [
+      {
+        "url": "https://sp33dracerx.github.io/ercot-queue-explorer/index.html",
+        "fetch_started_at": "2026-12-16T02:36:00.303795+00:00",
+        "retrieved_at": "2026-12-16T02:36:06.642467+00:00",
+        "bytes": 2923,
+        "sha256": "db40f746db6c68b79e50a06ad035a71490e9adfa76987ab2542ff31a4322d28a",
+        "matches_repository": true
+      },
+      {
+        "url": "https://sp33dracerx.github.io/ercot-queue-explorer/app.js",
+        "fetch_started_at": "2026-12-16T02:36:06.642577+00:00",
+        "retrieved_at": "2026-12-16T02:36:06.777720+00:00",
+        "bytes": 5445,
+        "sha256": "cfc4e55be605076a35a67822773c2c6c2855a69e1ea74c0f353e11de11c662b6",
+        "matches_repository": true
+      },
+      {
+        "url": "https://sp33dracerx.github.io/ercot-queue-explorer/style.css",
+        "fetch_started_at": "2026-12-16T02:36:06.777857+00:00",
+        "retrieved_at": "2026-12-16T02:36:06.934797+00:00",
+        "bytes": 3571,
+        "sha256": "fde5bc3b5c3160b36dbd94863db0a407762db00bf82a461edc402912ffb564fc",
+        "matches_repository": true
+      },
+      {
+        "url": "https://sp33dracerx.github.io/ercot-queue-explorer/data/queue.json",
+        "fetch_started_at": "2026-12-16T02:36:06.934958+00:00",
+        "retrieved_at": "2026-12-16T02:36:07.212673+00:00",
+        "bytes": 1912402,
+        "sha256": "6c328d358b1b2b814b750587f1facdac6973fc5b9e4bd1298227353824cbceeb",
+        "matches_repository": true
+      }
+    ],
+    "browser_checks": {
+      "initial_population": "1745 records,449262.12 signed MW,192 county labels",
+      "search": "16INR0049 gives1 record,203 signed MW",
+      "combined_filter": "Castro+Solar gives4 records,1109.77 signed MW;matches source calculation",
+      "changes": "19INR0100 has0 current matches yet displays prior absent record and does not establish cancellation",
+      "ledger": "Both actual workbook hashes and source publication dates displayed",
+      "csv": "Actual browser download has header and1 expected project row;203 MW",
+      "desktop_visual": "Layout inspected in existing Chrome session",
+      "scope_limit": "One desktop Chrome session;no mobile or cross-browser claim"
+    }
   }
 }

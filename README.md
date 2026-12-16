@@ -18,6 +18,16 @@ The response includes source/catalog URLs, retrieval and publication times, SHA-
 
 Limits: 2 MB downloaded, 8 MB decompressed, one non-encrypted stored/deflated CSV member, 50,000 validated rows, at most 1,000 returned rows, exact seven-column schema and bounded fields. Unsafe member paths, arbitrary URLs, nonpublic/unlisted IDs, unsupported formats, malformed rows and schema drift fail explicitly. It is not a general ZIP/XLSX/XML parser. Keep `price_report.py` beside `server.py` when installing.
 
+## Public resource-outage capacity reader
+
+`get_resource_outage_capacity(doc_id="", limit=100)` reads NP3-233-CD (type 13103) without API credentials. It requires Public audience and classification, then a Public-security document in the recent catalog. It selects the latest CSV variant among 100 public entries, or an explicit listed numeric DocID; arbitrary URLs are rejected.
+
+The exact 14-column CSV schema identifies capacity in MW by load zone and resource category. Values, signs, Date and HourEnding remain source strings. ERCOT describes Outage Scheduler records including derates, rather than observed telemetry. Resource columns exclude IRR and new equipment, which have separate columns; consult the [official product description](https://www.ercot.com/mp/data-products/data-product-details?id=np3-233-cd) for all exclusions. No operation approval, realized outcome, UTC conversion or category sum is inferred.
+
+A live file on 2026-12-16 contained 192 rows, including past and future hours, despite the catalog description's 168-hour lookahead. The reader validates all rows and reports the actual count; it does not enforce 168 rows. Source/catalog URLs, publication/fetch times, original-file and decoded-CSV SHA-256, archive member and truncation are returned. Measurement time remains unknown.
+
+Limits: 2 MB downloaded, 8 MB CSV, one safe non-encrypted stored/deflated ZIP member, 50,000 validated rows, 128-character fields and at most 1,000 returned rows. Plain UTF-8 CSV is also accepted. Schema drift, malformed dates/hours, nonfinite capacities, oversized files and unsupported archives fail explicitly. These limits constrain retained data, not total process memory. Keep `outage_report.py` beside `server.py`; no new dependency is needed. ERCOT attribution and data terms apply; the project's MIT license covers code, not upstream data.
+
 ## What is included
 
 | Tool | Data | Credentials |
@@ -32,6 +42,7 @@ Limits: 2 MB downloaded, 8 MB decompressed, one non-encrypted stored/deflated CS
 | get_dashboard | One allowlisted raw dashboard feed | None |
 | list_report_files | Public-classified report file links and metadata | None |
 | get_settlement_point_prices | Bounded NP6-905-CD CSV/ZIP price rows | None |
+| get_resource_outage_capacity | Bounded NP3-233-CD Outage Scheduler CSV/ZIP MW strings | None |
 
 Responses preserve upstream JSON, source URL, fetch timestamp and cache state. Fetch time is not measurement time. Source timestamps must be checked before calling values current. Dashboard JSON is a website feed and may change independently of the documented Public API. The server does not silently substitute sample or stale data on failures.
 
@@ -117,3 +128,5 @@ Dashboard demand excludes energy storage charging per ERCOT's description. Prese
 See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and changes, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Optional live validation (performs two public network reads): `python tests/live_price_smoke.py`. Use `--evidence /path/to/evidence.json` to save provenance and counts. This is separate from mocked unit tests.
+
+Optional live outage validation (two public reads): `python tests/live_outage_smoke.py --evidence /path/to/evidence.json`. It runs an actual MCP call and remains separate from offline fixtures.

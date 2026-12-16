@@ -1,3 +1,52 @@
+# Public outage-reader checkpoint: 2026-12-16
+
+Added one bounded public capability, `get_resource_outage_capacity`, for report
+NP3-233-CD / type 13103. Fresh public EMIL metadata and the official product page
+identify Outage Scheduler data, including derates, rather than observed telemetry.
+A gated live CSV ZIP, DocID 1311163949, published 2026-12-16T08:00:49-06:00,
+contained 192 hourly rows and 14 columns with explicit MW names. Its raw date/hour
+range ran from 12/15/2026 hour 24 to 12/23/2026 hour 23. The catalog's stated
+168-hour lookahead therefore cannot serve as an exact row-count contract.
+
+Acceptance: validate the full bounded file before returning a limited prefix,
+preserve signed capacity/date/hour strings and hashes, reject nonpublic/unlisted
+IDs and unsafe/oversized archives, and pass an actual MCP upstream call. A strict
+report-specific schema was chosen over a generic parser so schema changes fail
+explicitly. No new dependencies, authenticated calls or timestamp conversions.
+
+All 38 MCP unit tests passed, including ten new offline outage methods. The first
+buffer-fixture attempt also measured the separate JSON listing; it was corrected
+to isolate the outage download before the successful second suite run. No product
+failure was concealed. The actual eleven-tool stdio smoke passed. A separate live
+MCP call validated all 192 rows and returned five from the same public DocID.
+Original ZIP SHA-256: 73c68ebf01c889b47df526d506cad8475b463aef5b326fb3995e47b3e065448d.
+Full retrieval times, catalog hash and decoded-CSV hash are in the domain status.
+Mocks are offline security tests, not live integration evidence.
+
+The earlier live price call validated 1,155 rows. Queue's 24 tests and JavaScript
+checks passed; both refresh scripts found no substantive catalog/GIS change.
+Timestamp-only verification-ledger output was retained privately. Monthly queue
+history and definitions remain intact. No workflow-owned runtime file changed;
+its last scheduled report is stale, so this engineering run does not establish
+hourly runtime continuity. Queue heartbeat publication remains blocked by the
+previously observed browser policy denial; no alternate write route was attempted.
+
+Official sources and applicable access terms:
+- https://www.ercot.com/mp/data-products/data-product-details?id=np3-233-cd
+- https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13103
+- https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311163949
+- https://www.ercot.com/about/governance/legal-notices/terms-of-use
+
+ERCOT data remain subject to ERCOT terms, separate from the code license.
+Authenticated API/token renewal, mobile/second-engine hosting QA and independent
+review of the existing cache-budget proposal remain unresolved. Historical
+identities and required license notices were not rewritten.
+
+Next: verify a subsequent scheduled runtime publication against its actual run
+and remote bytes; retain the outage horizon discrepancy until primary evidence
+resolves it. Publish Queue's prepared heartbeat only through a verified permitted
+write surface after recovering its current head and status SHA.
+
 # Response-buffer checkpoint: 2026-12-16
 
 The JSON and settlement-price downloaders appended each decoded HTTP chunk

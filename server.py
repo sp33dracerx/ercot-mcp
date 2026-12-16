@@ -12,6 +12,7 @@ from pathlib import Path
 import httpx
 from mcp.server.fastmcp import FastMCP
 from price_report import MAX_DOWNLOAD, parse_prices
+from outage_report import MAX_DOWNLOAD as MAX_OUTAGE_DOWNLOAD, parse_outages
 
 DASHBOARDS = {
     'supply-demand': 'https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json',
@@ -241,6 +242,60 @@ async def get_settlement_point_prices(doc_id: str = '', limit: int = 100) -> dic
             'published_at': document.get('PublishDate'), 'document': document,
             'sha256': hashlib.sha256(content).hexdigest(),
             'interpretation': 'Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.',
+            'data': parsed}
+
+
+@mcp.tool()
+async def get_resource_outage_capacity(doc_id: str = '', limit: int = 100) -> dict:
+    """Read public NP3-233-CD Outage Scheduler CSV/ZIP capacity strings in MW.
+
+    Select the latest CSV among the 100 newest public entries, or a listed DocID.
+    These are scheduled outage/derate records, not observed telemetry. Preserve
+    Date/HourEnding without inferred UTC times or a fixed 168-row assumption.
+    """
+    if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if doc_id and (not doc_id.isascii() or not doc_id.isdigit()):
+        raise ValueError('doc_id must be numeric; arbitrary URLs are not accepted')
+    if not any(str(r.get('report_type_id')) == '13103' and r.get('classification') == 'Public'
+               and r.get('audience') == 'Public' for r in CATALOG):
+        raise ValueError('Outage report must have public audience and classification in the saved catalog')
+    listing = await list_report_files(13103, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '13103'
+                  and str(f.get('DocID', '')).isascii() and str(f.get('DocID', '')).isdigit()
+                  and str(f.get('FriendlyName', '')).lower().endswith('_csv')
+                  and str(f.get('Extension', '')).lower() in ('zip', 'csv')
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public CSV outage file')
+    document = candidates[0]
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(content) + len(chunk) > MAX_OUTAGE_DOWNLOAD:
+                        raise ValueError('Outage download exceeds 2 MB')
+                    content.extend(chunk)
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT outage download HTTP {exc.response.status_code}; no outage data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT outage file; no outage data returned') from None
+    parsed = parse_outages(bytes(content), limit)
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'retrieved_at_utc': datetime.now(timezone.utc).isoformat(),
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(), 'measurement_at': None,
+            'interpretation': 'Outage Scheduler capacity in MW, including derates; not observed telemetry. '
+                'Resource columns exclude IRR and new equipment; IRR and new-equipment columns are separate. '
+                'Preserve Date and HourEnding as raw source values; no UTC conversion, fixed horizon, '
+                'commercial-operation inference or reported-outcome claim is made. Publication and fetch '
+                'times are not measurement times. Consult the official product description for exclusions.',
+            'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=np3-233-cd',
             'data': parsed}
 
 

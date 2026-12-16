@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T22:26:27.492849+00:00",
+  "checked_at": "2026-12-16T23:27:56.481987+00:00",
   "status": "partial",
-  "inspected_revision": "aad346ae05769940251f890f49ae971f35c467a9",
+  "inspected_revision": "2035aefb2247c5590c276dcae3e5eeefa5b5a837",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed; fresh owned repository heads/trees, coordinator, AGENTS, dependencies and handoff",
@@ -17,13 +17,13 @@
       "node_DOM_fixture": "passed"
     },
     "actual_MCP": {
-      "protocol_smoke": "passed; initialize,11-tool discovery,status and error checks",
+      "protocol_smoke": "passed;initialize,11-tool discovery,status and error checks",
       "price": "passed;1155validated rows,5returned",
       "outage": "passed;192validated rows,5returned"
     },
     "refreshes": "Both actual scripts passed;423catalog entries,11dashboard JSON feeds;excluded map404;GIS unchanged",
-    "hosting": "Four live HTTP assets match fresh repository bytes; no new interactive/mobile QA",
-    "runtime": "Workflow/report blobs matched fresh trees. Latest Actions execution predates40-test suite; no new run observed."
+    "hosting": "Four live HTTP assets match fresh repository bytes;no new interactive/mobile QA",
+    "runtime": "Workflow/report blobs match fresh trees.Latest Actions execution predates40-test suite;no new run observed."
   },
   "source_freshness": {
     "emil": {
@@ -32,36 +32,36 @@
       "public_audience_records_retained": 423,
       "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-16T22:25:21.852397+00:00",
-      "fetch_started_at_utc": "2026-12-16T22:25:14.796419+00:00",
+      "retrieved_at_utc": "2026-12-16T23:26:32.189949+00:00",
+      "fetch_started_at_utc": "2026-12-16T23:26:25.971247+00:00",
       "bytes": 20449099
     },
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311312607",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311328774",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-16T22:25:20.361419+00:00",
-      "retrieved_at_utc": "2026-12-16T22:25:24.585323+00:00",
-      "published_at": "2026-12-16T16:17:01-06:00",
-      "sha256": "d56e0b10164b1227a843380c9475645dc882e390c2a3626bf4f19a6b3c3e3c22",
+      "catalog_retrieved_at_utc": "2026-12-16T23:26:31.010246+00:00",
+      "retrieved_at_utc": "2026-12-16T23:26:33.173025+00:00",
+      "published_at": "2026-12-16T17:17:01-06:00",
+      "sha256": "a7b6a9f2fb385b87f3e35b7a17a69411334260ce34dd5f7bc6b147d24fba3998",
       "measurement_at": null
     },
     "live_outage": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311308414",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311323230",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13103",
-      "catalog_retrieved_at_utc": "2026-12-16T22:25:20.145424+00:00",
-      "retrieved_at_utc": "2026-12-16T22:25:24.996165+00:00",
-      "published_at": "2026-12-16T16:00:47-06:00",
-      "sha256": "7087e9c973977a5c0a84a22dd4a6ce975193bcc36040f05799b42d9dd71b63a1",
+      "catalog_retrieved_at_utc": "2026-12-16T23:26:32.044074+00:00",
+      "retrieved_at_utc": "2026-12-16T23:26:35.380688+00:00",
+      "published_at": "2026-12-16T17:00:48-06:00",
+      "sha256": "60008dc4716a3b9ab98b459365c1a103b56cff86b4a2e8ee2bd44da13fb5584b",
       "measurement_at": null
     },
     "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-16T22:25:22.599701+00:00",
-      "sha256": "8a1e0bb2a09d0c53017dbfb3ad44b72954f27820d84409cc4b7b7dd007b6dc83",
-      "bytes": 81253,
-      "retrieved_at_utc": "2026-12-16T22:25:22.682562+00:00",
+      "fetch_started_at_utc": "2026-12-16T23:26:32.964867+00:00",
+      "sha256": "587f867f69abac5f237bb578f91a6b55c92b8637e4511c5e54111f9cc23fc85f",
+      "bytes": 104929,
+      "retrieved_at_utc": "2026-12-16T23:26:33.055449+00:00",
       "source_time_fields": {
-        "lastUpdated": "2026-12-16 16:20:00-0600"
+        "lastUpdated": "2026-12-16 17:25:00-0600"
       }
     },
     "dashboard_results": {
@@ -69,7 +69,7 @@
       "excluded_map_http_status": 404
     },
     "note": "Raw captures and refreshed verification ledger retained privately. No substantive catalog or GIS update; publication/fetch times are not measurements. Source date/hour strings and signed quantities preserved.",
-    "interpretation": "Preserve raw delivery/date/hour/DST fields and signed values. Price delivery times, outage scheduled hours, publication and fetch times differ; outage is not observed telemetry. Full raw/protocol provenance retained in private checkpoint."
+    "interpretation": "Preserve raw delivery/date/hour/DST fields and signed values.Publication/fetch times differ from delivery or scheduled hours;outage is not telemetry.Full protocol/raw provenance retained privately."
   },
   "github_actions": {
     "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49878205165",
@@ -78,11 +78,11 @@
     "published_commit": "7bef3b25c671a4fc23f717269d13eb757968538b",
     "published_blob": "14837d854ea84780322ff3a03942e1954980681a",
     "status": "partial",
-    "runtime_report_age_seconds": 12526,
+    "runtime_report_age_seconds": 16215,
     "runtime_report_stale": true,
     "workflow_state": "active",
     "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "latest_run_listing_observed_at": "2026-12-16T22:24:27+00:00",
+    "latest_run_listing_observed_at": "2026-12-16T23:25:35+00:00",
     "new_execution_this_invocation": false,
     "verification": "Current runtime bytes match freshly recovered Git blob; prior publication/log receipts retained. Latest scheduled execution predates refresh-buffer repair:38MCP/24Queue tests, not the current local40MCP tests."
   },
@@ -114,7 +114,7 @@
   "publication": {
     "connector": "Known actual mutation403 unresolved; no repeated identical denied write.",
     "cli": "gh auth status: no authenticated GitHub hosts this invocation.",
-    "browser": "Authorized MCP heartbeat upload; final exact-byte/head receipt stored separately.",
+    "browser": "Authorized MCP heartbeat upload;final exact-byte/head receipt stored separately.",
     "runtime_status_file": "Workflow-owned; recovered only. No engineering mutation, dispatch, pin or permission change."
   },
   "hosting": {
@@ -123,25 +123,25 @@
     "current_asset_checks": [
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/index.html",
-        "retrieved_at": "2026-12-16T22:25:18.478900+00:00",
+        "retrieved_at": "2026-12-16T23:26:29.385919+00:00",
         "sha256": "db40f746db6c68b79e50a06ad035a71490e9adfa76987ab2542ff31a4322d28a",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/app.js",
-        "retrieved_at": "2026-12-16T22:25:18.632367+00:00",
+        "retrieved_at": "2026-12-16T23:26:29.502674+00:00",
         "sha256": "cfc4e55be605076a35a67822773c2c6c2855a69e1ea74c0f353e11de11c662b6",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/style.css",
-        "retrieved_at": "2026-12-16T22:25:18.760601+00:00",
+        "retrieved_at": "2026-12-16T23:26:29.643738+00:00",
         "sha256": "fde5bc3b5c3160b36dbd94863db0a407762db00bf82a461edc402912ffb564fc",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/data/queue.json",
-        "retrieved_at": "2026-12-16T22:25:19.114473+00:00",
+        "retrieved_at": "2026-12-16T23:26:30.005417+00:00",
         "sha256": "6c328d358b1b2b814b750587f1facdac6973fc5b9e4bd1298227353824cbceeb",
         "matches_current_repository": true
       }

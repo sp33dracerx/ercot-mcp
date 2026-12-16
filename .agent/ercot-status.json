@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T00:28:35.670452+00:00",
+  "checked_at": "2026-12-16T01:26:39.912023+00:00",
   "status": "partial",
-  "inspected_revision": "b2aa8baf821527a9db8f2cad3559b759405760bb",
+  "inspected_revision": "348f53df4059d4bf460c5689fa3348c6d05c673d",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
@@ -23,25 +23,25 @@
       "public_audience_records_retained": 425,
       "sha256": "9debc20fc67f9c1718768a220926445c834c939685bca836f5dbe5c692c7aae8",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-16T00:27:38.013547+00:00"
+      "retrieved_at_utc": "2026-12-16T01:25:59.152827+00:00"
     },
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310946995",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310962419",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-16T00:27:33.364553+00:00",
+      "catalog_retrieved_at_utc": "2026-12-16T01:25:54.318481+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-16T00:27:37.695160+00:00",
-      "published_at": "2026-12-15T18:17:01-06:00",
+      "retrieved_at_utc": "2026-12-16T01:25:57.787461+00:00",
+      "published_at": "2026-12-15T19:17:01-06:00",
       "document": {
-        "DocID": "1310946995",
-        "FriendlyName": "SPPHLZNP6905_20261215_1815_csv",
-        "PublishDate": "2026-12-15T18:17:01-06:00",
+        "DocID": "1310962419",
+        "FriendlyName": "SPPHLZNP6905_20261215_1915_csv",
+        "PublishDate": "2026-12-15T19:17:01-06:00",
         "Extension": "zip",
-        "ContentSize": "8143",
+        "ContentSize": "7991",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310946995"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310962419"
       },
-      "sha256": "78fde2f4583b8d9d9c69a653c7a2d2b808f1ac80c150e679a99fbe187c82307b",
+      "sha256": "1a6d6be25cb7444f920db54ec33da16f26cd75d4c0c7847398751d1afa1331dc",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.",
       "parsed": {
         "columns": [
@@ -56,17 +56,17 @@
         "total_rows": 1155,
         "returned_rows": 5,
         "truncated": true,
-        "archive_member": "cdr.00012301.0000000000000000.20261215.181701.SPPHLZNP6905_20261215_1815.csv"
+        "archive_member": "cdr.00012301.0000000000000000.20261215.191701.SPPHLZNP6905_20261215_1915.csv"
       }
     },
     "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-16T00:27:33.126149+00:00",
-      "sha256": "356d59141363f2d75164e777e3733a3c1eac3eb45d5b531f3a5cabd2ccf96a04",
-      "bytes": 80777,
-      "retrieved_at_utc": "2026-12-16T00:27:33.209700+00:00",
+      "fetch_started_at_utc": "2026-12-16T01:25:55.271963+00:00",
+      "sha256": "d11752ed0abc7cdf0990f41efb8fe401eda6c59b82a30c200dd797a064332de2",
+      "bytes": 80578,
+      "retrieved_at_utc": "2026-12-16T01:25:55.354526+00:00",
       "source_time_fields": {
-        "lastUpdated": "2026-12-15 18:25:00-0600"
+        "lastUpdated": "2026-12-15 19:20:00-0600"
       }
     },
     "note": "Current raw captures and full ledger retained privately. Timestamp/size-only pack churn omitted; public gates preserved."
@@ -80,7 +80,7 @@
       0,
       0
     ],
-    "runtime_report_age_seconds": 3328,
+    "runtime_report_age_seconds": 6812,
     "workflow_state": "active",
     "scheduled_run_total": 0,
     "latest_event": "workflow_dispatch",
@@ -104,13 +104,21 @@
     "scheduler_reference": {
       "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule",
       "reviewed_at": "2026-12-16T00:28:35.670452+00:00",
-      "finding": "Default-branch cron at minute13/17 is configured; workflows active. GitHub documents delayed/dropped schedule events and60-day inactivity disablement. Cause unknown; no runtime/workflow changes."
+      "finding": "Prior reviewed GitHub documentation remains applicable; no new documentation read this invocation. Current workflow active; event=schedule total_count0. No cron or permission change justified."
+    },
+    "platform_status": {
+      "source_url": "https://www.githubstatus.com/api/v2/summary.json",
+      "observed_at_utc": "2026-12-16T01:26:40.207823+00:00",
+      "page_updated_at": "2026-12-15T23:57:34.071Z",
+      "actions_status": "operational",
+      "reported_active_incidents": 0,
+      "interpretation": "Aggregate status counterevidence only; does not establish scheduler health for these repositories or root cause."
     }
   },
   "publication": {
-    "connector": "One SHA-checked concrete status update denied403 integration access;no repeat denied writes",
+    "connector": "One concrete SHA-checked status replacement denied403 integration access;no repeated denied writes",
     "cli": "No authenticated GitHub host",
-    "browser": "Authorized signed-in fallback; final commit/byte verification stored separately",
+    "browser": "Authorized signed-in fallback; final remote commit and exact-byte receipt stored separately",
     "runtime_status_file": "Workflow-owned; untouched"
   },
   "unresolved_gaps": [
@@ -126,7 +134,7 @@
     "Scheduler delay/drop is documented by GitHub but is not a proven cause here.",
     "Historical identity exposure remains in Git history; no rewrite or restored personal credits."
   ],
-  "next_task": "Check the next scheduled Actions event and domain checkpoint consumption; if still absent, collect platform scheduling diagnostics without assuming a cron or permission change will fix it.",
+  "next_task": "Inspect the next scheduled Actions event and domain checkpoint consumption; retain absent-event evidence and investigate repository-specific scheduling before changing cron or permissions.",
   "review_proposal": {
     "url": "https://github.com/sp33dracerx/ercot-mcp/pull/1",
     "head": "b8e954dd4b8908a0cc4e97acaee466d7912c45dd",

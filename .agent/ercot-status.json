@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T05:27:34.276591+00:00",
+  "checked_at": "2026-12-18T06:23:43.997155+00:00",
   "status": "partial",
-  "inspected_revision": "48c65bc4f856b3b3ee444cda8cfd95ec311ae9b3",
+  "inspected_revision": "ebd95d601bbded05dcd5eac05fabefdd63bdd8bb",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "Passed;fresh53 GitHub files,all blob hashes,instructions,handoff and ownership;every reused byte matched a fresh Git blob",
@@ -23,7 +23,7 @@
     },
     "refreshes": "Both actual scripts passed;423 public-audience catalog entries;eleven dashboard JSON feeds;map404 excluded;GIS unchanged",
     "hosting": "Four HTTP assets match fresh repository bytes;not new interactive/mobile QA",
-    "runtime": "New scheduled runs verified:17 rejection cases each,40MCP/24Queue tests and protocol/Node checks;actual publication URLs,parents,sole runtime paths and exact Git blobs verified. Queue domain stale."
+    "runtime": "No newer scheduled execution listed. Prior verified runs passed17 rejection cases each,40MCP/24Queue tests and protocol/Node checks;current runtime Git blobs match verified publications. Original times retained;Queue domain stale."
   },
   "source_freshness": {
     "emil": {
@@ -32,52 +32,52 @@
       "public_audience_records_retained": 423,
       "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-18T05:27:09.466895+00:00",
-      "fetch_started_at_utc": "2026-12-18T05:27:03.866280+00:00",
+      "retrieved_at_utc": "2026-12-18T06:23:23.362792+00:00",
+      "fetch_started_at_utc": "2026-12-18T06:23:17.589697+00:00",
       "bytes": 20449099
     },
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311816352",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311832975",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-18T05:27:09.340303+00:00",
+      "catalog_retrieved_at_utc": "2026-12-18T06:23:22.649258+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-18T05:27:12.710077+00:00",
-      "published_at": "2026-12-17T23:17:01-06:00",
+      "retrieved_at_utc": "2026-12-18T06:23:24.711103+00:00",
+      "published_at": "2026-12-18T00:17:01-06:00",
       "document": {
-        "DocID": "1311816352",
-        "FriendlyName": "SPPHLZNP6905_20261217_2315_csv",
-        "PublishDate": "2026-12-17T23:17:01-06:00",
+        "DocID": "1311832975",
+        "FriendlyName": "SPPHLZNP6905_20261218_0015_csv",
+        "PublishDate": "2026-12-18T00:17:01-06:00",
         "Extension": "zip",
-        "ContentSize": "8254",
+        "ContentSize": "7931",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311816352"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311832975"
       },
-      "sha256": "553c8368fe9d12200fc0a37a08cf848c88de7e7d9395dc6c073e1ac7ef3d6e6a",
+      "sha256": "bcc1c3d3f3a9f45dff769af9fbb6b504e47605660a25ee843a4a44177be806e0",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.",
       "parsed": {
         "total_rows": 1155,
         "returned_rows": 5,
         "truncated": true,
-        "archive_member": "cdr.00012301.0000000000000000.20261217.231701.SPPHLZNP6905_20261217_2315.csv"
+        "archive_member": "cdr.00012301.0000000000000000.20261218.001701.SPPHLZNP6905_20261218_0015.csv"
       }
     },
     "live_outage": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311813274",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311828293",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13103",
-      "catalog_retrieved_at_utc": "2026-12-18T05:27:08.650460+00:00",
+      "catalog_retrieved_at_utc": "2026-12-18T06:23:22.734632+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-18T05:27:11.764332+00:00",
-      "published_at": "2026-12-17T23:00:50-06:00",
+      "retrieved_at_utc": "2026-12-18T06:23:25.564470+00:00",
+      "published_at": "2026-12-18T00:00:48-06:00",
       "document": {
-        "DocID": "1311813274",
+        "DocID": "1311828293",
         "FriendlyName": "HRLYRESOUTCAPNP3233_csv",
-        "PublishDate": "2026-12-17T23:00:50-06:00",
+        "PublishDate": "2026-12-18T00:00:48-06:00",
         "Extension": "zip",
-        "ContentSize": "1512",
+        "ContentSize": "1377",
         "ReportTypeID": "13103",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311813274"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1311828293"
       },
-      "sha256": "61d19ceafd902d285d23112b0b5cfa4dad67c4297a61446abeee11df211e3357",
+      "sha256": "78e45fc18d667fb83b4b95494a52a727db2040d59cbba5f5ac9fd76cff480241",
       "measurement_at": null,
       "interpretation": "Outage Scheduler capacity in MW, including derates; not observed telemetry. Resource columns exclude IRR and new equipment; IRR and new-equipment columns are separate. Preserve Date and HourEnding as raw source values; no UTC conversion, fixed horizon, commercial-operation inference or reported-outcome claim is made. Publication and fetch times are not measurement times. Consult the official product description for exclusions.",
       "product_url": "https://www.ercot.com/mp/data-products/data-product-details?id=np3-233-cd",
@@ -85,8 +85,8 @@
         "total_rows": 192,
         "returned_rows": 5,
         "truncated": true,
-        "archive_member": "cdr.00013103.0000000000000000.20261217.230050.HRLYRESOUTCAPNP3233.csv",
-        "csv_sha256": "f3b85f093a6bfbde3c2066a4a2cd6920b952d5e8c08011be4dc7bc18ca5316f5",
+        "archive_member": "cdr.00013103.0000000000000000.20261218.000048.HRLYRESOUTCAPNP3233.csv",
+        "csv_sha256": "3d1a3cc152598cdb272f6757407d318d696fad954693f922ce328300b8524b70",
         "capacity_units": "MW",
         "time_fields": [
           "Date",
@@ -96,12 +96,12 @@
     },
     "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-18T05:27:10.171842+00:00",
-      "sha256": "cf1aa7edf8e68092ca7231389298c4accaf55ba90b0c112540171175599499fb",
-      "bytes": 103425,
-      "retrieved_at_utc": "2026-12-18T05:27:10.264220+00:00",
+      "fetch_started_at_utc": "2026-12-18T06:23:24.122630+00:00",
+      "sha256": "e9e56bdf589ecaea6ea90fb22d392f52451629725e77470fea22701f5d4d790d",
+      "bytes": 108606,
+      "retrieved_at_utc": "2026-12-18T06:23:24.233871+00:00",
       "source_time_fields": {
-        "lastUpdated": "2026-12-17 23:25:00-0600"
+        "lastUpdated": "2026-12-18 00:20:00-0600"
       }
     },
     "dashboard_results": {
@@ -130,18 +130,18 @@
     "product_tests": 40,
     "verification": "Actual successful job publication URL,parent,sole runtime scope and exact current Git blob independently verified.",
     "scheduled_continuity": "New scheduled execution after over five hours;continuous hourly delivery unverified.",
-    "new_execution_this_invocation": true,
-    "verified_at": "2026-12-18T05:27:34.276591+00:00",
+    "new_execution_this_invocation": false,
+    "verified_at": "2026-12-18T06:23:43.997155+00:00",
     "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "workflow_state": "active",
-    "runtime_report_age_seconds": 76,
+    "runtime_report_age_seconds": 3445,
     "runtime_report_stale": false
   },
   "evidence": {
     "coordination_sha": "7194feacba7a1afc5906bdaf914510ad33c96c7f",
     "instructions_sha": "88fcea8d2bb152b6a5876221692a862d7c2ca7e5",
     "source_reconciliation": {
-      "checked_at": "2026-12-18T05:27:34.276591+00:00",
+      "checked_at": "2026-12-18T06:23:43.997155+00:00",
       "changes": {
         "ercot-mcp": [
           "big_dawg_pack/verification.json"
@@ -164,7 +164,7 @@
     "research": {
       "source_url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
       "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
-      "retrieved_at_utc": "2026-12-18T05:27:09.466895+00:00",
+      "retrieved_at_utc": "2026-12-18T06:23:23.362792+00:00",
       "decision": "Existing public metadata remains discoverable; no new parser/API connector proven or capability justified this run. External sources remain guides."
     }
   },
@@ -180,25 +180,25 @@
     "current_asset_checks": [
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/index.html",
-        "retrieved_at": "2026-12-18T05:27:07.583705+00:00",
+        "retrieved_at": "2026-12-18T06:23:21.083424+00:00",
         "sha256": "db40f746db6c68b79e50a06ad035a71490e9adfa76987ab2542ff31a4322d28a",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/app.js",
-        "retrieved_at": "2026-12-18T05:27:07.751540+00:00",
+        "retrieved_at": "2026-12-18T06:23:21.201691+00:00",
         "sha256": "cfc4e55be605076a35a67822773c2c6c2855a69e1ea74c0f353e11de11c662b6",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/style.css",
-        "retrieved_at": "2026-12-18T05:27:07.893674+00:00",
+        "retrieved_at": "2026-12-18T06:23:21.370568+00:00",
         "sha256": "fde5bc3b5c3160b36dbd94863db0a407762db00bf82a461edc402912ffb564fc",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/data/queue.json",
-        "retrieved_at": "2026-12-18T05:27:08.173580+00:00",
+        "retrieved_at": "2026-12-18T06:23:21.673305+00:00",
         "sha256": "6c328d358b1b2b814b750587f1facdac6973fc5b9e4bd1298227353824cbceeb",
         "matches_current_repository": true
       }
@@ -212,7 +212,7 @@
     "Queue public domain heartbeat is stale; prior browser URL-policy denial remains a stop boundary and current candidate is private.",
     "Official outage description says168hours; current source contains192rows. No primary explanation established, fixed horizon imposed or telemetry/outcome inference made.",
     "Prior interrupted local bytes/raw captures were lost when the workspace reset. The last publication parent/scope/fields were verified, but historical exact-local-byte comparison remains unverified. Current source evidence is newly collected.",
-    "New verified scheduled executions followed gaps over five hours;continuous hourly delivery remains unverified."
+    "The latest verified scheduled executions followed gaps over five hours;continuous hourly delivery remains unverified."
   ],
   "lessons": [
     "Local test success, bounded live upstream reads and deployed Actions execution are distinct evidence.",

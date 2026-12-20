@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-20T16:22:03.759848+00:00",
+  "checked_at": "2026-12-20T17:23:48.151897+00:00",
   "status": "partial",
-  "inspected_revision": "0a2800257ed1ef753f44facad067755e32f02885",
+  "inspected_revision": "4698a261ff9dd39591bdc4b1b98c70759ee0cece",
   "checks": {
     "offline": {
       "mcp_tests": 40,
@@ -37,7 +37,7 @@
     "Queue public domain heartbeat is stale; prior browser URL-policy denial remains a stop boundary and current candidate is private.",
     "Official outage description says168hours; current source contains192rows. No primary explanation established, fixed horizon imposed or telemetry/outcome inference made.",
     "Prior interrupted local bytes/raw captures were lost when the workspace reset. The last publication parent/scope/fields were verified, but historical exact-local-byte comparison remains unverified. Current source evidence is newly collected.",
-    "MCP runtime report is stale;Queue runtime report is recent.Queue public domain checkpoint remains stale;publication blocked."
+    "MCP runtime report is stale;Queue runtime report is stale.Queue public domain checkpoint remains stale;publication blocked."
   ],
   "next_task": "Verify reporting-month versus energization-date discrepancy against next official type27292 workbook before defining a bounded cost parser;preserve source dates and queue populations.",
   "source_freshness": {
@@ -47,18 +47,18 @@
       "public_audience_records_retained": 423,
       "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-20T16:21:38.688290+00:00",
-      "fetch_started_at_utc": "2026-12-20T16:21:32.682547+00:00",
+      "retrieved_at_utc": "2026-12-20T17:23:26.795477+00:00",
+      "fetch_started_at_utc": "2026-12-20T17:23:20.035851+00:00",
       "bytes": 20449099
     },
     "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-20T16:21:39.709004+00:00",
-      "sha256": "6057aa677aeca870ae98c33e021a61f2869302dbd26e932a7babe406a0d7fb7e",
-      "bytes": 106334,
-      "retrieved_at_utc": "2026-12-20T16:21:39.796046+00:00",
+      "fetch_started_at_utc": "2026-12-20T17:23:27.445916+00:00",
+      "sha256": "0881573f3a8fd62eeb2c48cdd4327920751e4263d8b8672f8479dba88c3a4b9d",
+      "bytes": 106101,
+      "retrieved_at_utc": "2026-12-20T17:23:27.520751+00:00",
       "source_time_fields": {
-        "lastUpdated": "2026-12-20 10:15:00-0600"
+        "lastUpdated": "2026-12-20 11:20:00-0600"
       }
     },
     "note": "Publication/fetch times are not measurement times;forecasts and scheduler data are not reported outcomes.",
@@ -80,47 +80,47 @@
       "scope": "Bounded public workbook/schema inspection only. No cost parser, row semantics, sums, API authentication or new connector validated."
     },
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1312797967",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1312813298",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-20T16:21:36.893152+00:00",
+      "catalog_retrieved_at_utc": "2026-12-20T17:23:25.190680+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-20T16:21:43.707315+00:00",
-      "published_at": "2026-12-20T10:17:01-06:00",
+      "retrieved_at_utc": "2026-12-20T17:23:28.290544+00:00",
+      "published_at": "2026-12-20T11:17:02-06:00",
       "document": {
-        "DocID": "1312797967",
-        "FriendlyName": "SPPHLZNP6905_20261220_1015_csv",
-        "PublishDate": "2026-12-20T10:17:01-06:00",
+        "DocID": "1312813298",
+        "FriendlyName": "SPPHLZNP6905_20261220_1115_csv",
+        "PublishDate": "2026-12-20T11:17:02-06:00",
         "Extension": "zip",
-        "ContentSize": "7559",
+        "ContentSize": "6044",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1312797967"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1312813298"
       },
-      "sha256": "9831de13e318ee3e73df8ee8c22c556947aa462426182e9df6ecec543bc43f49",
+      "sha256": "67a2b2a4342d3816890b75670ea90643ab3f80b805e7fcf318885caf8c0c586c",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units."
     },
     "live_outage": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1312793688",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1312808743",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13103",
-      "catalog_retrieved_at_utc": "2026-12-20T16:21:41.120505+00:00",
+      "catalog_retrieved_at_utc": "2026-12-20T17:23:26.076196+00:00",
       "catalog_cached": false,
-      "retrieved_at_utc": "2026-12-20T16:21:48.511149+00:00",
-      "published_at": "2026-12-20T10:00:49-06:00",
+      "retrieved_at_utc": "2026-12-20T17:23:32.036208+00:00",
+      "published_at": "2026-12-20T11:00:48-06:00",
       "document": {
-        "DocID": "1312793688",
+        "DocID": "1312808743",
         "FriendlyName": "HRLYRESOUTCAPNP3233_csv",
-        "PublishDate": "2026-12-20T10:00:49-06:00",
+        "PublishDate": "2026-12-20T11:00:48-06:00",
         "Extension": "zip",
-        "ContentSize": "1365",
+        "ContentSize": "1376",
         "ReportTypeID": "13103",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1312793688"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1312808743"
       },
-      "sha256": "988e4be15a9c0e826deb35fdfaba0def259bc309346bc3d7e8f7d5ed43b3ca3f",
+      "sha256": "ae2f67cfdd469ee1bb72d8a8542206271cf3b035666fee5ef47696ad060b35c7",
       "measurement_at": null,
       "interpretation": "Outage Scheduler capacity in MW, including derates; not observed telemetry. Resource columns exclude IRR and new equipment; IRR and new-equipment columns are separate. Preserve Date and HourEnding as raw source values; no UTC conversion, fixed horizon, commercial-operation inference or reported-outcome claim is made. Publication and fetch times are not measurement times. Consult the official product description for exclusions.",
       "product_url": "https://www.ercot.com/mp/data-products/data-product-details?id=np3-233-cd"
     },
     "cost_catalog": {
-      "checked_at": "2026-12-20T16:21:40.489081+00:00",
+      "checked_at": "2026-12-20T17:23:25.361861+00:00",
       "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=27292",
       "total_public_files": 5,
       "latest_documents": [
@@ -164,7 +164,7 @@
   },
   "evidence": {
     "source_reconciliation": {
-      "checked_at": "2026-12-20T16:22:03.759848+00:00",
+      "checked_at": "2026-12-20T17:23:48.151897+00:00",
       "changes": {
         "ercot-mcp": [
           "big_dawg_pack/verification.json"

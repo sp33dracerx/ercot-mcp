@@ -8,7 +8,7 @@ async def main(evidence_path):
  server=Path(__file__).resolve().parents[1]/'server.py'
  async with stdio_client(StdioServerParameters(command=sys.executable,args=[str(server)],env=env)) as (r,w):
   async with ClientSession(r,w) as session:
-   await session.initialize();names={x.name for x in (await session.list_tools()).tools};assert len(names)==12 and 'get_transmission_interconnection_costs' in names
+   await session.initialize();names={x.name for x in (await session.list_tools()).tools};assert len(names)==13 and 'get_transmission_interconnection_costs' in names
    result=await session.call_tool('get_transmission_interconnection_costs',{'limit':5})
    if result.isError:raise RuntimeError('Live cost MCP call failed: '+str(result.content))
    data=result.structuredContent
@@ -20,6 +20,6 @@ async def main(evidence_path):
    assert str(data['document']['ReportTypeID'])=='27292'
    bad=await session.call_tool('get_transmission_interconnection_costs',{'doc_id':'../secret'});assert bad.isError
    if evidence_path:Path(evidence_path).write_text(json.dumps(data,indent=2)+'\n')
-   print('PASS live MCP cost file',data['document']['DocID'],'report month',data['reporting_month'],data['data']['total_rows'],'validated rows;',data['data']['returned_rows'],'returned;12tools and explicit invalid input error')
+   print('PASS live MCP cost file',data['document']['DocID'],'report month',data['reporting_month'],data['data']['total_rows'],'validated rows;',data['data']['returned_rows'],'returned;13tools and explicit invalid input error')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--evidence');a=p.parse_args();asyncio.run(main(a.evidence))

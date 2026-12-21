@@ -1,7 +1,8 @@
-"""Bounded XLSX container preflight, not a cost-row parser or MCP tool.
+"""Bounded public-cost XLSX preflight, raw cells and observed row decoding.
 
 Only the limited public cost-workbook profile is accepted. No files are written,
-links followed, formulas evaluated, or cost/date semantics inferred. Limits bound
+links followed or formulas evaluated. Only the observed row profile is decoded.
+No currency, finality, submission dates or operation are inferred. Limits bound
 retained input and expanded bytes, not total process memory.
 """
 import io
@@ -225,3 +226,98 @@ def read_cost_workbook_cells(content: bytes) -> dict:
                 'date_system':'1904' if date1904 in ('1','true') else '1900',
                 'styles':styles,'sheets':output,
                 'scope':'raw_cells_only; cost/date/row semantics unvalidated'}
+
+
+MAX_COST_ROWS = 1000
+COST_COLUMNS = ('INR', 'Project Name', 'Interconnecting Entity', 'POI Location',
+                'County', 'Approved for Energization', 'Total Cost of Interconnection',
+                'Contribution in aid of construction (CIAC)', 'Above-allowance costs')
+
+
+def read_cost_workbook_rows(content: bytes, limit: int = 100) -> dict:
+    """Validate the observed nine-column layout; preserve raw cells and exact costs.
+
+    The caller must enforce public catalog/document gates and supply publication
+    provenance separately. No reporting month, currency, finality or operation
+    is inferred. The full bounded workbook is validated before truncation.
+    """
+    from datetime import date, timedelta
+    from decimal import Decimal
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer from 1 to 1000')
+    raw = read_cost_workbook_cells(content)
+    source_rows = raw['sheets'][1]['rows']
+    headers = [r for r in source_rows
+               if tuple(c['text'] for c in r['cells']) == COST_COLUMNS
+               and [c['reference'] for c in r['cells']] ==
+               [col + str(r['row']) for col in 'ABCDEFGHI']]
+    if len(headers) != 1 or headers[0]['row'] > 20:
+        raise ValueError('Missing, duplicate or unexpected cost header')
+    header = headers[0]['row']
+
+    def blank(c):
+        return c is None or (c['raw_value'] is None and c['text'] is None) or (
+            c['text'] is not None and not c['text'].strip())
+
+    def number(c):
+        if blank(c):
+            return None
+        if c['type'] != 'n' or c['raw_value'] is None:
+            raise ValueError('Expected numeric cost/date cell')
+        # Already bounded and checked by the raw decoder; retain the lexeme.
+        return c['raw_value']
+
+    def approval(c):
+        serial = number(c)
+        result = {'date': None, 'reason': 'missing', 'raw_serial': serial,
+                  'date_system': raw['date_system']}
+        if serial is None:
+            return result
+        n = Decimal(serial)
+        if n < 0 or n != n.to_integral_value() or n > 3000000:
+            raise ValueError('Approval date requires a bounded whole-day serial')
+        if raw['date_system'] == '1900' and n <= 366:
+            # Project policy: all 1900 dates, including fictitious serial 60,
+            # remain null. Never silently turn the Excel leap bug into a date.
+            result['reason'] = '1900_placeholder'
+            return result
+        epoch = date(1904, 1, 1) if raw['date_system'] == '1904' else date(1899, 12, 30)
+        try:
+            converted = epoch + timedelta(days=int(n))
+        except (OverflowError, ValueError):
+            raise ValueError('Approval date exceeds supported calendar') from None
+        result.update(date=converted.isoformat(), reason=None)
+        return result
+
+    rows = []
+    for r in source_rows:
+        if r['row'] <= header:
+            continue
+        cells = {c['reference'].rstrip('0123456789'): c for c in r['cells']}
+        if all(blank(c) for c in cells.values()):
+            continue
+        if len(rows) >= MAX_COST_ROWS:
+            raise ValueError('Too many cost rows')
+        fields = {}
+        for col in 'ABCDE':
+            c = cells.get(col)
+            if blank(c):
+                fields[col] = None
+            elif c['text'] is None:
+                raise ValueError('Expected text identifier/detail cell')
+            else:
+                fields[col] = c['text']
+        if fields['A'] is None:
+            raise ValueError('Missing INR')
+        rows.append({'row': r['row'], 'inr': fields['A'], 'text_fields': fields,
+                     'approved_for_energization': approval(cells.get('F')),
+                     'costs': {col: number(cells.get(col)) for col in 'GHI'},
+                     'cells': r['cells']})
+    return {'sha256': raw['sha256'], 'container': raw['container'],
+            'sheet': raw['sheets'][1]['name'], 'header_row': header,
+            'columns': list(COST_COLUMNS), 'date_system': raw['date_system'],
+            'styles': raw['styles'], 'report_info': raw['sheets'][0],
+            'reporting_month': None, 'reporting_month_reason': 'requires catalog provenance',
+            'total_rows': len(rows), 'rows': rows[:limit], 'returned_rows': min(len(rows), limit),
+            'truncated': len(rows) > limit,
+            'scope': 'observed_cost_layout; currency,finality,submission dates and operation unknown'}

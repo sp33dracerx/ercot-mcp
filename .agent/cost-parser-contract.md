@@ -1,6 +1,6 @@
 # Public interconnection-cost parser contract
 
-Design checkpoint, 2026-12-21. No cost parser or additional MCP tool is implemented by this document. Existing live validation covers public file discovery only.
+Implementation checkpoint, 2026-12-21. `cost_workbook.py` implements container preflight and bounded raw cell decoding. A semantic cost-row parser and an additional MCP tool remain unimplemented. Separate live checks cover one public XLSX; synthetic tests are offline evidence only.
 
 ## Purpose and evidence
 
@@ -50,3 +50,13 @@ Required regression cases: the observed multi-month rows; zero/signed/missing co
 Release acceptance requires the full repository suite, actual MCP initialize/discovery/call/error smoke, one bounded upstream XLSX call with retained hashes and timestamps, and independent remote-byte verification. Confirm dependency/license implications before choosing a parser library. Keep ERCOT attribution and data terms separate from the code license.
 
 Next action: implement parser tests and a pure bounded decoder against this contract, then verify one current upstream workbook before exposing an additive MCP tool.
+
+## Implemented raw-cell stage
+
+Call `read_cost_workbook_cells(content)` with XLSX bytes after enforcing the public catalog and document-security gates. It returns the original-file hash, two named sheets with row/cell references, raw numeric lexemes, resolved text, style indices, number-format metadata and the 1900/1904 date system. It uses only the Python standard library and does not fetch files.
+
+Bounds are 1,020 rows and nine columns per sheet, 2,048 characters per cell/string, 9,180 shared strings and 256 styles/custom formats, in addition to container limits. Duplicate row/cell references, invalid string/style indices, nonfinite numeric cells and unsupported cell types fail explicitly. Blank numeric cells remain null; zero and signed values remain source text. Date serials, including possible 1900 placeholders, remain raw and must not be displayed as validated dates.
+
+Eight raw-cell regression methods cover exact numeric text, missing/zero values, shared/inline strings, text limits, both date systems, cell/row boundaries, styles and worksheet relationships. The existing nine container methods remain. The current public workbook passed separate bounded raw-cell decoding. This does not establish cost-row schema, reporting-month reconciliation, currency, date interpretation, final costs or commercial operation.
+
+Next action: validate the nine-column row schema and explicit date/placeholder/decimal interpretation with regression tests, then verify against a fresh official workbook before MCP exposure.

@@ -1,6 +1,6 @@
 # Public wind report parser contract
 
-Research checkpoint: 2026-12-21T20:30:29.886253+00:00. This is an observed schema and acceptance plan, not a working renewable connector.
+Research checkpoint: 2026-12-21T20:30:29.886253+00:00. The pure decoder below implements this observed schema. A network-facing renewable MCP tool is not yet exposed.
 
 ## Source and scope
 
@@ -29,3 +29,13 @@ Bound compressed input to 2 MB, one safe CSV member, 1 MB expanded input and 1,0
 Verify a decoder separately against this retained original ZIP and a bounded current official file. A later MCP adapter must retain Public audience/classification and per-document gates, fixed official download URLs, timeouts, stream caps, source publication/fetch times and explicit errors. Authenticated API integration remains unverified.
 
 ERCOT data access and use terms apply separately from the repository code license. No credentials, paid access, new dependencies or account changes were used for this research.
+
+## Verified pure decoder
+
+`wind_report.parse_wind(content: bytes, limit: int = 100)` now accepts plain UTF-8 CSV or one safe CSV ZIP member. It performs no network requests or filesystem writes. It validates all source rows before applying the output limit, preserving numeric lexemes, interval-ending strings, DST flags, source order, duplicate local intervals and separate GEN/HSL columns. Returned provenance includes SHA-256 of the original bytes and CSV payload, plus the archive member name.
+
+Eight regression methods cover raw/ZIP parity, hashes and signed zero, full validation beyond truncation, strict argument types, schemas/encoding/width, dates/flags/numeric failures, row/expansion boundaries and unsafe/encrypted/unsupported archives. The complete MCP repository suite has 80 tests. Actual stdio MCP remains 12 tools; this decoder is not registered as a tool.
+
+Separate live-source verification decoded the retained research ZIP and a freshly discovered public CSV ZIP. Each had 12 rows matching every original CSV cell; a limit of one returned one row after validating all 12. The private maintenance evidence retains each document's original publication and fetch times and original bytes. Synthetic rejection tests do not establish upstream behavior.
+
+Limits remain 2 MB compressed input, 1 MB CSV, 1,000 data rows, 1,024 characters per field and 128 characters per numeric lexeme. A future adapter still needs fixed-source download gates, bounded stream reads, publication/fetch provenance, explicit failures and a real protocol integration check. No timestamp conversion, curtailment calculation, forecast comparison or new dependency was added.

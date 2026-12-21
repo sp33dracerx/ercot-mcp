@@ -1,6 +1,6 @@
 # Public wind report parser contract
 
-Research checkpoint: 2026-12-21T20:30:29.886253+00:00. The pure decoder below implements this observed schema. A network-facing renewable MCP tool is not yet exposed.
+Research checkpoint: 2026-12-21T20:30:29.886253+00:00. The pure decoder below implements this observed schema. A bounded public wind MCP adapter is now exposed as described below.
 
 ## Source and scope
 
@@ -39,3 +39,13 @@ Eight regression methods cover raw/ZIP parity, hashes and signed zero, full vali
 Separate live-source verification decoded the retained research ZIP and a freshly discovered public CSV ZIP. Each had 12 rows matching every original CSV cell; a limit of one returned one row after validating all 12. The private maintenance evidence retains each document's original publication and fetch times and original bytes. Synthetic rejection tests do not establish upstream behavior.
 
 Limits remain 2 MB compressed input, 1 MB CSV, 1,000 data rows, 1,024 characters per field and 128 characters per numeric lexeme. A future adapter still needs fixed-source download gates, bounded stream reads, publication/fetch provenance, explicit failures and a real protocol integration check. No timestamp conversion, curtailment calculation, forecast comparison or new dependency was added.
+
+## Verified MCP adapter
+
+`get_wind_power_actuals(doc_id="", limit=100)` now wraps the accepted decoder. It requires the saved Public audience and explicit Public classification for type 13071, then uses the existing per-document SecurityStatus P filter. Selection is limited to the 100 newest entries, matching `WPP5MINAVGACTNP4733_csv`, CSV/ZIP extension, report type and ASCII numeric identifier. No arbitrary URL is accepted.
+
+It uses a fixed official download endpoint, 20-second timeout, no redirects and a 2 MB cap checked before appending decoded HTTP chunks. The existing pure decoder separately bounds expansion and validates all rows. It preserves original publication/fetch/catalog times and file hashes, with raw interval-ending/DST and signed numeric values. Measurement time and units remain unspecified rather than inferred.
+
+Six new offline adapter methods cover Public audience/classification gates, nonpublic/wrong-type/unlisted identifiers, invalid variants/CSV, strict inputs, HTTP failures and exact/oversized stream bounds. The complete suites passed 86 MCP and 24 Queue Explorer tests. The real stdio protocol discovered 13 tools and rejected malformed wind paths and boolean/fractional limits. A genuine public wind tool call validated 12 rows and returned five. A separate bounded download of the same document matched its original hash and all returned rows. This is recorded separately from mocked rejection tests.
+
+Historical paragraphs above describe the earlier pure-decoder checkpoint. No authenticated API, new dependency, UTC normalization, curtailment calculation or operational inference was introduced by this adapter.

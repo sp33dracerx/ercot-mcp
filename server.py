@@ -14,6 +14,7 @@ from mcp.server.fastmcp import FastMCP
 from pydantic import StrictInt, StrictStr
 from price_report import MAX_DOWNLOAD, parse_prices
 from outage_report import MAX_DOWNLOAD as MAX_OUTAGE_DOWNLOAD, parse_outages
+from wind_report import MAX_DOWNLOAD as MAX_WIND_DOWNLOAD, parse_wind
 from cost_workbook import MAX_DOWNLOAD as MAX_COST_DOWNLOAD, read_cost_workbook_rows
 
 DASHBOARDS = {
@@ -365,6 +366,63 @@ async def get_transmission_interconnection_costs(doc_id: StrictStr = '', limit: 
                 'are not commercial-operation outcomes. Report month is catalog metadata,not row dates. '
                 'Raw serials/date systems remain available;1900 placeholders are null. '
                 'Publication,fetch and report-run times are not measurement or submission times. '
+                'ERCOT data terms apply independently of the code license.'}
+
+
+@mcp.tool()
+async def get_wind_power_actuals(doc_id: StrictStr = '', limit: StrictInt = 100) -> dict:
+    """Read bounded public NP4-733-CD five-minute average wind CSV/ZIP rows.
+
+    Latest matching CSV variant among 100 recent public catalog entries, or a
+    listed numeric DocID. GEN and HSL remain distinct; preserve raw local-clock
+    interval-ending values and DST flags without inferred UTC or curtailment.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if not isinstance(doc_id, str) or (doc_id and (not doc_id.isascii() or not doc_id.isdigit())):
+        raise ValueError('doc_id must be ASCII numeric; arbitrary URLs are not accepted')
+    if not any(str(r.get('report_type_id')) == '13071' and
+               r.get('classification') == 'Public' and r.get('audience') == 'Public'
+               for r in CATALOG):
+        raise ValueError('Wind report must have public audience and classification')
+    listing = await list_report_files(13071, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '13071'
+                  and str(f.get('DocID', '')).isascii() and str(f.get('DocID', '')).isdigit()
+                  and str(f.get('Extension', '')).lower() in ('csv', 'zip')
+                  and f.get('FriendlyName') == 'WPP5MINAVGACTNP4733_csv'
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public CSV wind file')
+    document = candidates[0]
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    started = datetime.now(timezone.utc).isoformat()
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(content) + len(chunk) > MAX_WIND_DOWNLOAD:
+                        raise ValueError('Wind download exceeds 2 MB')
+                    content.extend(chunk)
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT wind download HTTP {exc.response.status_code}; no wind data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT wind file; no wind data returned') from None
+    retrieved = datetime.now(timezone.utc).isoformat()
+    parsed = parse_wind(bytes(content), limit)
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'fetch_started_at_utc': started, 'retrieved_at_utc': retrieved,
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(), 'measurement_at': None,
+            'units': None, 'data': parsed,
+            'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=np4-733-cd',
+            'interpretation': 'Five-minute average wind generation and separate potential output. '
+                'Keep GEN,regional generation and HSL columns distinct;preserve raw interval-ending '
+                'and DSTFlag values. No UTC,curtailment,forecast-performance or operational inference. '
+                'Publication and fetch times are not measurement times. '
                 'ERCOT data terms apply independently of the code license.'}
 
 

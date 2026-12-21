@@ -155,3 +155,11 @@ print(result["total_rows"], result["returned_rows"], result["sha256"])
 ```
 
 See [.agent/renewable-parser-contract.md](.agent/renewable-parser-contract.md) for official source attribution, observed schema, limits, access/terms notes and verification scope. ERCOT data terms apply separately from the code license.
+
+### Public wind MCP tool
+
+`get_wind_power_actuals(doc_id="", limit=100)` fetches the latest matching NP4-733-CD CSV variant among the 100 newest public file entries, or an explicitly listed ASCII numeric DocID. It requires Public audience and classification, uses per-document public-file filtering and downloads only from a fixed official ERCOT URL. Inputs are strict; booleans and fractional limits fail. Downloads are capped before buffer growth; redirects are not followed.
+
+The result retains catalog metadata, publication/fetch times, original file hash and raw local interval-ending/DST fields. It validates the full bounded input before truncating returned rows. GEN and HSL remain separate; no UTC, curtailment, forecast-performance or unit inference is added. Network, format and access failures return explicit errors without sample or stale fallback.
+
+Optional real integration check: `python tests/live_wind_smoke.py --evidence wind-live.json`. This performs a bounded upstream read through the actual stdio MCP server; offline tests alone do not validate upstream integration. Official source and data terms are documented in [.agent/renewable-parser-contract.md](.agent/renewable-parser-contract.md).

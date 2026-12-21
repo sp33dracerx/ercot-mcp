@@ -141,3 +141,17 @@ Optional live validation (performs two public network reads): `python tests/live
 Optional live outage validation (two public reads): `python tests/live_outage_smoke.py --evidence /path/to/evidence.json`. It runs an actual MCP call and remains separate from offline fixtures.
 
 Optional real upstream cost validation: `python tests/live_cost_smoke.py --evidence /path/to/evidence.json`. It checks actual MCP discovery, a bounded public call and an explicit input error; mocked tests are not live evidence.
+
+### Pure public wind-file decoder
+
+`wind_report.parse_wind(content, limit=100)` validates the observed NP4-733-CD CSV/ZIP schema with bounded input and complete validation before truncation. It keeps interval-ending values, DST flags and signed numeric strings unchanged, with original ZIP/CSV hashes. GEN and HSL remain separate. It performs no network requests and is not an MCP tool.
+
+```python
+from pathlib import Path
+from wind_report import parse_wind
+
+result = parse_wind(Path("public-wind.zip").read_bytes(), limit=5)
+print(result["total_rows"], result["returned_rows"], result["sha256"])
+```
+
+See [.agent/renewable-parser-contract.md](.agent/renewable-parser-contract.md) for official source attribution, observed schema, limits, access/terms notes and verification scope. ERCOT data terms apply separately from the code license.

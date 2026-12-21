@@ -28,6 +28,14 @@ A live file on 2026-12-16 contained 192 rows, including past and future hours, d
 
 Limits: 2 MB downloaded, 8 MB CSV, one safe non-encrypted stored/deflated ZIP member, 50,000 validated rows, 128-character fields and at most 1,000 returned rows. Plain UTF-8 CSV is also accepted. Schema drift, malformed dates/hours, nonfinite capacities, oversized files and unsupported archives fail explicitly. These limits constrain retained data, not total process memory. Keep `outage_report.py` beside `server.py`; no new dependency is needed. ERCOT attribution and data terms apply; the project's MIT license covers code, not upstream data.
 
+## Public transmission interconnection costs
+
+`get_transmission_interconnection_costs(doc_id="", limit=100)` reads report type 27292 public XLSX files through the observed bounded row decoder. It requires Public audience/classification and a public-security document among the latest 100 listed files. Defaults to the newest XLSX; explicit IDs must be listed ASCII digits. Downloads reject redirects and stop before exceeding 2 MB.
+
+The report month comes strictly from the catalog FriendlyName, independently of approval dates. Exact cost lexemes, missing/zero/signed values, original cells, workbook date system, document metadata, source URLs, hashes and fetch/publication times are retained. All rows are validated before truncation. Missing and 1900 placeholder dates remain null. Approved for Energization is not commercial operation; currency, final-cost status, measurement and individual submission times remain unknown. Do not sum cost columns.
+
+Keep `cost_workbook.py` beside `server.py`. Existing bounded archive/XML protections apply; no new package is installed. The current November/October public workbooks passed separate decoder checks; the actual stdio upstream smoke is separate from synthetic tests. ERCOT attribution and data terms apply independently of the code license. [Product and access classification](https://www.ercot.com/mp/data-products/data-product-details?id=pg7-201-er).
+
 ## What is included
 
 | Tool | Data | Credentials |
@@ -43,6 +51,7 @@ Limits: 2 MB downloaded, 8 MB CSV, one safe non-encrypted stored/deflated ZIP me
 | list_report_files | Public-classified report file links and metadata | None |
 | get_settlement_point_prices | Bounded NP6-905-CD CSV/ZIP price rows | None |
 | get_resource_outage_capacity | Bounded NP3-233-CD Outage Scheduler CSV/ZIP MW strings | None |
+| get_transmission_interconnection_costs | Bounded public type 27292 XLSX costs with catalog report month | None |
 
 Responses preserve upstream JSON, source URL, fetch timestamp and cache state. Fetch time is not measurement time. Source timestamps must be checked before calling values current. Dashboard JSON is a website feed and may change independently of the documented Public API. The server does not silently substitute sample or stale data on failures.
 
@@ -130,3 +139,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and changes, [SECURITY.md](SECU
 Optional live validation (performs two public network reads): `python tests/live_price_smoke.py`. Use `--evidence /path/to/evidence.json` to save provenance and counts. This is separate from mocked unit tests.
 
 Optional live outage validation (two public reads): `python tests/live_outage_smoke.py --evidence /path/to/evidence.json`. It runs an actual MCP call and remains separate from offline fixtures.
+
+Optional real upstream cost validation: `python tests/live_cost_smoke.py --evidence /path/to/evidence.json`. It checks actual MCP discovery, a bounded public call and an explicit input error; mocked tests are not live evidence.

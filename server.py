@@ -11,8 +11,10 @@ from pathlib import Path
 
 import httpx
 from mcp.server.fastmcp import FastMCP
+from pydantic import StrictInt, StrictStr
 from price_report import MAX_DOWNLOAD, parse_prices
 from outage_report import MAX_DOWNLOAD as MAX_OUTAGE_DOWNLOAD, parse_outages
+from cost_workbook import MAX_DOWNLOAD as MAX_COST_DOWNLOAD, read_cost_workbook_rows
 
 DASHBOARDS = {
     'supply-demand': 'https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json',
@@ -297,6 +299,73 @@ async def get_resource_outage_capacity(doc_id: str = '', limit: int = 100) -> di
                 'times are not measurement times. Consult the official product description for exclusions.',
             'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=np3-233-cd',
             'data': parsed}
+
+
+@mcp.tool()
+async def get_transmission_interconnection_costs(doc_id: StrictStr = '', limit: StrictInt = 100) -> dict:
+    """Read public type27292 XLSX costs with exact values and explicit provenance.
+
+    Latest XLSX among100 recent public entries, or a listed numeric DocID.
+    Report month comes only from the observed catalog FriendlyName format.
+    Approval dates are not commercial operation; currency/finality remain unknown.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if not isinstance(doc_id, str) or (doc_id and (not doc_id.isascii() or not doc_id.isdigit())):
+        raise ValueError('doc_id must be ASCII numeric; arbitrary URLs are not accepted')
+    if not any(str(r.get('report_type_id')) == '27292' and
+               r.get('classification') == 'Public' and r.get('audience') == 'Public'
+               for r in CATALOG):
+        raise ValueError('Cost report must have public audience and classification')
+    listing = await list_report_files(27292, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '27292'
+                  and str(f.get('DocID', '')).isascii() and str(f.get('DocID', '')).isdigit()
+                  and str(f.get('Extension', '')).lower() == 'xlsx'
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public XLSX cost file')
+    document = candidates[0]
+    months = ('January', 'February', 'March', 'April', 'May', 'June',
+              'July', 'August', 'September', 'October', 'November', 'December')
+    match = re.fullmatch(r'GIS_Trans_Interconnection_Cost_(' + '|'.join(months) +
+                         r')([0-9]{4})', str(document.get('FriendlyName', '')))
+    if not match or int(match[2]) < 1900:
+        raise ValueError('Unrecognized cost reporting month in catalog FriendlyName')
+    report_month = f'{int(match[2]):04d}-{months.index(match[1])+1:02d}'
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    started = datetime.now(timezone.utc).isoformat()
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(content) + len(chunk) > MAX_COST_DOWNLOAD:
+                        raise ValueError('Cost download exceeds 2 MB')
+                    content.extend(chunk)
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT cost download HTTP {exc.response.status_code}; no cost data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT cost file; no cost data returned') from None
+    retrieved = datetime.now(timezone.utc).isoformat()
+    parsed = read_cost_workbook_rows(bytes(content), limit)
+    parsed.update(reporting_month=report_month,
+                  reporting_month_reason='Catalog document FriendlyName; not inferred from approval dates')
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'fetch_started_at_utc': started, 'retrieved_at_utc': retrieved,
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(), 'measurement_at': None,
+            'reporting_month': report_month, 'reporting_month_source': 'catalog.document.FriendlyName',
+            'currency': None, 'final_cost_status': None, 'data': parsed,
+            'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=pg7-201-er',
+            'interpretation': 'Exact source cost lexemes; preserve missing,zero and signed values. '
+                'Do not sum cost columns or infer currency/finality. Approved for Energization dates '
+                'are not commercial-operation outcomes. Report month is catalog metadata,not row dates. '
+                'Raw serials/date systems remain available;1900 placeholders are null. '
+                'Publication,fetch and report-run times are not measurement or submission times. '
+                'ERCOT data terms apply independently of the code license.'}
 
 
 if __name__ == '__main__':

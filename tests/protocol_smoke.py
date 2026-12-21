@@ -11,7 +11,7 @@ async def main():
         async with ClientSession(reader, writer) as session:
             await session.initialize()
             names = {t.name for t in (await session.list_tools()).tools}
-            assert names == {'get_supply_demand', 'get_fuel_mix', 'list_public_reports', 'get_public_report', 'ercot_connection_status', 'search_data_catalog', 'list_dashboard_feeds', 'get_dashboard', 'list_report_files', 'get_settlement_point_prices', 'get_resource_outage_capacity'}, names
+            assert names == {'get_supply_demand', 'get_fuel_mix', 'list_public_reports', 'get_public_report', 'ercot_connection_status', 'search_data_catalog', 'list_dashboard_feeds', 'get_dashboard', 'list_report_files', 'get_settlement_point_prices', 'get_resource_outage_capacity', 'get_transmission_interconnection_costs'}, names
             result = await session.call_tool('ercot_connection_status', {})
             assert not result.isError, result
             bad = await session.call_tool('get_public_report', {'report_path': '../secret'})
@@ -20,6 +20,12 @@ async def main():
             assert invalid.isError, invalid
             outage = await session.call_tool('get_resource_outage_capacity', {'doc_id': '../secret'})
             assert outage.isError, outage
-            print('PASS: MCP initialize, eleven tools discovered, status call, invalid-path tool errors.')
+            cost = await session.call_tool('get_transmission_interconnection_costs', {'doc_id': '../secret'})
+            assert cost.isError, cost
+            invalid_limit = await session.call_tool('get_transmission_interconnection_costs', {'limit': True})
+            assert invalid_limit.isError, invalid_limit
+            fractional_limit = await session.call_tool('get_transmission_interconnection_costs', {'limit': 1.5})
+            assert fractional_limit.isError, fractional_limit
+            print('PASS: MCP initialize, twelve tools discovered, status call, invalid-path tool errors.')
 
 asyncio.run(main())

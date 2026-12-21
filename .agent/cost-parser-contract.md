@@ -1,6 +1,6 @@
 # Public interconnection-cost parser contract
 
-Implementation checkpoint, 2026-12-21. `cost_workbook.py` implements container preflight and bounded raw cell decoding. A semantic cost-row parser and an additional MCP tool remain unimplemented. Separate live checks cover one public XLSX; synthetic tests are offline evidence only.
+Implementation checkpoint, 2026-12-21. `cost_workbook.py` implements container preflight and bounded raw cell decoding. The pure observed-layout row decoder is now implemented; an additional MCP tool remains unimplemented. Separate live checks cover two public XLSX files; synthetic tests are offline evidence only.
 
 ## Purpose and evidence
 
@@ -49,7 +49,7 @@ Required regression cases: the observed multi-month rows; zero/signed/missing co
 
 Release acceptance requires the full repository suite, actual MCP initialize/discovery/call/error smoke, one bounded upstream XLSX call with retained hashes and timestamps, and independent remote-byte verification. Confirm dependency/license implications before choosing a parser library. Keep ERCOT attribution and data terms separate from the code license.
 
-Next action: implement parser tests and a pure bounded decoder against this contract, then verify one current upstream workbook before exposing an additive MCP tool.
+Implementation follows the staged acceptance checks below; MCP exposure remains a separate task.
 
 ## Implemented raw-cell stage
 
@@ -59,4 +59,21 @@ Bounds are 1,020 rows and nine columns per sheet, 2,048 characters per cell/stri
 
 Eight raw-cell regression methods cover exact numeric text, missing/zero values, shared/inline strings, text limits, both date systems, cell/row boundaries, styles and worksheet relationships. The existing nine container methods remain. The current public workbook passed separate bounded raw-cell decoding. This does not establish cost-row schema, reporting-month reconciliation, currency, date interpretation, final costs or commercial operation.
 
-Next action: validate the nine-column row schema and explicit date/placeholder/decimal interpretation with regression tests, then verify against a fresh official workbook before MCP exposure.
+## Implemented observed-row stage
+
+`read_cost_workbook_rows(content, limit=100)` validates the exact nine-column header within rows 1–20 and up to 1,000 nonblank project rows after it. It retains duplicate INR rows, original cells/style metadata and exact numeric cost lexemes; zero, signed and missing costs stay distinct. Numeric text in a cost cell fails explicitly. Every row is validated before output truncation (integer limit 1–1,000).
+
+Approval dates require nonnegative whole-day numeric serials. Conversion explicitly uses the workbook's 1900/1904 date system; all serials from 0 through 366 in the 1900 system return null with `1900_placeholder`, including Excel's fictitious leap day. Missing dates return null with `missing`. Fractional, negative and calendar-overflow serials fail. This is a project placeholder policy, not a claim that all historical 1900 dates are invalid. Converted dates retain their source label, Approved for Energization; they are not commercial-operation outcomes.
+
+The workbook supplies no explicit reporting-month field. This pure function therefore returns `reporting_month=null` with a catalog-provenance reason. Callers must retain the public catalog's month/document metadata separately; do not infer the report month from approval dates or the report-run timestamp. Currency, finality, individual submission dates and operation remain unknown. No cost columns are summed, identifiers deduplicated or crosswalks invented.
+
+Nine synthetic row regression methods cover these cases, schema drift, row limits and full-input validation before truncation. Separate current November/October public workbook checks retain fetch times, hashes, raw cells and row results. This establishes compatibility with two observed files, not every ERCOT workbook. Existing container/XML protections run before row decoding. No dependency, network fetch, MCP tool or access-gate change was added.
+
+Date references reviewed 2026-12-21:
+
+- https://support.microsoft.com/en-us/excel/date-systems-in-excel
+- https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/wrongly-assumes-1900-is-leap-year
+
+ERCOT remains the data publisher; code licensing grants no additional upstream data rights. Existing Public audience/classification and public-document gates remain prerequisites for any future network adapter.
+
+Next action: design the bounded public-file MCP adapter around this decoder, with catalog-derived report month/provenance, explicit unknown currency/finality and public/unlisted-document rejection tests; verify a real stdio call before exposing it.

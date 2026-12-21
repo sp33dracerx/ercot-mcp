@@ -1,6 +1,6 @@
 # Public interconnection-cost parser contract
 
-Implementation checkpoint, 2026-12-21. `cost_workbook.py` implements container preflight and bounded raw cell decoding. The pure observed-layout row decoder is now implemented; an additional MCP tool remains unimplemented. Separate live checks cover two public XLSX files; synthetic tests are offline evidence only.
+Implementation checkpoint, 2026-12-21. `cost_workbook.py` implements container preflight and bounded raw cell decoding. The pure observed-layout row decoder is now implemented; the public-file MCP adapter is implemented. Separate live checks cover two public XLSX files; synthetic tests are offline evidence only.
 
 ## Purpose and evidence
 
@@ -76,4 +76,12 @@ Date references reviewed 2026-12-21:
 
 ERCOT remains the data publisher; code licensing grants no additional upstream data rights. Existing Public audience/classification and public-document gates remain prerequisites for any future network adapter.
 
-Next action: design the bounded public-file MCP adapter around this decoder, with catalog-derived report month/provenance, explicit unknown currency/finality and public/unlisted-document rejection tests; verify a real stdio call before exposing it.
+## Implemented public MCP adapter
+
+`get_transmission_interconnection_costs` reuses public file discovery for type 27292 and requires Public audience/classification before network access. Documents must pass SecurityStatus P, matching report type, ASCII numeric ID and XLSX extension gates. An explicit ID must be in the recent public listing. No arbitrary URL or authenticated report access is accepted. The observed FriendlyName month/year pattern supplies the reporting month; an unknown pattern fails rather than guessing from approval/publication/run dates. Strict MCP input types reject boolean/floating limits before normalization.
+
+Download checks use the actual byte stream, including missing or misleading length headers, and check the 2 MB cap before appending each chunk. Redirects, HTTP failures, schema drift and invalid later rows return explicit errors without stale/sample substitutions. Payloads preserve catalog and download times separately, hashes, publication/document metadata, exact numeric costs, raw cell/format provenance and explicit unknown currency/finality/measurement time.
+
+Six offline adapter regression methods cover gates, input types, month schema, HTTP errors and exact/overflow stream bounds. Actual stdio initialize/discovery/status/error checks cover all twelve tools, including boolean-limit rejection. `tests/live_cost_smoke.py` separately exercises a real bounded upstream MCP call; its evidence must retain the actual run's timestamps rather than imply continuing live validation.
+
+Next action: verify the next official cost workbook against this strict observed profile and report explicit schema changes; preserve prior source evidence and unknown cost finality. Authenticated report/token checks remain a separate gap until authorized credentials are available.

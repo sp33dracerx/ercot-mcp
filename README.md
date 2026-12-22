@@ -52,6 +52,10 @@ Keep `cost_workbook.py` beside `server.py`. Existing bounded archive/XML protect
 | get_settlement_point_prices | Bounded NP6-905-CD CSV/ZIP price rows | None |
 | get_resource_outage_capacity | Bounded NP3-233-CD Outage Scheduler CSV/ZIP MW strings | None |
 | get_transmission_interconnection_costs | Bounded public type 27292 XLSX costs with catalog report month | None |
+| get_wind_power_actuals | Bounded NP4-733-CD CSV/ZIP generation and separate potential-output strings | None |
+| get_solar_power_actuals | Bounded NP4-738-CD CSV/ZIP generation and separate potential-output strings | None |
+| get_intra_hour_solar_forecasts | Bounded NP4-752-CD CSV/ZIP forecast rows with region, model and flags | None |
+| get_intra_hour_wind_forecasts | Bounded NP4-751-CD CSV/ZIP forecast rows with region, model and flags | None |
 
 Responses preserve upstream JSON, source URL, fetch timestamp and cache state. Fetch time is not measurement time. Source timestamps must be checked before calling values current. Dashboard JSON is a website feed and may change independently of the documented Public API. The server does not silently substitute sample or stale data on failures.
 

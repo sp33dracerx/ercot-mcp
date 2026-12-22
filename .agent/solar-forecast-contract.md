@@ -1,6 +1,6 @@
 # Public intra-hour solar forecast source contract
 
-Observed 2026-12-22T04:27:54.370342+00:00. This source/schema checkpoint is implemented by the pure decoder below; no forecast MCP adapter is registered.
+Observed 2026-12-22T04:27:54.370342+00:00. This source/schema checkpoint is implemented by the pure decoder below; a bounded forecast MCP adapter is now registered as documented below.
 
 ## Official source and access
 
@@ -44,3 +44,11 @@ Eight regression methods cover raw/ZIP parity, source hashes, signed zero and ex
 Separate verification compared all 456 rows of the retained research file and a freshly discovered Public CSV ZIP with every original cell and hash. A limit of one preserved its original row while still validating all 456. Original source publication/fetch times remain in the private maintenance evidence; they are not replaced by the implementation check time. Synthetic tests do not establish upstream integration.
 
 No new dependency, normalized units, model-selection rule, UTC conversion, performance calculation or realized-outcome claim was added. The fixed 1,000-row cap is an implementation limit, not a claim that all historical files fit. A future adapter must retain all public gates and pass independent live MCP validation.
+
+## Verified bounded MCP adapter
+
+`get_intra_hour_solar_forecasts(doc_id="", limit=100)` wraps the pure decoder. It retains saved Public audience/classification and per-document SecurityStatus P gates, exact CSV variant selection within 100 recent entries, ASCII numeric listed DocIDs, fixed official URLs, 20-second timeout, no redirects and a 2 MB buffer cap checked before append. Decoder limits still apply. Every region/model/value/flag and raw local forecast interval remains unchanged; publication/fetch provenance and original-file/CSV hashes are retained. No model selection, aggregation, UTC conversion or realized-outcome inference is added.
+
+Six new offline adapter regression methods passed. Actual protocol discovery now contains 15 tools and rejects malformed paths, non-ASCII identifiers, boolean and fractional limits. A real upstream forecast call validated 456 rows and returned five; independent bounded reads matched its original hash and returned rows. The complete suites passed 114 MCP and 24 Queue tests. Optional live check is `python tests/live_forecast_smoke.py --evidence forecast-live.json`; synthetic tests alone do not validate integration.
+
+Historical sections above describe the preceding pure-decoder checkpoint. No dependency, paid access, account, permission, authenticated API or token-renewal change was introduced by the adapter. Both the project code license and independent ERCOT data access/use terms remain applicable to their respective materials.

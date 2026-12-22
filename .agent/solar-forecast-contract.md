@@ -1,6 +1,6 @@
 # Public intra-hour solar forecast source contract
 
-Observed 2026-12-22T04:27:54.370342+00:00. This is a source/schema checkpoint, not a working forecast parser or MCP adapter.
+Observed 2026-12-22T04:27:54.370342+00:00. This source/schema checkpoint is implemented by the pure decoder below; no forecast MCP adapter is registered.
 
 ## Official source and access
 
@@ -33,4 +33,14 @@ Initial bounds: 2 MB input, one safe non-encrypted stored/deflated CSV ZIP membe
 
 Tests must cover midnight and repeated DST local times, model/region rows and flags, signed zero and exponent strings, no implicit model selection or aggregation, full validation beyond truncation, and archive/row/field limits. Independently compare retained and freshly fetched public bytes before registration. Any later adapter must preserve Public audience/classification and per-document gates, listed ASCII DocIDs, fixed official URLs, bounded streams, timeouts, publication/fetch provenance and explicit failures. Synthetic tests cannot replace an actual MCP upstream check.
 
-No new production tool, dependency, credential, authenticated API call or token-renewal mechanism was added by this research checkpoint.
+The original research checkpoint added no production tool, dependency, credential, authenticated API call or token-renewal mechanism.
+
+## Verified pure decoder
+
+`forecast_report.parse_forecast(content: bytes, limit: int = 100)` implements the bounded contract above. It retains all six source fields, every model/region row and both flags without selecting, aggregating or deduplicating. Categorical fields must be nonblank bounded strings; their labels are not restricted to one observed set. Both flags require Y/N. Numeric Value remains its original finite lexeme. Complete input validation precedes truncation. Original ZIP/CSV hashes and member provenance are returned; local intervals are unchanged.
+
+Eight regression methods cover raw/ZIP parity, source hashes, signed zero and exponent strings, unknown model/region labels, retained non-in-use rows, midnight and repeated-DST local strings, strict input/limit types, malformed fields/flags/numerics and trailing rows, plus row and archive bounds. The complete suites passed 108 MCP and 24 Queue tests. Actual stdio MCP discovery remains 14 tools; this decoder is not registered.
+
+Separate verification compared all 456 rows of the retained research file and a freshly discovered Public CSV ZIP with every original cell and hash. A limit of one preserved its original row while still validating all 456. Original source publication/fetch times remain in the private maintenance evidence; they are not replaced by the implementation check time. Synthetic tests do not establish upstream integration.
+
+No new dependency, normalized units, model-selection rule, UTC conversion, performance calculation or realized-outcome claim was added. The fixed 1,000-row cap is an implementation limit, not a claim that all historical files fit. A future adapter must retain all public gates and pass independent live MCP validation.

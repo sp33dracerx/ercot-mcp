@@ -1,4 +1,4 @@
-"""Pure bounded decoder for the observed public NP4-752-CD CSV schema."""
+"""Pure bounded decoder for the observed public intra-hour wind/solar forecast CSV schema."""
 import csv
 import hashlib
 import io
@@ -57,7 +57,7 @@ def parse_forecast(content: bytes, limit: int = 100) -> dict:
             raise ValueError('NUL in forecast CSV')
         reader = csv.reader(io.StringIO(text, newline=''), strict=True)
         if next(reader, None) != list(COLUMNS):
-            raise ValueError('Unexpected NP4-752-CD CSV schema')
+            raise ValueError('Unexpected intra-hour forecast CSV schema')
         rows, count = [], 0
         for row in reader:
             if not row:

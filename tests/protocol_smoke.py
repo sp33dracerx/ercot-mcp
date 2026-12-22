@@ -11,7 +11,7 @@ async def main():
         async with ClientSession(reader, writer) as session:
             await session.initialize()
             names = {t.name for t in (await session.list_tools()).tools}
-            assert names == {'get_supply_demand', 'get_fuel_mix', 'list_public_reports', 'get_public_report', 'ercot_connection_status', 'search_data_catalog', 'list_dashboard_feeds', 'get_dashboard', 'list_report_files', 'get_settlement_point_prices', 'get_resource_outage_capacity', 'get_transmission_interconnection_costs', 'get_wind_power_actuals', 'get_solar_power_actuals'}, names
+            assert names == {'get_supply_demand', 'get_fuel_mix', 'list_public_reports', 'get_public_report', 'ercot_connection_status', 'search_data_catalog', 'list_dashboard_feeds', 'get_dashboard', 'list_report_files', 'get_settlement_point_prices', 'get_resource_outage_capacity', 'get_transmission_interconnection_costs', 'get_wind_power_actuals', 'get_solar_power_actuals', 'get_intra_hour_solar_forecasts'}, names
             result = await session.call_tool('ercot_connection_status', {})
             assert not result.isError, result
             bad = await session.call_tool('get_public_report', {'report_path': '../secret'})
@@ -32,6 +32,9 @@ async def main():
             for arguments in [{'doc_id':'../secret'},{'doc_id':'１２３'},{'limit':True},{'limit':1.5}]:
                 rejected=await session.call_tool('get_solar_power_actuals',arguments)
                 assert rejected.isError,rejected
-            print('PASS: MCP initialize, fourteen tools discovered, status call, invalid-path tool errors.')
+            for arguments in [{'doc_id':'../secret'},{'doc_id':'１２３'},{'limit':True},{'limit':1.5}]:
+                rejected=await session.call_tool('get_intra_hour_solar_forecasts',arguments)
+                assert rejected.isError,rejected
+            print('PASS: MCP initialize, fifteen tools discovered, status call, invalid-path tool errors.')
 
 asyncio.run(main())

@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-22T03:23:16.923081+00:00",
+  "checked_at": "2026-12-22T04:29:21.553602+00:00",
   "status": "partial",
-  "inspected_revision": "2b4962ac5ee8e9f1be346843930a565d544c7c2a",
+  "inspected_revision": "a517e4ca2826653b727b189dca03d668816ecc12",
   "checks": {
     "offline": {
       "mcp_tests": 100,
@@ -22,13 +22,13 @@
     "source_reconciliation": "1745unique large-generation INR identifiers;449262.12signedMW;prior monthly snapshots/raw hashes retained;SmallGen excluded.",
     "cost_schema": "Two fresh official November/October workbooks passed independent exact-header,raw-cell and row checks;3+1 records.",
     "hosting": "Four hosted HTTP assets exactly match fresh repository bytes;not new interactive or mobile browser QA.",
-    "runtime": "Fresh deployed runtime blobs match prior verified publication and job evidence;no new Actions execution observed.Original runtime checked times retained.",
+    "runtime": "New Queue scheduled run50967231332 verified17harness+24product+Node and actual runtime publication,parent,sole path and blob.MCP retains original prior runtime and execution time.",
     "attempts": "All behavior,source and live checks passed first attempt.Dependent comparisons ran after live evidence completed.No dependency installation.",
-    "solar_selection": "Actual MCP explicit listed DocID and limit1 retained original hash and row after full12row validation.Unlisted DocID0 caused one real public catalog HTTP200 and zero file downloads;no mocked network."
+    "forecast_research": "Actual existing MCP Public type21812 catalog discovery and one bounded listed CSV ZIP read passed;456rows,24raw intervals,six-column schema.No production adapter exposed."
   },
   "graph": {
     "recover": "Fresh coordinator,ownership,heads,AGENTS,68Gitblobs,issues and workflow pins verified.",
-    "sources_and_implementation": "Existing tools verified by regression,actual protocol/upstream checks,explicit listed solar selection and real-network unlisted-ID rejection.No product change.",
+    "sources_and_implementation": "Existing tools verified by regression,actual protocol/upstream checks and independent source comparisons.One bounded forecast source contract documented;no product change.",
     "publish": "MCP operational heartbeat only;final receipt retained privately."
   },
   "publication": {
@@ -46,9 +46,9 @@
     "Prior interrupted local bytes/raw captures were lost when the workspace reset. The last publication parent/scope/fields were verified, but historical exact-local-byte comparison remains unverified. Current source evidence is newly collected.",
     "Current guide permits reporting lag and final updates;per-row submission dates and final-cost status remain unverified.",
     "Default November and explicit October cost MCP calls verified;currency,final-cost status and individual submission times remain unknown.",
-    "MCP runtime is recent;Queue runtime is stale.Queue public domain checkpoint remains stale;publication blocked."
+    "MCP runtime is stale;Queue runtime is recent.Queue public domain checkpoint remains stale;publication blocked."
   ],
-  "next_task": "Inspect current Public-classified NP4-752-CD intra-hour solar forecast metadata and one bounded type21812 public catalog/file;preserve forecast labels,publication and forecast interval times before deciding whether a new adapter fills a demonstrated gap.",
+  "next_task": "Implement a pure bounded NP4-752-CD six-column forecast decoder using the recorded contract;preserve region/model/flags and raw forecast intervals,validate full input,and compare retained plus fresh public files before any MCP registration.",
   "github_actions": {
     "checked_at": "2026-12-22T01:27:24.658100+00:00",
     "checks": [
@@ -114,11 +114,11 @@
     "published_commit": "ca503eaafcb9faea73537dfc9261fd594588cc36",
     "published_blob": "acac9c38ce9444aeb2d83daf46de343345127c66",
     "verification": "Prior actual job157269169741 verified17harness+86product+13tool protocol and exact published bytes;fresh blob unchanged this invocation.",
-    "verified_at": "2026-12-22T03:22:52.127884+00:00",
+    "verified_at": "2026-12-22T04:28:18.360535+00:00",
     "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "workflow_state": "active",
-    "runtime_report_age_seconds": 6927,
-    "runtime_report_stale": false,
+    "runtime_report_age_seconds": 10853,
+    "runtime_report_stale": true,
     "new_execution_this_invocation": false
   },
   "source_freshness": {
@@ -128,64 +128,64 @@
       "public_audience_records_retained": 423,
       "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
       "hash_note": "Original website index before public filtering",
-      "retrieved_at_utc": "2026-12-22T03:21:46.163382+00:00",
-      "fetch_started_at_utc": "2026-12-22T03:21:39.277872+00:00",
+      "retrieved_at_utc": "2026-12-22T04:27:10.019708+00:00",
+      "fetch_started_at_utc": "2026-12-22T04:27:04.791244+00:00",
       "bytes": 20449099
     },
     "supply_demand": {
       "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-      "fetch_started_at_utc": "2026-12-22T03:21:47.054059+00:00",
-      "sha256": "d6ad183c3f6169c884fc0ad4b4883e5d125267a7dcb43ae39de7a54942aee7a2",
-      "bytes": 104091,
-      "retrieved_at_utc": "2026-12-22T03:21:47.136521+00:00",
+      "fetch_started_at_utc": "2026-12-22T04:27:10.879062+00:00",
+      "sha256": "79cef961b6135c046f5ac752e20c4e18f7017cf43b279b0ac6264c439a91af4f",
+      "bytes": 103868,
+      "retrieved_at_utc": "2026-12-22T04:27:10.970515+00:00",
       "source_time_fields": {
-        "lastUpdated": "2026-12-21 21:20:00-0600"
+        "lastUpdated": "2026-12-21 22:25:00-0600"
       }
     },
     "note": "Publication/fetch times are not measurement times;forecasts and scheduler data are not reported outcomes.",
     "live_price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313378514",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313393952",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301",
-      "catalog_retrieved_at_utc": "2026-12-22T03:21:46.229850+00:00",
-      "retrieved_at_utc": "2026-12-22T03:21:49.279150+00:00",
-      "published_at": "2026-12-21T21:17:01-06:00",
+      "catalog_retrieved_at_utc": "2026-12-22T04:27:14.235227+00:00",
+      "retrieved_at_utc": "2026-12-22T04:27:17.394185+00:00",
+      "published_at": "2026-12-21T22:17:01-06:00",
       "document": {
-        "DocID": "1313378514",
-        "FriendlyName": "SPPHLZNP6905_20261221_2115_csv",
-        "PublishDate": "2026-12-21T21:17:01-06:00",
+        "DocID": "1313393952",
+        "FriendlyName": "SPPHLZNP6905_20261221_2215_csv",
+        "PublishDate": "2026-12-21T22:17:01-06:00",
         "Extension": "zip",
-        "ContentSize": "8531",
+        "ContentSize": "8353",
         "ReportTypeID": "12301",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313378514"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313393952"
       },
-      "sha256": "f9a2bdbb03880d49f0039a7df69d15bc7986aaf437c1888bd2933a24e841a5aa",
+      "sha256": "9fec4cbc7ad8c962370434421ca6616724b4325034ff42a46127ae96627f4e15",
       "interpretation": "Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units."
     },
     "live_outage": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313374546",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313389620",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13103",
-      "catalog_retrieved_at_utc": "2026-12-22T03:21:53.538327+00:00",
-      "retrieved_at_utc": "2026-12-22T03:21:56.970442+00:00",
-      "published_at": "2026-12-21T21:00:46-06:00",
+      "catalog_retrieved_at_utc": "2026-12-22T04:27:22.269590+00:00",
+      "retrieved_at_utc": "2026-12-22T04:27:25.932399+00:00",
+      "published_at": "2026-12-21T22:00:51-06:00",
       "document": {
-        "DocID": "1313374546",
+        "DocID": "1313389620",
         "FriendlyName": "HRLYRESOUTCAPNP3233_csv",
-        "PublishDate": "2026-12-21T21:00:46-06:00",
+        "PublishDate": "2026-12-21T22:00:51-06:00",
         "Extension": "zip",
-        "ContentSize": "1457",
+        "ContentSize": "1456",
         "ReportTypeID": "13103",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313374546"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313389620"
       },
-      "sha256": "dc539aecbc77c9c5c9678654f3c4974f8ce1449e6066741132f7c616e0b2dca7",
+      "sha256": "39b94cfb09ae914bcccd0f20b52f60cd29da44218618acbb1ec17884ae919022",
       "measurement_at": null,
       "interpretation": "Outage Scheduler capacity in MW, including derates; not observed telemetry. Resource columns exclude IRR and new equipment; IRR and new-equipment columns are separate. Preserve Date and HourEnding as raw source values; no UTC conversion, fixed horizon, commercial-operation inference or reported-outcome claim is made. Publication and fetch times are not measurement times. Consult the official product description for exclusions."
     },
     "live_cost": {
       "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305375654",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=27292",
-      "catalog_retrieved_at_utc": "2026-12-22T03:22:00.860024+00:00",
-      "fetch_started_at_utc": "2026-12-22T03:22:00.860860+00:00",
-      "retrieved_at_utc": "2026-12-22T03:22:04.845952+00:00",
+      "catalog_retrieved_at_utc": "2026-12-22T04:27:32.943701+00:00",
+      "fetch_started_at_utc": "2026-12-22T04:27:32.944761+00:00",
+      "retrieved_at_utc": "2026-12-22T04:27:35.305135+00:00",
       "published_at": "2026-12-01T14:23:56-06:00",
       "document": {
         "DocID": "1305375654",
@@ -203,142 +203,206 @@
       "interpretation": "Exact source cost lexemes; preserve missing,zero and signed values. Do not sum cost columns or infer currency/finality. Approved for Energization dates are not commercial-operation outcomes. Report month is catalog metadata,not row dates. Raw serials/date systems remain available;1900 placeholders are null. Publication,fetch and report-run times are not measurement or submission times. ERCOT data terms apply independently of the code license."
     },
     "live_wind": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379190",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313395859",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13071",
-      "catalog_retrieved_at_utc": "2026-12-22T03:22:10.361611+00:00",
-      "fetch_started_at_utc": "2026-12-22T03:22:10.405176+00:00",
-      "retrieved_at_utc": "2026-12-22T03:22:15.555413+00:00",
-      "published_at": "2026-12-21T21:20:31-06:00",
+      "catalog_retrieved_at_utc": "2026-12-22T04:27:39.768773+00:00",
+      "fetch_started_at_utc": "2026-12-22T04:27:39.809494+00:00",
+      "retrieved_at_utc": "2026-12-22T04:27:42.320337+00:00",
+      "published_at": "2026-12-21T22:25:31-06:00",
       "document": {
-        "DocID": "1313379190",
+        "DocID": "1313395859",
         "FriendlyName": "WPP5MINAVGACTNP4733_csv",
-        "PublishDate": "2026-12-21T21:20:31-06:00",
+        "PublishDate": "2026-12-21T22:25:31-06:00",
         "Extension": "zip",
         "ContentSize": "640",
         "ReportTypeID": "13071",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379190"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313395859"
       },
-      "sha256": "bb0fc1b851d0a18654640578aa34ce14f889615d449c03741c338c3f56a8ba11",
+      "sha256": "c6722eb582f4ac0f2ef19a0ef02e4be915b7ac8d4f4f52b03a1534a2e7beff83",
       "measurement_at": null,
       "units": null,
       "total_rows": 12,
       "returned_rows": 5,
-      "raw_first_interval_ending": "12/21/2026 20:20",
+      "raw_first_interval_ending": "12/21/2026 21:25",
       "interpretation": "Five-minute average wind generation and separate potential output. Keep GEN,regional generation and HSL columns distinct;preserve raw interval-ending and DSTFlag values. No UTC,curtailment,forecast-performance or operational inference. Publication and fetch times are not measurement times. ERCOT data terms apply independently of the code license."
     },
     "live_solar": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379333",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313395693",
       "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13484",
-      "catalog_retrieved_at_utc": "2026-12-22T03:22:19.429840+00:00",
-      "fetch_started_at_utc": "2026-12-22T03:22:19.481231+00:00",
-      "retrieved_at_utc": "2026-12-22T03:22:21.749613+00:00",
-      "published_at": "2026-12-21T21:20:07-06:00",
+      "catalog_retrieved_at_utc": "2026-12-22T04:27:47.766791+00:00",
+      "fetch_started_at_utc": "2026-12-22T04:27:47.811831+00:00",
+      "retrieved_at_utc": "2026-12-22T04:27:50.517703+00:00",
+      "published_at": "2026-12-21T22:25:07-06:00",
       "document": {
-        "DocID": "1313379333",
+        "DocID": "1313395693",
         "FriendlyName": "PVGR5MINAVGACTNP4738_csv",
-        "PublishDate": "2026-12-21T21:20:07-06:00",
+        "PublishDate": "2026-12-21T22:25:07-06:00",
         "Extension": "zip",
-        "ContentSize": "405",
+        "ContentSize": "410",
         "ReportTypeID": "13484",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379333"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313395693"
       },
-      "sha256": "ce340b253e4854458f3095419e3b1ed14cbf9b223f67b83ec15a01c5071afa71",
+      "sha256": "8d3d3c768ab795b54e4829c6b9afdc40079ff3d79daa0376676af98497099dd1",
       "measurement_at": null,
       "units": null,
       "total_rows": 12,
       "returned_rows": 5,
-      "raw_first_interval_ending": "12/21/2026 20:20",
+      "raw_first_interval_ending": "12/21/2026 21:25",
       "interpretation": "Five-minute average solar generation and separate potential output. Keep GEN and HSL columns distinct;preserve raw interval-ending and DSTFlag values. No UTC,curtailment,forecast-performance or operational inference. Publication and fetch times are not measurement times. ERCOT data terms apply independently of the code license."
     },
-    "explicit_solar_limit1": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379333",
-      "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13484",
-      "catalog_retrieved_at_utc": "2026-12-22T03:22:49.257754+00:00",
-      "fetch_started_at_utc": "2026-12-22T03:22:49.306630+00:00",
-      "retrieved_at_utc": "2026-12-22T03:22:51.798820+00:00",
-      "published_at": "2026-12-21T21:20:07-06:00",
-      "document": {
-        "DocID": "1313379333",
-        "FriendlyName": "PVGR5MINAVGACTNP4738_csv",
-        "PublishDate": "2026-12-21T21:20:07-06:00",
-        "Extension": "zip",
-        "ContentSize": "405",
-        "ReportTypeID": "13484",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379333"
+    "forecast_research": {
+      "checked_at": "2026-12-22T04:27:54.370323+00:00",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313396860",
+      "fetch_started_at": "2026-12-22T04:27:51.437274+00:00",
+      "retrieved_at": "2026-12-22T04:27:54.370342+00:00",
+      "sha256": "a780c984f728f1f1a14b00518645a77ffae56550566bf83c35c311ce0f1a94a9",
+      "bytes": 1535,
+      "catalog": {
+        "id": "np4-752-cd",
+        "name": "Intra-Hour Solar Power Forecast by Geographical Region",
+        "description": "This report is posted every 5 minutes and includes system-wide and solar region aggregations of the Intra-Hour Photovoltaic Power Forecast (IHPPF) for the next two hours, with five minute resolution.",
+        "report_type_id": "21812",
+        "classification": "Public",
+        "status": "Active",
+        "updated": "2026-02-09T20:25:14.720Z",
+        "history_url": null,
+        "detail_url": "https://www.ercot.com/mp/data-products/data-product-details?id=np4-752-cd",
+        "audience": "Public"
       },
-      "sha256": "ce340b253e4854458f3095419e3b1ed14cbf9b223f67b83ec15a01c5071afa71",
-      "measurement_at": null,
-      "units": null,
-      "total_rows": 12,
-      "returned_rows": 1,
-      "interpretation": "Five-minute average solar generation and separate potential output. Keep GEN and HSL columns distinct;preserve raw interval-ending and DSTFlag values. No UTC,curtailment,forecast-performance or operational inference. Publication and fetch times are not measurement times. ERCOT data terms apply independently of the code license."
-    },
-    "solar_unlisted_rejection": {
-      "checked_at": "2026-12-22T03:21:44.538785+00:00",
-      "tool": "get_solar_power_actuals",
-      "doc_id": "0",
-      "is_error": true,
-      "errors": [
-        "Error executing tool get_solar_power_actuals: No matching recent public CSV solar file"
+      "document": {
+        "DocID": "1313396860",
+        "FriendlyName": "INTRAHRSOLARFCASTNP4752_csv",
+        "PublishDate": "2026-12-21T22:27:00-06:00",
+        "Extension": "zip",
+        "ContentSize": "1535",
+        "ReportTypeID": "21812",
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313396860"
+      },
+      "public_document_gate": "Existing actual MCP list_report_files filters per-document SecurityStatus P.",
+      "member": "cdr.00021812.0000000000000000.20261221.222700.INTRAHRSOLARFCASTNP4752.csv",
+      "csv_sha256": "3bdd2f32fdf3f1dec5f88db70d15dbdfdc341256253dbcdbe4c832aed7429b97",
+      "columns": [
+        "IntervalEnding",
+        "Region",
+        "Value",
+        "Model",
+        "InUseFlag",
+        "DSTFlag"
       ],
-      "actual_HTTP_sends": [
-        {
-          "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13484",
-          "method": "GET",
-          "fetch_started_at_utc": "2026-12-22T03:21:40.270992+00:00",
-          "status": 200,
-          "response_at_utc": "2026-12-22T03:21:44.005078+00:00"
-        }
-      ],
-      "file_downloads": 0,
-      "method": "Actual stdio MCP with real httpx send observation;network delegated unchanged,no mock or restricted request."
+      "total_rows": 456,
+      "scope": "Observed raw CSV schema only;forecast source only;no actual-output,outcome,UTC,unit or performance inference.No adapter exposed.",
+      "analysis": {
+        "verified_at": "2026-12-22T04:28:35.226725+00:00",
+        "columns": [
+          "IntervalEnding",
+          "Region",
+          "Value",
+          "Model",
+          "InUseFlag",
+          "DSTFlag"
+        ],
+        "total_rows": 456,
+        "distinct_interval_strings": 24,
+        "regions": [
+          "CENTEREAST",
+          "CENTERWEST",
+          "FAREAST",
+          "FARWEST",
+          "NORTHWEST",
+          "SOUTHEAST",
+          "SYSTEM_TOTAL"
+        ],
+        "models": [
+          "A",
+          "B",
+          "C",
+          "S"
+        ],
+        "in_use_flags": [
+          "N",
+          "Y"
+        ],
+        "DST_flags": [
+          "N"
+        ],
+        "unique_interval_region_model_keys": 456,
+        "raw_first_interval": "12/21/2026 22:30",
+        "raw_last_interval": "12/22/2026 00:25",
+        "rows_per_region_model": {
+          "('CENTEREAST', 'A')": 24,
+          "('CENTEREAST', 'B')": 24,
+          "('CENTEREAST', 'C')": 24,
+          "('CENTERWEST', 'A')": 24,
+          "('CENTERWEST', 'B')": 24,
+          "('CENTERWEST', 'C')": 24,
+          "('FAREAST', 'A')": 24,
+          "('FAREAST', 'B')": 24,
+          "('FAREAST', 'C')": 24,
+          "('FARWEST', 'A')": 24,
+          "('FARWEST', 'B')": 24,
+          "('FARWEST', 'C')": 24,
+          "('NORTHWEST', 'A')": 24,
+          "('NORTHWEST', 'B')": 24,
+          "('NORTHWEST', 'C')": 24,
+          "('SOUTHEAST', 'A')": 24,
+          "('SOUTHEAST', 'B')": 24,
+          "('SOUTHEAST', 'C')": 24,
+          "('SYSTEM_TOTAL', 'S')": 24
+        },
+        "actual_decoder_rejected": "Unexpected NP4-738-CD CSV schema",
+        "measurement_at": null,
+        "units": null,
+        "scope": "Observed forecast structure only;no model selection,regional/system sum,UTC normalization,performance or outcome inference."
+      },
+      "contract_path": ".agent/solar-forecast-contract.md",
+      "adapter_exposed": false
     },
     "solar_independent_verification": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379333",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313395693",
       "document": {
-        "DocID": "1313379333",
+        "DocID": "1313395693",
         "FriendlyName": "PVGR5MINAVGACTNP4738_csv",
-        "PublishDate": "2026-12-21T21:20:07-06:00",
+        "PublishDate": "2026-12-21T22:25:07-06:00",
         "Extension": "zip",
-        "ContentSize": "405",
+        "ContentSize": "410",
         "ReportTypeID": "13484",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379333"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313395693"
       },
-      "fetch_started_at": "2026-12-22T03:22:38.505866+00:00",
-      "retrieved_at": "2026-12-22T03:22:43.714877+00:00",
-      "sha256": "ce340b253e4854458f3095419e3b1ed14cbf9b223f67b83ec15a01c5071afa71",
-      "bytes": 405,
+      "fetch_started_at": "2026-12-22T04:28:15.926696+00:00",
+      "retrieved_at": "2026-12-22T04:28:18.284708+00:00",
+      "sha256": "8d3d3c768ab795b54e4829c6b9afdc40079ff3d79daa0376676af98497099dd1",
+      "bytes": 410,
       "total_rows": 12,
       "exact_MCP_rows_and_hash": true,
-      "raw_first_interval_ending": "12/21/2026 20:20",
-      "raw_last_interval_ending": "12/21/2026 21:15",
+      "raw_first_interval_ending": "12/21/2026 21:25",
+      "raw_last_interval_ending": "12/21/2026 22:20",
       "scope": "Independent bounded same-document HTTP read and full pure decoder comparison;not mocked."
     },
     "wind_independent_verification": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379190",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313395859",
       "document": {
-        "DocID": "1313379190",
+        "DocID": "1313395859",
         "FriendlyName": "WPP5MINAVGACTNP4733_csv",
-        "PublishDate": "2026-12-21T21:20:31-06:00",
+        "PublishDate": "2026-12-21T22:25:31-06:00",
         "Extension": "zip",
         "ContentSize": "640",
         "ReportTypeID": "13071",
-        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313379190"
+        "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313395859"
       },
-      "fetch_started_at": "2026-12-22T03:22:35.613381+00:00",
-      "retrieved_at": "2026-12-22T03:22:38.366736+00:00",
-      "sha256": "bb0fc1b851d0a18654640578aa34ce14f889615d449c03741c338c3f56a8ba11",
+      "fetch_started_at": "2026-12-22T04:28:10.899811+00:00",
+      "retrieved_at": "2026-12-22T04:28:15.769605+00:00",
+      "sha256": "c6722eb582f4ac0f2ef19a0ef02e4be915b7ac8d4f4f52b03a1534a2e7beff83",
       "bytes": 640,
       "total_rows": 12,
       "exact_MCP_rows_and_hash": true,
-      "raw_first_interval_ending": "12/21/2026 20:20",
-      "raw_last_interval_ending": "12/21/2026 21:15",
+      "raw_first_interval_ending": "12/21/2026 21:25",
+      "raw_last_interval_ending": "12/21/2026 22:20",
       "scope": "Independent bounded same-document HTTP read and full pure decoder comparison;not mocked."
     }
   },
   "evidence": {
     "source_reconciliation": {
-      "checked_at": "2026-12-22T03:22:52.127884+00:00",
+      "checked_at": "2026-12-22T04:28:18.360535+00:00",
       "changes": {
         "ercot-mcp": [
           "big_dawg_pack/verification.json"
@@ -351,7 +415,10 @@
       "signed_MW": "449262.12",
       "raw_workbook_hashes_verified": true,
       "histories_unchanged": true,
-      "decision": "No meaningful code/source change;keep timestamp-only verification ledger private."
+      "decision": "No meaningful metadata/monthly source revision;one meaningful public forecast source contract added.No new production tool or dependency;timestamp-only ledger private.",
+      "documentation_changes": [
+        ".agent/solar-forecast-contract.md"
+      ]
     },
     "dependencies": "Existing pinned requirements available;no installation or repository dependency change this invocation.",
     "credentials_present": {

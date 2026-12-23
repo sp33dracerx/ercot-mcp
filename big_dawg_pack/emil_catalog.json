@@ -936,30 +936,6 @@
     "audience": "Public"
   },
   {
-    "id": "np6-651-m",
-    "name": "Controllable Load Resource Base Point Deviation Charge for Over-Consumption Variables",
-    "description": "The Controllable Load Resource Base Point Deviation Charge for over-consumption variables XO and YO shall be posted to the MIS Public Area after TAC approval. Replaced by NP6-653-M upon the Implementation of RTC+B PR447-03. Link to remain until December 2026.",
-    "report_type_id": "13228",
-    "classification": "Public",
-    "status": "Active",
-    "updated": "2025-12-05T16:27:29.469Z",
-    "history_url": null,
-    "detail_url": "https://www.ercot.com/mp/data-products/data-product-details?id=np6-651-m",
-    "audience": "Public"
-  },
-  {
-    "id": "np6-652-m",
-    "name": "Controllable Load Resource Base Point Deviation Charge for Under-Consumption Variables",
-    "description": "The Controllable Load Resource Base Point Deviation Charge for under-consumption variables XU and YU shall be posted to the MIS Public Area after TAC approval. Replaced by NP6-653-M upon the Implementation of RTC+B PR447-03. Link to remain until December 2026.",
-    "report_type_id": "13227",
-    "classification": "Public",
-    "status": "Active",
-    "updated": "2025-12-05T16:27:29.431Z",
-    "history_url": null,
-    "detail_url": "https://www.ercot.com/mp/data-products/data-product-details?id=np6-652-m",
-    "audience": "Public"
-  },
-  {
     "id": "np6-653-m",
     "name": "Controllable Load Resource Set Point Deviation Charge and CLREDP Variables",
     "description": "The TAC-approved variable values for CLR Set Point over- and under-consumption Deviation Charges (XO, XU, YO, and YU) and CLREDP (X and Y).",

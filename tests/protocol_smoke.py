@@ -11,13 +11,33 @@ async def main():
         async with ClientSession(reader, writer) as session:
             await session.initialize()
             names = {t.name for t in (await session.list_tools()).tools}
-            assert names == {'get_supply_demand', 'get_fuel_mix', 'list_public_reports', 'get_public_report', 'ercot_connection_status', 'search_data_catalog', 'list_dashboard_feeds', 'get_dashboard', 'list_report_files', 'get_settlement_point_prices'}, names
+            assert names == {'get_supply_demand', 'get_fuel_mix', 'list_public_reports', 'get_public_report', 'ercot_connection_status', 'search_data_catalog', 'list_dashboard_feeds', 'get_dashboard', 'list_report_files', 'get_settlement_point_prices', 'get_resource_outage_capacity', 'get_transmission_interconnection_costs', 'get_wind_power_actuals', 'get_solar_power_actuals', 'get_intra_hour_solar_forecasts', 'get_intra_hour_wind_forecasts'}, names
             result = await session.call_tool('ercot_connection_status', {})
             assert not result.isError, result
             bad = await session.call_tool('get_public_report', {'report_path': '../secret'})
             assert bad.isError, bad
             invalid = await session.call_tool('get_settlement_point_prices', {'doc_id': '../secret'})
             assert invalid.isError, invalid
-            print('PASS: MCP initialize, ten tools discovered, status call, invalid-path tool error.')
+            outage = await session.call_tool('get_resource_outage_capacity', {'doc_id': '../secret'})
+            assert outage.isError, outage
+            cost = await session.call_tool('get_transmission_interconnection_costs', {'doc_id': '../secret'})
+            assert cost.isError, cost
+            invalid_limit = await session.call_tool('get_transmission_interconnection_costs', {'limit': True})
+            assert invalid_limit.isError, invalid_limit
+            fractional_limit = await session.call_tool('get_transmission_interconnection_costs', {'limit': 1.5})
+            assert fractional_limit.isError, fractional_limit
+            for arguments in [{'doc_id':'../secret'},{'doc_id':'１２３'},{'limit':True},{'limit':1.5}]:
+                rejected=await session.call_tool('get_wind_power_actuals',arguments)
+                assert rejected.isError,rejected
+            for arguments in [{'doc_id':'../secret'},{'doc_id':'１２３'},{'limit':True},{'limit':1.5}]:
+                rejected=await session.call_tool('get_solar_power_actuals',arguments)
+                assert rejected.isError,rejected
+            for arguments in [{'doc_id':'../secret'},{'doc_id':'１２３'},{'limit':True},{'limit':1.5}]:
+                rejected=await session.call_tool('get_intra_hour_solar_forecasts',arguments)
+                assert rejected.isError,rejected
+            for arguments in [{'doc_id':'../secret'},{'doc_id':'１２３'},{'limit':True},{'limit':1.5}]:
+                rejected=await session.call_tool('get_intra_hour_wind_forecasts',arguments)
+                assert rejected.isError,rejected
+            print('PASS: MCP initialize, sixteen tools discovered, status call, invalid-path tool errors.')
 
 asyncio.run(main())

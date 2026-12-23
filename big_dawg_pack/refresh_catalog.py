@@ -24,8 +24,8 @@ def bounded_get(c,url,cap=50_000_000):
     with c.stream('GET',url) as r:
         r.raise_for_status();data=bytearray()
         for chunk in r.iter_bytes():
+            if len(data)+len(chunk)>cap:raise ValueError('Response exceeds configured size cap')
             data.extend(chunk)
-            if len(data)>cap:raise ValueError('Response exceeds configured size cap')
         return bytes(data)
 
 def main():

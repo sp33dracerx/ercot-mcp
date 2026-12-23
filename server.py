@@ -12,7 +12,13 @@ from pathlib import Path
 
 import httpx
 from mcp.server.fastmcp import FastMCP
+from pydantic import StrictInt, StrictStr
 from price_report import MAX_DOWNLOAD, parse_prices
+from outage_report import MAX_DOWNLOAD as MAX_OUTAGE_DOWNLOAD, parse_outages
+from wind_report import MAX_DOWNLOAD as MAX_WIND_DOWNLOAD, parse_wind
+from solar_report import MAX_DOWNLOAD as MAX_SOLAR_DOWNLOAD, parse_solar
+from forecast_report import MAX_DOWNLOAD as MAX_FORECAST_DOWNLOAD, parse_forecast
+from cost_workbook import MAX_DOWNLOAD as MAX_COST_DOWNLOAD, read_cost_workbook_rows
 
 DASHBOARDS = {
     'supply-demand': 'https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json',
@@ -96,9 +102,10 @@ class ErcotClient:
                         response.raise_for_status()
                         chunks = bytearray()
                         async for chunk in response.aiter_bytes():
-                            chunks.extend(chunk)
-                            if len(chunks) > MAX_BYTES:
+                            # Reject before retaining a chunk that crosses the cap.
+                            if len(chunks) + len(chunk) > MAX_BYTES:
                                 raise ValueError('ERCOT response exceeds 8 MB. Narrow filters or page size.')
+                            chunks.extend(chunk)
                         payload = json.loads(chunks)
                         source = str(response.url)
             except httpx.HTTPStatusError as exc:
@@ -267,9 +274,9 @@ async def get_settlement_point_prices(doc_id: str = '', limit: int = 100) -> dic
                 response.raise_for_status()
                 content = bytearray()
                 async for chunk in response.aiter_bytes():
-                    content.extend(chunk)
-                    if len(content) > MAX_DOWNLOAD:
+                    if len(content) + len(chunk) > MAX_DOWNLOAD:
                         raise ValueError('Price download exceeds 2 MB')
+                    content.extend(chunk)
     except httpx.HTTPStatusError as exc:
         raise ValueError(f'ERCOT price download HTTP {exc.response.status_code}; no price data returned') from None
     except (httpx.HTTPError, ImportError):
@@ -282,6 +289,355 @@ async def get_settlement_point_prices(doc_id: str = '', limit: int = 100) -> dic
             'sha256': hashlib.sha256(content).hexdigest(),
             'interpretation': 'Source strings unchanged. Preserve DeliveryDate, DeliveryHour, DeliveryInterval and DSTFlag together; fetch/publication times are not delivery times. Consult ERCOT specifications for source price units.',
             'data': parsed}
+
+
+@mcp.tool()
+async def get_resource_outage_capacity(doc_id: str = '', limit: int = 100) -> dict:
+    """Read public NP3-233-CD Outage Scheduler CSV/ZIP capacity strings in MW.
+
+    Select the latest CSV among the 100 newest public entries, or a listed DocID.
+    These are scheduled outage/derate records, not observed telemetry. Preserve
+    Date/HourEnding without inferred UTC times or a fixed 168-row assumption.
+    """
+    if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if doc_id and (not doc_id.isascii() or not doc_id.isdigit()):
+        raise ValueError('doc_id must be numeric; arbitrary URLs are not accepted')
+    if not any(str(r.get('report_type_id')) == '13103' and r.get('classification') == 'Public'
+               and r.get('audience') == 'Public' for r in CATALOG):
+        raise ValueError('Outage report must have public audience and classification in the saved catalog')
+    listing = await list_report_files(13103, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '13103'
+                  and str(f.get('DocID', '')).isascii() and str(f.get('DocID', '')).isdigit()
+                  and str(f.get('FriendlyName', '')).lower().endswith('_csv')
+                  and str(f.get('Extension', '')).lower() in ('zip', 'csv')
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public CSV outage file')
+    document = candidates[0]
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(content) + len(chunk) > MAX_OUTAGE_DOWNLOAD:
+                        raise ValueError('Outage download exceeds 2 MB')
+                    content.extend(chunk)
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT outage download HTTP {exc.response.status_code}; no outage data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT outage file; no outage data returned') from None
+    parsed = parse_outages(bytes(content), limit)
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'retrieved_at_utc': datetime.now(timezone.utc).isoformat(),
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(), 'measurement_at': None,
+            'interpretation': 'Outage Scheduler capacity in MW, including derates; not observed telemetry. '
+                'Resource columns exclude IRR and new equipment; IRR and new-equipment columns are separate. '
+                'Preserve Date and HourEnding as raw source values; no UTC conversion, fixed horizon, '
+                'commercial-operation inference or reported-outcome claim is made. Publication and fetch '
+                'times are not measurement times. Consult the official product description for exclusions.',
+            'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=np3-233-cd',
+            'data': parsed}
+
+
+@mcp.tool()
+async def get_transmission_interconnection_costs(doc_id: StrictStr = '', limit: StrictInt = 100) -> dict:
+    """Read public type27292 XLSX costs with exact values and explicit provenance.
+
+    Latest XLSX among100 recent public entries, or a listed numeric DocID.
+    Report month comes only from the observed catalog FriendlyName format.
+    Approval dates are not commercial operation; currency/finality remain unknown.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if not isinstance(doc_id, str) or (doc_id and (not doc_id.isascii() or not doc_id.isdigit())):
+        raise ValueError('doc_id must be ASCII numeric; arbitrary URLs are not accepted')
+    if not any(str(r.get('report_type_id')) == '27292' and
+               r.get('classification') == 'Public' and r.get('audience') == 'Public'
+               for r in CATALOG):
+        raise ValueError('Cost report must have public audience and classification')
+    listing = await list_report_files(27292, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '27292'
+                  and str(f.get('DocID', '')).isascii() and str(f.get('DocID', '')).isdigit()
+                  and str(f.get('Extension', '')).lower() == 'xlsx'
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public XLSX cost file')
+    document = candidates[0]
+    months = ('January', 'February', 'March', 'April', 'May', 'June',
+              'July', 'August', 'September', 'October', 'November', 'December')
+    match = re.fullmatch(r'GIS_Trans_Interconnection_Cost_(' + '|'.join(months) +
+                         r')([0-9]{4})', str(document.get('FriendlyName', '')))
+    if not match or int(match[2]) < 1900:
+        raise ValueError('Unrecognized cost reporting month in catalog FriendlyName')
+    report_month = f'{int(match[2]):04d}-{months.index(match[1])+1:02d}'
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    started = datetime.now(timezone.utc).isoformat()
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(content) + len(chunk) > MAX_COST_DOWNLOAD:
+                        raise ValueError('Cost download exceeds 2 MB')
+                    content.extend(chunk)
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT cost download HTTP {exc.response.status_code}; no cost data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT cost file; no cost data returned') from None
+    retrieved = datetime.now(timezone.utc).isoformat()
+    parsed = read_cost_workbook_rows(bytes(content), limit)
+    parsed.update(reporting_month=report_month,
+                  reporting_month_reason='Catalog document FriendlyName; not inferred from approval dates')
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'fetch_started_at_utc': started, 'retrieved_at_utc': retrieved,
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(), 'measurement_at': None,
+            'reporting_month': report_month, 'reporting_month_source': 'catalog.document.FriendlyName',
+            'currency': None, 'final_cost_status': None, 'data': parsed,
+            'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=pg7-201-er',
+            'interpretation': 'Exact source cost lexemes; preserve missing,zero and signed values. '
+                'Do not sum cost columns or infer currency/finality. Approved for Energization dates '
+                'are not commercial-operation outcomes. Report month is catalog metadata,not row dates. '
+                'Raw serials/date systems remain available;1900 placeholders are null. '
+                'Publication,fetch and report-run times are not measurement or submission times. '
+                'ERCOT data terms apply independently of the code license.'}
+
+
+@mcp.tool()
+async def get_wind_power_actuals(doc_id: StrictStr = '', limit: StrictInt = 100) -> dict:
+    """Read bounded public NP4-733-CD five-minute average wind CSV/ZIP rows.
+
+    Latest matching CSV variant among 100 recent public catalog entries, or a
+    listed numeric DocID. GEN and HSL remain distinct; preserve raw local-clock
+    interval-ending values and DST flags without inferred UTC or curtailment.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if not isinstance(doc_id, str) or (doc_id and (not doc_id.isascii() or not doc_id.isdigit())):
+        raise ValueError('doc_id must be ASCII numeric; arbitrary URLs are not accepted')
+    if not any(str(r.get('report_type_id')) == '13071' and
+               r.get('classification') == 'Public' and r.get('audience') == 'Public'
+               for r in CATALOG):
+        raise ValueError('Wind report must have public audience and classification')
+    listing = await list_report_files(13071, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '13071'
+                  and str(f.get('DocID', '')).isascii() and str(f.get('DocID', '')).isdigit()
+                  and str(f.get('Extension', '')).lower() in ('csv', 'zip')
+                  and f.get('FriendlyName') == 'WPP5MINAVGACTNP4733_csv'
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public CSV wind file')
+    document = candidates[0]
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    started = datetime.now(timezone.utc).isoformat()
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(content) + len(chunk) > MAX_WIND_DOWNLOAD:
+                        raise ValueError('Wind download exceeds 2 MB')
+                    content.extend(chunk)
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT wind download HTTP {exc.response.status_code}; no wind data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT wind file; no wind data returned') from None
+    retrieved = datetime.now(timezone.utc).isoformat()
+    parsed = parse_wind(bytes(content), limit)
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'fetch_started_at_utc': started, 'retrieved_at_utc': retrieved,
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(), 'measurement_at': None,
+            'units': None, 'data': parsed,
+            'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=np4-733-cd',
+            'interpretation': 'Five-minute average wind generation and separate potential output. '
+                'Keep GEN,regional generation and HSL columns distinct;preserve raw interval-ending '
+                'and DSTFlag values. No UTC,curtailment,forecast-performance or operational inference. '
+                'Publication and fetch times are not measurement times. '
+                'ERCOT data terms apply independently of the code license.'}
+
+
+@mcp.tool()
+async def get_solar_power_actuals(doc_id: StrictStr = '', limit: StrictInt = 100) -> dict:
+    """Read bounded public NP4-738-CD five-minute average solar CSV/ZIP rows.
+
+    Latest matching CSV variant among 100 recent public catalog entries, or a
+    listed numeric DocID. GEN and HSL remain distinct; preserve raw local-clock
+    interval-ending values and DST flags without inferred UTC or curtailment.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if not isinstance(doc_id, str) or (doc_id and (not doc_id.isascii() or not doc_id.isdigit())):
+        raise ValueError('doc_id must be ASCII numeric; arbitrary URLs are not accepted')
+    if not any(str(r.get('report_type_id')) == '13484' and
+               r.get('classification') == 'Public' and r.get('audience') == 'Public'
+               for r in CATALOG):
+        raise ValueError('Solar report must have public audience and classification')
+    listing = await list_report_files(13484, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '13484'
+                  and str(f.get('DocID', '')).isascii() and str(f.get('DocID', '')).isdigit()
+                  and str(f.get('Extension', '')).lower() in ('csv', 'zip')
+                  and f.get('FriendlyName') == 'PVGR5MINAVGACTNP4738_csv'
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public CSV solar file')
+    document = candidates[0]
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    started = datetime.now(timezone.utc).isoformat()
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(content) + len(chunk) > MAX_SOLAR_DOWNLOAD:
+                        raise ValueError('Solar download exceeds 2 MB')
+                    content.extend(chunk)
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT solar download HTTP {exc.response.status_code}; no solar data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT solar file; no solar data returned') from None
+    retrieved = datetime.now(timezone.utc).isoformat()
+    parsed = parse_solar(bytes(content), limit)
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'fetch_started_at_utc': started, 'retrieved_at_utc': retrieved,
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(), 'measurement_at': None,
+            'units': None, 'data': parsed,
+            'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=np4-738-cd',
+            'interpretation': 'Five-minute average solar generation and separate potential output. '
+                'Keep GEN and HSL columns distinct;preserve raw interval-ending '
+                'and DSTFlag values. No UTC,curtailment,forecast-performance or operational inference. '
+                'Publication and fetch times are not measurement times. '
+                'ERCOT data terms apply independently of the code license.'}
+
+
+@mcp.tool()
+async def get_intra_hour_solar_forecasts(doc_id: StrictStr = '', limit: StrictInt = 100) -> dict:
+    """Read bounded public NP4-752-CD intra-hour forecast CSV/ZIP rows.
+
+    Latest matching CSV variant among 100 recent public catalog entries, or a
+    listed numeric DocID. Preserve Region, Model, Value and InUseFlag with local-clock
+    interval-ending values and DST flags without inferred UTC or curtailment.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if not isinstance(doc_id, str) or (doc_id and (not doc_id.isascii() or not doc_id.isdigit())):
+        raise ValueError('doc_id must be ASCII numeric; arbitrary URLs are not accepted')
+    if not any(str(r.get('report_type_id')) == '21812' and
+               r.get('classification') == 'Public' and r.get('audience') == 'Public'
+               for r in CATALOG):
+        raise ValueError('Forecast report must have public audience and classification')
+    listing = await list_report_files(21812, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '21812'
+                  and str(f.get('DocID', '')).isascii() and str(f.get('DocID', '')).isdigit()
+                  and str(f.get('Extension', '')).lower() in ('csv', 'zip')
+                  and f.get('FriendlyName') == 'INTRAHRSOLARFCASTNP4752_csv'
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public CSV forecast file')
+    document = candidates[0]
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    started = datetime.now(timezone.utc).isoformat()
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(content) + len(chunk) > MAX_FORECAST_DOWNLOAD:
+                        raise ValueError('Forecast download exceeds 2 MB')
+                    content.extend(chunk)
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT forecast download HTTP {exc.response.status_code}; no forecast data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT forecast file; no forecast data returned') from None
+    retrieved = datetime.now(timezone.utc).isoformat()
+    parsed = parse_forecast(bytes(content), limit)
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'fetch_started_at_utc': started, 'retrieved_at_utc': retrieved,
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(), 'measurement_at': None,
+            'units': None, 'data': parsed,
+            'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=np4-752-cd',
+            'interpretation': 'Intra-hour solar forecast values,not reported generation or outcomes. '
+                'Preserve Region,Model,Value,InUseFlag,IntervalEnding and DSTFlag. '
+                'No model selection,regional/system aggregation,UTC,unit or performance inference. '
+                'Publication and fetch times are not measurement times. '
+                'ERCOT data terms apply independently of the code license.'}
+
+
+@mcp.tool()
+async def get_intra_hour_wind_forecasts(doc_id: StrictStr = '', limit: StrictInt = 100) -> dict:
+    """Read bounded public NP4-751-CD intra-hour forecast CSV/ZIP rows.
+
+    Latest matching CSV variant among 100 recent public catalog entries, or a
+    listed numeric DocID. Preserve Region, Model, Value and InUseFlag with local-clock
+    interval-ending values and DST flags without inferred UTC or curtailment.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if not isinstance(doc_id, str) or (doc_id and (not doc_id.isascii() or not doc_id.isdigit())):
+        raise ValueError('doc_id must be ASCII numeric; arbitrary URLs are not accepted')
+    if not any(str(r.get('report_type_id')) == '16554' and
+               r.get('classification') == 'Public' and r.get('audience') == 'Public'
+               for r in CATALOG):
+        raise ValueError('Forecast report must have public audience and classification')
+    listing = await list_report_files(16554, limit=100)
+    candidates = [f for f in listing['data']['files']
+                  if str(f.get('ReportTypeID')) == '16554'
+                  and str(f.get('DocID', '')).isascii() and str(f.get('DocID', '')).isdigit()
+                  and str(f.get('Extension', '')).lower() in ('csv', 'zip')
+                  and f.get('FriendlyName') == 'INTRAHRWINDFCASTNP4751_csv'
+                  and (not doc_id or str(f['DocID']) == doc_id)]
+    if not candidates:
+        raise ValueError('No matching recent public CSV forecast file')
+    document = candidates[0]
+    url = 'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=' + str(document['DocID'])
+    started = datetime.now(timezone.utc).isoformat()
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=client.transport) as http:
+            async with http.stream('GET', url) as response:
+                response.raise_for_status()
+                content = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(content) + len(chunk) > MAX_FORECAST_DOWNLOAD:
+                        raise ValueError('Forecast download exceeds 2 MB')
+                    content.extend(chunk)
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f'ERCOT forecast download HTTP {exc.response.status_code}; no forecast data returned') from None
+    except (httpx.HTTPError, ImportError):
+        raise ValueError('Cannot download ERCOT forecast file; no forecast data returned') from None
+    retrieved = datetime.now(timezone.utc).isoformat()
+    parsed = parse_forecast(bytes(content), limit)
+    return {'source_url': url, 'catalog_source_url': listing['source_url'],
+            'catalog_retrieved_at_utc': listing['retrieved_at_utc'], 'catalog_cached': listing['cached'],
+            'fetch_started_at_utc': started, 'retrieved_at_utc': retrieved,
+            'published_at': document.get('PublishDate'), 'document': document,
+            'sha256': hashlib.sha256(content).hexdigest(), 'measurement_at': None,
+            'units': None, 'data': parsed,
+            'product_url': 'https://www.ercot.com/mp/data-products/data-product-details?id=np4-751-cd',
+            'interpretation': 'Intra-hour wind forecast values,not reported generation or outcomes. '
+                'Preserve Region,Model,Value,InUseFlag,IntervalEnding and DSTFlag. '
+                'No model selection,regional/system aggregation,UTC,unit or performance inference. '
+                'Publication and fetch times are not measurement times. '
+                'ERCOT data terms apply independently of the code license.'}
 
 
 if __name__ == '__main__':

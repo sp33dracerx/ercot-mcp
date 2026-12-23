@@ -1,12 +1,12 @@
 # SP33D ERCOT MCP
 
-Connect an MCP-compatible AI assistant to ERCOT supply/demand, generation fuel mix, and the authenticated public-report catalog. An independent open-source project by SP33D. Not affiliated with or endorsed by ERCOT.
+Connect an MCP-compatible AI assistant to ERCOT supply/demand, generation fuel mix, and the authenticated public-report catalog. An independent open-source project. Not affiliated with or endorsed by ERCOT.
 
 Licensed under the MIT License. See [LICENSE](LICENSE). The license covers this project's code, not ERCOT data or third-party dependencies. ERCOT data access and use remain subject to ERCOT terms.
 
 ## BIG DAWG PACK
 
-[Explore the pack](big_dawg_pack/README.md): 425 public-audience ERCOT product metadata entries, eleven verified dashboard feeds, searchable catalog tools, public report-file discovery, source checks and a broader OSINT research map. This is expanded documented coverage, not a claim to possess every ERCOT dataset.
+[Explore the pack](big_dawg_pack/README.md): 423 public-audience ERCOT product metadata entries, eleven verified dashboard feeds, searchable catalog tools, public report-file discovery, source checks and a broader OSINT research map. This is expanded documented coverage, not a claim to possess every ERCOT dataset.
 
 New tools: `search_data_catalog`, `list_dashboard_feeds`, `get_dashboard`, `list_report_files`. Keep the `big_dawg_pack` folder beside `server.py` when installing.
 
@@ -17,6 +17,24 @@ New tools: `search_data_catalog`, `list_dashboard_feeds`, `get_dashboard`, `list
 The response includes source/catalog URLs, retrieval and publication times, SHA-256, archive member, total/returned row counts and a truncation flag. All delivery fields, point metadata and price strings are preserved, including negative prices. DeliveryHour, DeliveryInterval and DSTFlag remain source values; they are not inferred UTC times. Consult ERCOT's specification for price units. No trading, dispatch or monetary calculations are performed.
 
 Limits: 2 MB downloaded, 8 MB decompressed, one non-encrypted stored/deflated CSV member, 50,000 validated rows, at most 1,000 returned rows, exact seven-column schema and bounded fields. Unsafe member paths, arbitrary URLs, nonpublic/unlisted IDs, unsupported formats, malformed rows and schema drift fail explicitly. It is not a general ZIP/XLSX/XML parser. Keep `price_report.py` beside `server.py` when installing.
+
+## Public resource-outage capacity reader
+
+`get_resource_outage_capacity(doc_id="", limit=100)` reads NP3-233-CD (type 13103) without API credentials. It requires Public audience and classification, then a Public-security document in the recent catalog. It selects the latest CSV variant among 100 public entries, or an explicit listed numeric DocID; arbitrary URLs are rejected.
+
+The exact 14-column CSV schema identifies capacity in MW by load zone and resource category. Values, signs, Date and HourEnding remain source strings. ERCOT describes Outage Scheduler records including derates, rather than observed telemetry. Resource columns exclude IRR and new equipment, which have separate columns; consult the [official product description](https://www.ercot.com/mp/data-products/data-product-details?id=np3-233-cd) for all exclusions. No operation approval, realized outcome, UTC conversion or category sum is inferred.
+
+A live file on 2026-12-16 contained 192 rows, including past and future hours, despite the catalog description's 168-hour lookahead. The reader validates all rows and reports the actual count; it does not enforce 168 rows. Source/catalog URLs, publication/fetch times, original-file and decoded-CSV SHA-256, archive member and truncation are returned. Measurement time remains unknown.
+
+Limits: 2 MB downloaded, 8 MB CSV, one safe non-encrypted stored/deflated ZIP member, 50,000 validated rows, 128-character fields and at most 1,000 returned rows. Plain UTF-8 CSV is also accepted. Schema drift, malformed dates/hours, nonfinite capacities, oversized files and unsupported archives fail explicitly. These limits constrain retained data, not total process memory. Keep `outage_report.py` beside `server.py`; no new dependency is needed. ERCOT attribution and data terms apply; the project's MIT license covers code, not upstream data.
+
+## Public transmission interconnection costs
+
+`get_transmission_interconnection_costs(doc_id="", limit=100)` reads report type 27292 public XLSX files through the observed bounded row decoder. It requires Public audience/classification and a public-security document among the latest 100 listed files. Defaults to the newest XLSX; explicit IDs must be listed ASCII digits. Downloads reject redirects and stop before exceeding 2 MB.
+
+The report month comes strictly from the catalog FriendlyName, independently of approval dates. Exact cost lexemes, missing/zero/signed values, original cells, workbook date system, document metadata, source URLs, hashes and fetch/publication times are retained. All rows are validated before truncation. Missing and 1900 placeholder dates remain null. Approved for Energization is not commercial operation; currency, final-cost status, measurement and individual submission times remain unknown. Do not sum cost columns.
+
+Keep `cost_workbook.py` beside `server.py`. Existing bounded archive/XML protections apply; no new package is installed. The current November/October public workbooks passed separate decoder checks; the actual stdio upstream smoke is separate from synthetic tests. ERCOT attribution and data terms apply independently of the code license. [Product and access classification](https://www.ercot.com/mp/data-products/data-product-details?id=pg7-201-er).
 
 ## What is included
 
@@ -32,6 +50,12 @@ Limits: 2 MB downloaded, 8 MB decompressed, one non-encrypted stored/deflated CS
 | get_dashboard | One allowlisted raw dashboard feed | None |
 | list_report_files | Public-classified report file links and metadata | None |
 | get_settlement_point_prices | Bounded NP6-905-CD CSV/ZIP price rows | None |
+| get_resource_outage_capacity | Bounded NP3-233-CD Outage Scheduler CSV/ZIP MW strings | None |
+| get_transmission_interconnection_costs | Bounded public type 27292 XLSX costs with catalog report month | None |
+| get_wind_power_actuals | Bounded NP4-733-CD CSV/ZIP generation and separate potential-output strings | None |
+| get_solar_power_actuals | Bounded NP4-738-CD CSV/ZIP generation and separate potential-output strings | None |
+| get_intra_hour_solar_forecasts | Bounded NP4-752-CD CSV/ZIP forecast rows with region, model and flags | None |
+| get_intra_hour_wind_forecasts | Bounded NP4-751-CD CSV/ZIP forecast rows with region, model and flags | None |
 
 Responses preserve upstream JSON, source URL, fetch timestamp and cache state. Fetch time is not measurement time. Source timestamps must be checked before calling values current. Dashboard JSON is a website feed and may change independently of the documented Public API. The server does not silently substitute sample or stale data on failures.
 
@@ -124,3 +148,74 @@ This branch proposes an estimated 64 MiB retained-result budget in addition to
 the 32-entry cache. See [CACHE_BUDGET_REVIEW.md](CACHE_BUDGET_REVIEW.md) for
 measurements, alternatives, admission behavior and accounting limitations.
 The policy remains subject to review before merging.
+Optional live outage validation (two public reads): `python tests/live_outage_smoke.py --evidence /path/to/evidence.json`. It runs an actual MCP call and remains separate from offline fixtures.
+
+Optional real upstream cost validation: `python tests/live_cost_smoke.py --evidence /path/to/evidence.json`. It checks actual MCP discovery, a bounded public call and an explicit input error; mocked tests are not live evidence.
+
+### Pure public wind-file decoder
+
+`wind_report.parse_wind(content, limit=100)` validates the observed NP4-733-CD CSV/ZIP schema with bounded input and complete validation before truncation. It keeps interval-ending values, DST flags and signed numeric strings unchanged, with original ZIP/CSV hashes. GEN and HSL remain separate. It performs no network requests and is not an MCP tool.
+
+```python
+from pathlib import Path
+from wind_report import parse_wind
+
+result = parse_wind(Path("public-wind.zip").read_bytes(), limit=5)
+print(result["total_rows"], result["returned_rows"], result["sha256"])
+```
+
+See [.agent/renewable-parser-contract.md](.agent/renewable-parser-contract.md) for official source attribution, observed schema, limits, access/terms notes and verification scope. ERCOT data terms apply separately from the code license.
+
+### Public wind MCP tool
+
+`get_wind_power_actuals(doc_id="", limit=100)` fetches the latest matching NP4-733-CD CSV variant among the 100 newest public file entries, or an explicitly listed ASCII numeric DocID. It requires Public audience and classification, uses per-document public-file filtering and downloads only from a fixed official ERCOT URL. Inputs are strict; booleans and fractional limits fail. Downloads are capped before buffer growth; redirects are not followed.
+
+The result retains catalog metadata, publication/fetch times, original file hash and raw local interval-ending/DST fields. It validates the full bounded input before truncating returned rows. GEN and HSL remain separate; no UTC, curtailment, forecast-performance or unit inference is added. Network, format and access failures return explicit errors without sample or stale fallback.
+
+Optional real integration check: `python tests/live_wind_smoke.py --evidence wind-live.json`. This performs a bounded upstream read through the actual stdio MCP server; offline tests alone do not validate upstream integration. Official source and data terms are documented in [.agent/renewable-parser-contract.md](.agent/renewable-parser-contract.md).
+
+
+### Pure public solar-file decoder
+
+`solar_report.parse_solar(content: bytes, limit: int = 100)` validates the observed NP4-738-CD four-column CSV/ZIP schema: `INTERVAL_ENDING,SYSTEM_WIDE_GEN,SYSTEM_WIDE_HSL,DSTFlag`. It performs no networking or filesystem writes and is not registered as an MCP tool. GEN and HSL remain separate generation and potential-output strings. Local interval-ending values and DST flags remain unchanged; no UTC, units, curtailment or operational outcome is inferred.
+
+The decoder validates the complete input before truncating returned rows, preserving signed numeric lexemes, duplicate intervals, source order, original-byte and CSV SHA-256, and archive member. Limits: 2 MB input, 1 MB CSV, 1,000 data rows, 1,024 characters per field, 128 per numeric value, and a strict integer output limit of 1..1,000. Only UTF-8 CSV or one safe, non-encrypted stored/deflated ZIP CSV member is accepted. Schema drift, invalid dates/flags/numbers, malformed trailing rows and unsafe/oversized archives fail explicitly. This separate decoder preserves the existing wind contract; shared transport protections do not make the schemas interchangeable. No dependency was added.
+
+Official source: https://www.ercot.com/mp/data-products/data-product-details?id=np4-738-cd . EMIL identifies Public audience and Public classification; actual existing report discovery filters per-document SecurityStatus P: https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13484 . Observed document 1313347582, published 2026-12-21T19:25:07-06:00, fetched 2026-12-22T01:26:55.385801+00:00: https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313347582 . Original ZIP SHA-256 `b4df431b5da63d27c1219839d5d2120f454f9f6c6ff863b28c77779f03631532`; 12 rows. Publication and fetch times are separate from raw measurement intervals. The product-detail page could not be opened by the research browser this checkpoint; fresh official EMIL/catalog and original-file reads supplied the source evidence.
+
+Eight offline regression methods cover provenance, signs, full-input validation, strict arguments, schema/encoding, dates/flags/numerics and archive boundaries. Separate source verification compared every cell of retained and freshly fetched official files, including a limit of one after validating all 12 rows. These are distinct from synthetic tests and do not establish a live solar MCP integration. ERCOT attribution and access/use terms apply separately from the code license; no authenticated API, paid access or token renewal is claimed.
+
+
+### Public solar MCP tool
+
+`get_solar_power_actuals(doc_id="", limit=100)` fetches NP4-738-CD (type 13484) through the accepted pure solar decoder. It requires saved Public audience and explicit Public classification, then the existing per-document SecurityStatus P filter. Selection is restricted to the latest 100 public entries, exact `PVGR5MINAVGACTNP4738_csv` variant, CSV/ZIP extension, report type and ASCII numeric DocID. An explicit identifier must be listed; arbitrary URLs and strict-input booleans/fractional limits fail.
+
+Downloads use a fixed official ERCOT endpoint, 20-second timeout, no redirects and a 2 MB cap checked before buffer growth. Decoder expansion, schema and full-input validation limits above still apply. Results preserve document/catalog metadata, source URLs, publication/fetch times, original-byte and decoded-CSV hashes, raw local interval-ending/DST and signed GEN/HSL strings. Measurement time and units remain unspecified; no UTC, curtailment, forecast-performance or operation inference is added. Failures return explicit errors without sample or stale fallback. Keep `solar_report.py` beside `server.py`; no new dependency is needed.
+
+Six new offline adapter methods test source gates, variant/identifier rejection, strict inputs, malformed source data, HTTP failures and exact/oversized stream buffers. Optional actual upstream validation: `python tests/live_solar_smoke.py --evidence solar-live.json`. This uses the real stdio MCP server and a bounded public read; mocked tests alone do not establish integration. The complete checkpoint passed 100 MCP and 24 Queue tests and actual discovery of 14 tools. Separate same-document reads matched original hashes and all five returned solar rows after validating all 12 source rows. No authenticated API/token-renewal validation is claimed. Official source, attribution and independent ERCOT access/use terms are documented in the pure decoder section above.
+
+
+### Pure intra-hour solar forecast decoder
+
+`forecast_report.parse_forecast(content: bytes, limit: int = 100)` validates the observed NP4-752-CD six-column CSV/ZIP schema. It performs no network requests or file writes and is not an MCP tool. It retains every raw IntervalEnding, Region, Value, Model, InUseFlag and DSTFlag field, source order, duplicates and signed finite numeric lexemes. It validates the full bounded input before output truncation and returns original-byte/CSV hashes and the archive member. No model selection, region/system aggregation, UTC conversion, units or realized outcomes are inferred. Unknown nonempty region/model labels remain source strings rather than being dropped.
+
+Limits and explicit failure behavior: 2 MB input, one safe non-encrypted stored/deflated CSV ZIP member, 1 MB UTF-8 CSV, 1,000 validated rows, 1,024 characters per field, 128 per numeric value, and strict integer output limit 1..1,000. Plain CSV is also accepted. Eight regression methods cover provenance, flags, model/region retention, signed zero/exponents, midnight/repeated DST values, full validation beyond truncation, strict types, malformed data and archive/row boundaries. Retained and freshly fetched official files each contained 456 rows matching every original cell and hash; a limit of one returned one row after validating all 456.
+
+Keep `forecast_report.py` beside code using this decoder. No dependency was added. Official sources, original publication/fetch times and hashes, attribution, independent ERCOT data terms, and verification limits are in [.agent/solar-forecast-contract.md](.agent/solar-forecast-contract.md). This parser does not validate authenticated API calls or token renewal. A later MCP adapter still requires source/document gates, transport limits and a real protocol/upstream check.
+
+
+### Public intra-hour solar forecast MCP tool
+
+`get_intra_hour_solar_forecasts(doc_id="", limit=100)` reads NP4-752-CD (type 21812) through the accepted six-column forecast decoder. It requires saved Public audience and explicit Public classification, then per-document SecurityStatus P filtering. It selects only the exact `INTRAHRSOLARFCASTNP4752_csv` variant among the 100 newest public entries, matching report type, CSV/ZIP extension and ASCII numeric DocID. Explicit identifiers must be listed; arbitrary URLs, booleans and fractional limits fail.
+
+It uses a fixed official download endpoint, 20-second timeout, no redirects and a 2 MB stream cap checked before buffer growth. Full decoder validation precedes output truncation. It preserves source/catalog URLs, original-byte/CSV hashes, archive member, publication/fetch times, raw forecast intervals, Region, Model, Value, InUseFlag and DSTFlag. All model rows remain source facts; no model selection, regional/system aggregation, UTC conversion, units, forecast performance or realized output is inferred. Failures return explicit errors without sample or stale fallback. Keep `forecast_report.py` beside `server.py`; no new dependency was added.
+
+Six new offline adapter methods cover public gates, listed identifiers/variants, strict inputs, malformed source files, HTTP errors and exact/oversized stream bounds. The actual stdio MCP server separately discovered 15 tools and retrieved a bounded public forecast. Independent same-document checks matched original hashes and every returned row after full source validation. Optional real upstream check: `python tests/live_forecast_smoke.py --evidence forecast-live.json`. Mocked tests are not live integration evidence. Official attribution, access/use terms and source limitations are in [.agent/solar-forecast-contract.md](.agent/solar-forecast-contract.md); ERCOT data terms apply separately from the code license. Authenticated API calls and token renewal remain unverified.
+
+### Public intra-hour wind forecast MCP tool
+
+`get_intra_hour_wind_forecasts(doc_id="", limit=100)` reads Public NP4-751-CD (type 16554) using the existing bounded six-column forecast decoder. It requires Public audience and explicit Public classification, then per-document public security filtering. It selects only the exact `INTRAHRWINDFCASTNP4751_csv` variant among the latest 100 public entries; explicit ASCII numeric identifiers must be listed. Downloads use a fixed official ERCOT URL, a 20-second timeout, no redirects and a 2 MB cap checked before buffer growth. All bounded source rows are validated before truncation.
+
+Source URLs, original-byte/CSV hashes, archive member, publication/fetch times and raw IntervalEnding, Region, Value, Model, InUseFlag and DSTFlag are retained. Every model row remains separate; no model selection, aggregation, UTC conversion, units, forecast performance or reported-generation outcome is inferred. Failures return explicit errors without sample or stale substitution. Keep `forecast_report.py` beside `server.py`; no new dependency is needed. Six adapter regression methods cover source gates, strict inputs, malformed data, HTTP errors and stream boundaries. Actual 16-tool stdio discovery and a bounded public upstream call are separately verified; mocks alone are not live validation.
+
+Run `python tests/live_wind_forecast_smoke.py --evidence wind-forecast-live.json` for optional real upstream validation. See [.agent/wind-forecast-contract.md](.agent/wind-forecast-contract.md) for primary sources, observed schema, access/use terms and verification limits. ERCOT data terms apply separately from the project's code license.

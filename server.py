@@ -18,6 +18,7 @@ from wind_report import MAX_DOWNLOAD as MAX_WIND_DOWNLOAD, parse_wind
 from solar_report import MAX_DOWNLOAD as MAX_SOLAR_DOWNLOAD, parse_solar
 from forecast_report import MAX_DOWNLOAD as MAX_FORECAST_DOWNLOAD, parse_forecast
 from cost_workbook import MAX_DOWNLOAD as MAX_COST_DOWNLOAD, read_cost_workbook_rows
+from storage_adapter import get_storage_report
 
 DASHBOARDS = {
     'supply-demand': 'https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json',
@@ -597,6 +598,17 @@ async def get_intra_hour_wind_forecasts(doc_id: StrictStr = '', limit: StrictInt
                 'No model selection,regional/system aggregation,UTC,unit or performance inference. '
                 'Publication and fetch times are not measurement times. '
                 'ERCOT data terms apply independently of the code license.'}
+
+
+@mcp.tool()
+async def get_storage_report_provenance(doc_id: StrictStr = '') -> dict:
+    """Retrieve provenance for one listed Public storage PDF, without parsing values.
+
+    Latest eligible type23794 file among100recent entries or an explicit listed
+    ASCII DocID. Original hash and source times retained;PDF stays unparsed.
+    No report-date,measurement,capacity or commercial-operation inference.
+    """
+    return await get_storage_report(doc_id, CATALOG, client.transport)
 
 
 if __name__ == '__main__':

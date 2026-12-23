@@ -56,6 +56,7 @@ Keep `cost_workbook.py` beside `server.py`. Existing bounded archive/XML protect
 | get_solar_power_actuals | Bounded NP4-738-CD CSV/ZIP generation and separate potential-output strings | None |
 | get_intra_hour_solar_forecasts | Bounded NP4-752-CD CSV/ZIP forecast rows with region, model and flags | None |
 | get_intra_hour_wind_forecasts | Bounded NP4-751-CD CSV/ZIP forecast rows with region, model and flags | None |
+| get_storage_report_provenance | Bounded Public storage PDF provenance; no numeric PDF parsing | None |
 
 Responses preserve upstream JSON, source URL, fetch timestamp and cache state. Fetch time is not measurement time. Source timestamps must be checked before calling values current. Dashboard JSON is a website feed and may change independently of the documented Public API. The server does not silently substitute sample or stale data on failures.
 
@@ -218,4 +219,6 @@ Run `python tests/live_wind_forecast_smoke.py --evidence wind-forecast-live.json
 
 `storage_report.inspect_storage_pdf` validates original PDF bytes against supplied Public-audience/Public-classified catalog metadata and a P-classified type-23794 PDF document. It returns the original SHA-256, actual size, fixed official source URLs and separate publication/listing/fetch times with `parse_status: unparsed`. It extracts no report date or numeric measurements. The signature check does not validate PDF structure.
 
-This pure Python component is not a downloader or MCP tool. Its caller must select a listed document, enforce the 2 MB cap before buffering and retain original bytes. Supplied provenance is not independently authenticated by the component. See [.agent/storage-report-contract.md](.agent/storage-report-contract.md) for upstream evidence and the remaining adapter acceptance gates. ERCOT publishes the data; its access and data terms apply separately from this project’s code license. No new dependencies.
+`get_storage_report_provenance` now supplies bounded official listing/PDF retrieval through MCP. It selects the latest eligible report among 100 recent entries, or an explicit listed ASCII DocID, and calls this validator. Requests have 20-second timeouts, no redirects/retries and decoded listing/PDF caps of 1 MB/2 MB checked before buffer growth. The raw listing hash is included; no numeric PDF values or report date are extracted. The pure Python component alone is not a downloader or MCP tool. Its caller must select a listed document, enforce the 2 MB cap before buffering and retain original bytes. Supplied provenance is not independently authenticated by the component. See [.agent/storage-report-contract.md](.agent/storage-report-contract.md) for upstream evidence and the remaining adapter acceptance gates. ERCOT publishes the data; its access and data terms apply separately from this project’s code license. No new dependencies.
+
+Run `python tests/live_storage_smoke.py --evidence storage-live.json` for an optional actual stdio MCP storage call. Mocked transport tests are separate from live validation. The tool does not archive PDF bytes on disk; retain raw source bytes separately when building a durable dataset.

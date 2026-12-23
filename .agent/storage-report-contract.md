@@ -1,6 +1,6 @@
 # Public storage report adapter acceptance contract
 
-This is a source and implementation contract. `storage_report.py` supplies a pure provenance validator with boundary tests; it does not fetch files, authenticate supplied metadata, parse PDF values or register an MCP tool. No authenticated API call or token renewal was validated. Existing product dependencies are unchanged.
+This is a source and implementation contract. `storage_report.py` supplies a pure provenance validator with boundary tests; the pure validator does not authenticate supplied metadata or parse PDF values. `get_storage_report_provenance` now retrieves one bounded official listed PDF through MCP and returns explicit unparsed provenance, including the original listing and PDF hashes. It does not archive raw bytes on disk. No authenticated API call or token renewal was validated. Existing product dependencies are unchanged.
 
 ## Primary sources checked 2026-12-23
 

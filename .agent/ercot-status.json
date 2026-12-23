@@ -293,7 +293,7 @@
   "evidence": {
     "source_reconciliation": {
       "checked_at": "2026-12-23T21:26:34.261530+00:00",
-      "changes_this_run": "No new product or source data changes. Retained prior tested Queue patch only. Timestamp-only ledger kept private.",
+      "changes_this_run": "No source-data changes. Added one verified provenance-only storage MCP tool;retained prior tested Queue patch.",
       "unique_INRs": 1745,
       "signed_MW": "449262.12",
       "existing_snapshots_and_histories_unchanged": true,

@@ -8,7 +8,7 @@ async def main(evidence_path):
  server=Path(__file__).resolve().parents[1]/'server.py'
  async with stdio_client(StdioServerParameters(command=sys.executable,args=[str(server)],env=env)) as (r,w):
   async with ClientSession(r,w) as session:
-   await session.initialize();names={x.name for x in (await session.list_tools()).tools};assert len(names)==16 and 'get_solar_power_actuals' in names
+   await session.initialize();names={x.name for x in (await session.list_tools()).tools};assert len(names)==17 and 'get_solar_power_actuals' in names
    result=await session.call_tool('get_solar_power_actuals',{'limit':5})
    if result.isError:raise RuntimeError('Live solar MCP call failed: '+str(result.content))
    data=result.structuredContent
@@ -19,6 +19,6 @@ async def main(evidence_path):
    assert str(data['document']['ReportTypeID'])=='13484'
    bad=await session.call_tool('get_solar_power_actuals',{'doc_id':'../secret'});assert bad.isError
    if evidence_path:Path(evidence_path).write_text(json.dumps(data,indent=2)+'\n')
-   print('PASS live MCP solar file',data['document']['DocID'],data['data']['total_rows'],'validated rows;',data['data']['returned_rows'],'returned;16tools and explicit invalid input error')
+   print('PASS live MCP solar file',data['document']['DocID'],data['data']['total_rows'],'validated rows;',data['data']['returned_rows'],'returned;17tools and explicit invalid input error')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--evidence');a=p.parse_args();asyncio.run(main(a.evidence))

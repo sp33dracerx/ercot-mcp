@@ -19,7 +19,7 @@ class PackTests(unittest.IsolatedAsyncioTestCase):
   with self.assertRaises(ValueError):await server.list_report_files(999999999)
  async def test_public_file_filter_and_url(self):
   def handle(r):return httpx.Response(200,json={'ListDocsByRptTypeRes':{'DocumentList':[
-   {'Document':{'DocID':'123','SecurityStatus':'P','PublishDate':'2026-12-01'}},
+   {'Document':{'DocID':'123','ReportTypeID':'15933','SecurityStatus':'P','PublishDate':'2026-12-01'}},
    {'Document':{'DocID':'456','SecurityStatus':'S'}},
    {'Document':{'DocID':'../evil','SecurityStatus':'P'}}]}})
   with patch.object(server,'client',server.ErcotClient(httpx.MockTransport(handle))):

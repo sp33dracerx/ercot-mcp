@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-24T03:34:02.577977+00:00",
+  "checked_at": "2026-12-24T04:34:03.454992+00:00",
   "status": "partial",
-  "inspected_revision": "2e0d3080fc5cae5de2f0a8247f595a7ba3903a87",
+  "inspected_revision": "cd6e0decd94538e73250020081bcb12a08838173",
   "checks": {
     "mcp_tests": 142,
     "queue_tests": 34,
@@ -17,23 +17,28 @@
       "storage"
     ],
     "live_listing": "Two returned GIS documents exactly match independently fetched raw listing metadata.",
+    "outage_attempts": {
+      "first": "ActualMCP isError after listing;underlying message not retained by existing smoke script.",
+      "second": "ActualMCP succeeded:192validated rows,5returned. Independent bounded raw listing confirms public CSV variants. First cause unknown.",
+      "attempts": 2
+    },
     "refresh_scripts": "Both passed;423Public-audience/422explicitPublic records;11 dashboard feeds;map404excluded.",
     "queue_reconciliation": "Three CLI pairs and independent raw workbook IDs/signedMW/milestones verified;no absence-to-cancellation or synchronization-to-COD inference.",
     "hosting": "Four hosted HTTP asset bytes match source;not interactive/mobile browser QA.",
     "node_checks": "Syntax and DOM rendering regression passed.",
     "prospective_review": {
-      "checked_at": "2026-12-24T03:34:02.577977+00:00",
-      "main_revision": "2e0d3080fc5cae5de2f0a8247f595a7ba3903a87",
-      "proposal_revision": "8e495a9785e771cddabebd4797b5d65569d9c809",
+      "checked_at": "2026-12-24T04:34:03.454992+00:00",
+      "main_revision": "cd6e0decd94538e73250020081bcb12a08838173",
+      "proposal_revision": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
       "patch": "pr-integration.patch",
-      "applies_cleanly": true,
+      "fresh_recovered_tree_verified": true,
       "tests": 148,
       "actual_MCP_tools": 17,
       "bounded_live_checks": [
         "price",
         "storage"
       ],
-      "publication": "Validated product/test/docs snapshot published on existing review branch;no approval or merge.64MiB policy remains subject to review.",
+      "publication": "Prior published snapshot recovered against all65fresh Gitblobs;148tests/protocol/two live calls rerun. PR description corrected this invocation;no code update,approval or merge.",
       "files": {
         "server.py": "c512583151bcc940e4b26f913e26ae3c3f9da062af53b4ca378dea0cfaef86db",
         "README.md": "c31b749251423d91a595f2df986d20a044bc35e597b6e30aaca10884dcef6851",
@@ -50,19 +55,19 @@
     "refresh_fetches": [
       {
         "source_url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
-        "fetch_started_at_utc": "2026-12-24T03:29:05.159613+00:00",
+        "fetch_started_at_utc": "2026-12-24T04:30:13.438689+00:00",
         "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
         "bytes": 20449099,
-        "retrieved_at_utc": "2026-12-24T03:29:11.982368+00:00"
+        "retrieved_at_utc": "2026-12-24T04:30:19.579782+00:00"
       },
       {
         "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-        "fetch_started_at_utc": "2026-12-24T03:29:13.762883+00:00",
-        "sha256": "4b5fa4c26cc14d5ab19b9664b77bc22e3fb56ef70e4620da99999f3c66ecbab7",
-        "bytes": 104050,
-        "retrieved_at_utc": "2026-12-24T03:29:13.865590+00:00",
+        "fetch_started_at_utc": "2026-12-24T04:30:21.193157+00:00",
+        "sha256": "cc86aa238067e58cc38dda3466298e0940a2b34ae0ef3651528394eae441e981",
+        "bytes": 103834,
+        "retrieved_at_utc": "2026-12-24T04:30:21.695580+00:00",
         "source_time_fields": {
-          "lastUpdated": "2026-12-23 21:25:00-0600"
+          "lastUpdated": "2026-12-23 22:25:00-0600"
         }
       }
     ],
@@ -87,7 +92,7 @@
     "storage": {
       "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313977181",
       "published_at": "2026-12-23T08:49:27-06:00",
-      "retrieved_at_utc": "2026-12-24T03:29:24.792941+00:00",
+      "retrieved_at_utc": "2026-12-24T04:30:48.528444+00:00",
       "sha256": "acb82409f333ae147ff389516e99c911ecb111928d5e87ae302f43dfceef9b94",
       "bytes": 161556,
       "report_date": null,
@@ -96,10 +101,10 @@
     },
     "listing_independent_fetch": {
       "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
-      "fetch_started_at_utc": "2026-12-24T03:29:21.209076+00:00",
+      "fetch_started_at_utc": "2026-12-24T04:30:28.270158+00:00",
       "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc",
       "bytes": 82954,
-      "retrieved_at_utc": "2026-12-24T03:29:24.154386+00:00",
+      "retrieved_at_utc": "2026-12-24T04:30:34.529360+00:00",
       "source_time_fields": {}
     }
   },
@@ -117,22 +122,23 @@
     "engineering": "MCP heartbeat candidate;separate verified receipt retained after publication.",
     "connector": "Known403unresolved;no repeated identical denied mutation.",
     "cli": "gh auth status unauthenticated.",
-    "source_data": "No meaningful changes;timestamp-only verification ledger excluded."
+    "source_data": "No meaningful changes;timestamp-only verification ledger excluded.",
+    "PR_description": "Corrected stale143test/oldhead claims to current148test published review snapshot;API verified head/open/unmerged state."
   },
   "evidence": {
     "prospective_review": {
-      "checked_at": "2026-12-24T03:34:02.577977+00:00",
-      "main_revision": "2e0d3080fc5cae5de2f0a8247f595a7ba3903a87",
-      "proposal_revision": "8e495a9785e771cddabebd4797b5d65569d9c809",
+      "checked_at": "2026-12-24T04:34:03.454992+00:00",
+      "main_revision": "cd6e0decd94538e73250020081bcb12a08838173",
+      "proposal_revision": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
       "patch": "pr-integration.patch",
-      "applies_cleanly": true,
+      "fresh_recovered_tree_verified": true,
       "tests": 148,
       "actual_MCP_tools": 17,
       "bounded_live_checks": [
         "price",
         "storage"
       ],
-      "publication": "Validated product/test/docs snapshot published on existing review branch;no approval or merge.64MiB policy remains subject to review.",
+      "publication": "Prior published snapshot recovered against all65fresh Gitblobs;148tests/protocol/two live calls rerun. PR description corrected this invocation;no code update,approval or merge.",
       "files": {
         "server.py": "c512583151bcc940e4b26f913e26ae3c3f9da062af53b4ca378dea0cfaef86db",
         "README.md": "c31b749251423d91a595f2df986d20a044bc35e597b6e30aaca10884dcef6851",
@@ -144,7 +150,7 @@
     },
     "storage_independent_match": true,
     "queue_raw_verification": {
-      "checked_at": "2026-12-24T03:29:28.986186+00:00",
+      "checked_at": "2026-12-24T04:32:40.379246+00:00",
       "snapshots": [
         {
           "report": "GIS_Report_November2026",
@@ -174,12 +180,23 @@
         }
       ]
     },
+    "PR_description_verification": {
+      "verified_at": "2026-12-24T04:32:31.796Z",
+      "url": "https://github.com/sp33dracerx/ercot-mcp/pull/1",
+      "head": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
+      "state": "open",
+      "merged": false,
+      "body": "The cache limits entry count but does not account for parsed result size. This proposal adds a 64 MiB estimated retained-result budget alongside the 32-entry/60-second policy. It evicts oldest admissions to make room; a valid oversized response is returned normally without retention. Source timestamps, forecast labels, public access gates and explicit upstream errors retain their meaning.\r\n\r\nThe budget remains a policy choice requiring independent review before merging. Standard-library sys.getsizeof accounting uses per-entry identity deduplication and excludes keys, transient/returned copies and allocator/process overhead. It is not a process RSS limit. CACHE_BUDGET_REVIEW.md records alternatives and limits. No new dependency.\r\n\r\nPublished review snapshot: ef70586daa5a96ccd5b420154ac6746e42216eb6. Seventeen updated source, test and provenance-note files were fetched back and matched the validated main-based candidate byte for byte. The complete product/test/documentation tree also matched, excluding operational status files and the timestamp-only verification ledger. This updates the product snapshot without claiming a merge of main ancestry. Current public listing gates and storage provenance support are retained.\r\n\r\nValidation on 2026-12-24 UTC: the recovered published branch passed 148 tests (142 current main tests plus six cache-budget cases) and actual stdio initialize/discovery/status/error checks with 17 tools. Bounded actual MCP price and storage-provenance calls were checked separately; storage remains explicitly unparsed. Mocked transport tests are separate from live validation. These are engineering checks, not a claim that Actions executed the 148-test review branch. Main Actions run 51498861625 separately passed 17 harness tests, 142 MCP tests and the actual 17-tool protocol check, with verified runtime-status publication.\r\n\r\nThe proposal remains open and unmerged. No approval is given for the 64 MiB policy. Authenticated report calls and token renewal remain unverified.\r\n\r\nSources: https://www.ercot.com/api/1/services/read/dashboards/generation-outages.json and https://docs.python.org/3.12/library/sys.html#sys.getsizeof . ERCOT data/access terms apply separately from the code license.",
+      "updated_at": "2026-12-24T04:32:20Z",
+      "scope": "Description updated only;no code,approval,merge,reviewer or permission change."
+    },
     "terms": "ERCOT data terms apply separately from code license.",
     "dependencies": "No new dependency or capability.",
-    "fresh_source_baseline": "84Gitblobs verified against current authoritative GitHub trees.",
+    "fresh_source_baseline": "84main and65review Gitblobs verified against current authoritative GitHub trees.",
     "review_branch_publication": {
       "head": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
-      "files_updated": 17,
+      "files_updated_this_run": 0,
+      "prior_files_updated": 17,
       "entire_product_tree_matches_validated_snapshot": true,
       "PR_state": "open/unmerged",
       "approval": "not given"
@@ -190,7 +207,8 @@
     "Authenticated API report calls/token renewal unverified;no configured credentials.",
     "Locational map404excluded;external primary-source research guides are not working connectors.",
     "Interactive mobile/cross-browser hosting QA unfinished.",
-    "Cache-budget proposal remains open/unmerged and requires review."
+    "Cache-budget proposal remains open/unmerged and requires independent review;PR description corrected and verified.",
+    "First outage call failed without retained actual error text;second actual call passed. Cause unknown;diagnostic gap retained as next task."
   ],
-  "next_task": "Recover fresh main and review headef70586daa5a96ccd5b420154ac6746e42216eb6;update PR1 description with published148test snapshot and exact verification scope,then obtain required independent review of64MiB accounting policy. Do not approve or merge. Queue patch/history/heartbeat publication requires a permitted verified write route;do not retry recorded URL-policy denial."
+  "next_task": "Improve the optional live outage smoke check to retain a bounded actual MCP tool-error message when isError is true;verify the failure path with a synthetic MCP error and the success path without conflating mocked and live evidence. Preserve192row outage interpretation. Cache-budget64MiB policy still requires independent review;do not approve or merge. Queue publishing remains blocked pending a permitted verified route."
 }

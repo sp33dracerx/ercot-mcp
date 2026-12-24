@@ -56,6 +56,7 @@ Keep `cost_workbook.py` beside `server.py`. Existing bounded archive/XML protect
 | get_solar_power_actuals | Bounded NP4-738-CD CSV/ZIP generation and separate potential-output strings | None |
 | get_intra_hour_solar_forecasts | Bounded NP4-752-CD CSV/ZIP forecast rows with region, model and flags | None |
 | get_intra_hour_wind_forecasts | Bounded NP4-751-CD CSV/ZIP forecast rows with region, model and flags | None |
+| get_storage_report_provenance | Bounded Public storage PDF provenance; no numeric PDF parsing | None |
 
 Responses preserve upstream JSON, source URL, fetch timestamp and cache state. Fetch time is not measurement time. Source timestamps must be checked before calling values current. Dashboard JSON is a website feed and may change independently of the documented Public API. The server does not silently substitute sample or stale data on failures.
 
@@ -219,3 +220,17 @@ Six new offline adapter methods cover public gates, listed identifiers/variants,
 Source URLs, original-byte/CSV hashes, archive member, publication/fetch times and raw IntervalEnding, Region, Value, Model, InUseFlag and DSTFlag are retained. Every model row remains separate; no model selection, aggregation, UTC conversion, units, forecast performance or reported-generation outcome is inferred. Failures return explicit errors without sample or stale substitution. Keep `forecast_report.py` beside `server.py`; no new dependency is needed. Six adapter regression methods cover source gates, strict inputs, malformed data, HTTP errors and stream boundaries. Actual 16-tool stdio discovery and a bounded public upstream call are separately verified; mocks alone are not live validation.
 
 Run `python tests/live_wind_forecast_smoke.py --evidence wind-forecast-live.json` for optional real upstream validation. See [.agent/wind-forecast-contract.md](.agent/wind-forecast-contract.md) for primary sources, observed schema, access/use terms and verification limits. ERCOT data terms apply separately from the project's code license.
+
+### Storage PDF provenance validation
+
+`storage_report.inspect_storage_pdf` validates original PDF bytes against supplied Public-audience/Public-classified catalog metadata and a P-classified type-23794 PDF document. It returns the original SHA-256, actual size, fixed official source URLs and separate publication/listing/fetch times with `parse_status: unparsed`. It extracts no report date or numeric measurements. The signature check does not validate PDF structure.
+
+`get_storage_report_provenance` now supplies bounded official listing/PDF retrieval through MCP. It selects the latest eligible report among 100 recent entries, or an explicit listed ASCII DocID, and calls this validator. Requests have 20-second timeouts, no redirects/retries and decoded listing/PDF caps of 1 MB/2 MB checked before buffer growth. The raw listing hash is included; no numeric PDF values or report date are extracted. The pure Python component alone is not a downloader or MCP tool. Its caller must select a listed document, enforce the 2 MB cap before buffering and retain original bytes. Supplied provenance is not independently authenticated by the component. See [.agent/storage-report-contract.md](.agent/storage-report-contract.md) for upstream evidence and the remaining adapter acceptance gates. ERCOT publishes the data; its access and data terms apply separately from this project’s code license. No new dependencies.
+
+Run `python tests/live_storage_smoke.py --evidence storage-live.json` for an optional actual stdio MCP storage call. Mocked transport tests are separate from live validation. The tool does not archive PDF bytes on disk; retain raw source bytes separately when building a durable dataset.
+
+### Public file-discovery gates
+
+`list_report_files` requires strict positive integer report types and an integer limit of 1–100. It checks both Public audience and explicit Public classification before fetching. Each returned document must have SecurityStatus P, a bounded ASCII numeric identifier and a matching ReportTypeID. Malformed members and publication value types are excluded; malformed list populations fail explicitly. DocumentList null remains an empty listing.
+
+Five synthetic transport regressions cover catalog gates, document identity/type/security, strict inputs, malformed populations and malformed members. These are separate from actual MCP and bounded upstream checks. Source metadata and publication strings remain unchanged for eligible documents. No dependencies were added.

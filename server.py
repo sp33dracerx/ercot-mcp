@@ -19,6 +19,7 @@ from wind_report import MAX_DOWNLOAD as MAX_WIND_DOWNLOAD, parse_wind
 from solar_report import MAX_DOWNLOAD as MAX_SOLAR_DOWNLOAD, parse_solar
 from forecast_report import MAX_DOWNLOAD as MAX_FORECAST_DOWNLOAD, parse_forecast
 from cost_workbook import MAX_DOWNLOAD as MAX_COST_DOWNLOAD, read_cost_workbook_rows
+from storage_adapter import get_storage_report
 
 DASHBOARDS = {
     'supply-demand': 'https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json',
@@ -220,24 +221,35 @@ async def get_dashboard(feed: str) -> dict:
 
 
 @mcp.tool()
-async def list_report_files(report_type_id: int, limit: int = 25) -> dict:
+async def list_report_files(report_type_id: StrictInt, limit: StrictInt = 25) -> dict:
     """Discover current public files for a public-classified catalog report type.
 
     Returns download URLs, dates and file metadata; does not parse XLSX/ZIP files.
     Some publicly listed reports still require portal credentials or have no files.
     """
-    if not 1<=limit<=100:raise ValueError('limit must be 1..100')
-    allowed={str(r['report_type_id']) for r in CATALOG if r.get('classification')=='Public'}
-    if str(report_type_id) not in allowed:raise ValueError('Report type must be public-classified in the saved catalog')
+    if type(report_type_id) is not int or report_type_id <= 0:
+        raise ValueError('report_type_id must be a positive integer')
+    if type(limit) is not int or not 1<=limit<=100:
+        raise ValueError('limit must be an integer 1..100')
+    allowed={str(r['report_type_id']) for r in CATALOG
+             if r.get('audience')=='Public' and r.get('classification')=='Public'}
+    if str(report_type_id) not in allowed:
+        raise ValueError('Report type requires public audience and classification in the saved catalog')
     url=f'https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId={report_type_id}'
     result=await client.fetch(url)
-    try: documents=result['data']['ListDocsByRptTypeRes']['DocumentList'] or []
+    try: documents=result['data']['ListDocsByRptTypeRes']['DocumentList']
     except (KeyError,TypeError):raise ValueError('Unexpected ERCOT file-list schema') from None
+    if documents is None:documents=[]
+    if not isinstance(documents,list):raise ValueError('Unexpected ERCOT file-list schema')
     files=[]
     for item in documents:
-        d=item.get('Document',{})
+        d=item.get('Document') if isinstance(item,dict) else None
+        if not isinstance(d,dict):continue
         ident=str(d.get('DocID',''))
-        if d.get('SecurityStatus')!='P' or not ident.isdigit():continue
+        if (d.get('SecurityStatus')!='P' or not ident.isascii() or not ident.isdigit()
+                or len(ident)>20 or str(d.get('ReportTypeID'))!=str(report_type_id)):
+            continue
+        if d.get('PublishDate') is not None and not isinstance(d['PublishDate'],str):continue
         files.append({k:d.get(k) for k in ['DocID','FriendlyName','PublishDate','Extension','ContentSize','ReportTypeID']})
         files[-1]['download_url']=f'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId={ident}'
     files.sort(key=lambda x:x.get('PublishDate') or '',reverse=True)
@@ -638,6 +650,17 @@ async def get_intra_hour_wind_forecasts(doc_id: StrictStr = '', limit: StrictInt
                 'No model selection,regional/system aggregation,UTC,unit or performance inference. '
                 'Publication and fetch times are not measurement times. '
                 'ERCOT data terms apply independently of the code license.'}
+
+
+@mcp.tool()
+async def get_storage_report_provenance(doc_id: StrictStr = '') -> dict:
+    """Retrieve provenance for one listed Public storage PDF, without parsing values.
+
+    Latest eligible type23794 file among100recent entries or an explicit listed
+    ASCII DocID. Original hash and source times retained;PDF stays unparsed.
+    No report-date,measurement,capacity or commercial-operation inference.
+    """
+    return await get_storage_report(doc_id, CATALOG, client.transport)
 
 
 if __name__ == '__main__':

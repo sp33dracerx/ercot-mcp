@@ -41,6 +41,9 @@ async def main():
             for arguments in [{'doc_id':'../secret'},{'doc_id':'１２３'},{'doc_id':True}]:
                 rejected=await session.call_tool('get_storage_report_provenance',arguments)
                 assert rejected.isError,rejected
+            for arguments in [{'report_type_id':15933,'limit':True},{'report_type_id':15933,'limit':1.5},{'report_type_id':'15933'}]:
+                rejected=await session.call_tool('list_report_files',arguments)
+                assert rejected.isError,rejected
             print('PASS: MCP initialize, seventeen tools discovered, status call, invalid-path tool errors.')
 
 asyncio.run(main())

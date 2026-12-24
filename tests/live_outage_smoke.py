@@ -1,5 +1,11 @@
-"""Optional live MCP outage check. Performs public network reads, not mocked tests."""
+"""Optional live MCP outage check, separate from synthetic transport tests.
+
+Failed calls retain the first text error, capped at 512 characters with controls
+removed, in the exception and optional evidence file. Failure evidence replaces
+prior success evidence and never represents a successful upstream validation.
+"""
 import argparse,asyncio,json,os,sys
+from datetime import datetime, timezone
 from pathlib import Path
 from mcp import ClientSession,StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -13,7 +19,15 @@ async def main(evidence_path):
         async with ClientSession(r,w) as session:
             await session.initialize()
             result=await session.call_tool('get_resource_outage_capacity',{'limit':5})
-            if result.isError:raise RuntimeError('Live MCP outage call failed; inspect the tool error')
+            if result.isError:
+                text=next((c.text for c in result.content if c.type=='text' and c.text.strip()), '')
+                detail=' '.join(''.join(c if c.isprintable() else ' ' for c in text[:512]).split())
+                detail=detail or 'MCP returned isError without text'
+                failure={'status':'error','tool':'get_resource_outage_capacity',
+                         'checked_at':datetime.now(timezone.utc).isoformat(),
+                         'error_detail':detail,'error_text_truncated':len(text)>512}
+                if evidence_path:Path(evidence_path).write_text(json.dumps(failure,indent=2))
+                raise RuntimeError('Live MCP outage call failed: '+detail)
             data=result.structuredContent
             if data is None:
                 data=json.loads(next(c.text for c in result.content if c.type=='text'))

@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-24T02:31:18.318729+00:00",
+  "checked_at": "2026-12-24T03:34:02.577977+00:00",
   "status": "partial",
-  "inspected_revision": "99767db8d6d28d0fd4344ad8ebfdc37615658e10",
+  "inspected_revision": "2e0d3080fc5cae5de2f0a8247f595a7ba3903a87",
   "checks": {
     "mcp_tests": 142,
     "queue_tests": 34,
@@ -22,8 +22,8 @@
     "hosting": "Four hosted HTTP asset bytes match source;not interactive/mobile browser QA.",
     "node_checks": "Syntax and DOM rendering regression passed.",
     "prospective_review": {
-      "checked_at": "2026-12-24T02:31:18.318729+00:00",
-      "main_revision": "99767db8d6d28d0fd4344ad8ebfdc37615658e10",
+      "checked_at": "2026-12-24T03:34:02.577977+00:00",
+      "main_revision": "2e0d3080fc5cae5de2f0a8247f595a7ba3903a87",
       "proposal_revision": "8e495a9785e771cddabebd4797b5d65569d9c809",
       "patch": "pr-integration.patch",
       "applies_cleanly": true,
@@ -33,13 +33,15 @@
         "price",
         "storage"
       ],
-      "publication": "Isolated prospective review tree only;no branch update,approval or merge.64MiB policy remains subject to review.",
+      "publication": "Validated product/test/docs snapshot published on existing review branch;no approval or merge.64MiB policy remains subject to review.",
       "files": {
         "server.py": "c512583151bcc940e4b26f913e26ae3c3f9da062af53b4ca378dea0cfaef86db",
         "README.md": "c31b749251423d91a595f2df986d20a044bc35e597b6e30aaca10884dcef6851",
         "tests/test_cache_budget.py": "94867b84994de37d6aa4ec1874c5a105c4ba60310665509f8cf5583af00396de",
         "CACHE_BUDGET_REVIEW.md": "4f15cc26a4291f1dd23e00002177a30e6d0956d1e59c9c430607082df5e782cb"
-      }
+      },
+      "published_head": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
+      "remote_product_tree_verified": true
     }
   },
   "source_freshness": {
@@ -48,19 +50,19 @@
     "refresh_fetches": [
       {
         "source_url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
-        "fetch_started_at_utc": "2026-12-24T02:29:41.941403+00:00",
+        "fetch_started_at_utc": "2026-12-24T03:29:05.159613+00:00",
         "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
         "bytes": 20449099,
-        "retrieved_at_utc": "2026-12-24T02:29:48.315575+00:00"
+        "retrieved_at_utc": "2026-12-24T03:29:11.982368+00:00"
       },
       {
         "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-        "fetch_started_at_utc": "2026-12-24T02:29:49.525040+00:00",
-        "sha256": "e6fdf3b5f3c6134f789505d9d3fe3203344b8e3a8d32825b8f827df197a5321e",
-        "bytes": 104262,
-        "retrieved_at_utc": "2026-12-24T02:29:49.618785+00:00",
+        "fetch_started_at_utc": "2026-12-24T03:29:13.762883+00:00",
+        "sha256": "4b5fa4c26cc14d5ab19b9664b77bc22e3fb56ef70e4620da99999f3c66ecbab7",
+        "bytes": 104050,
+        "retrieved_at_utc": "2026-12-24T03:29:13.865590+00:00",
         "source_time_fields": {
-          "lastUpdated": "2026-12-23 20:25:00-0600"
+          "lastUpdated": "2026-12-23 21:25:00-0600"
         }
       }
     ],
@@ -85,7 +87,7 @@
     "storage": {
       "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313977181",
       "published_at": "2026-12-23T08:49:27-06:00",
-      "retrieved_at_utc": "2026-12-24T02:30:15.567427+00:00",
+      "retrieved_at_utc": "2026-12-24T03:29:24.792941+00:00",
       "sha256": "acb82409f333ae147ff389516e99c911ecb111928d5e87ae302f43dfceef9b94",
       "bytes": 161556,
       "report_date": null,
@@ -94,20 +96,20 @@
     },
     "listing_independent_fetch": {
       "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
-      "fetch_started_at_utc": "2026-12-24T02:29:54.268167+00:00",
+      "fetch_started_at_utc": "2026-12-24T03:29:21.209076+00:00",
       "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc",
       "bytes": 82954,
-      "retrieved_at_utc": "2026-12-24T02:29:57.734948+00:00",
+      "retrieved_at_utc": "2026-12-24T03:29:24.154386+00:00",
       "source_time_fields": {}
     }
   },
   "github_actions": {
-    "checked_at": "2026-12-24T01:36:00.926363+00:00",
+    "checked_at": "2026-12-24T03:16:41.139382+00:00",
     "status": "partial",
-    "inspected_revision": "d995a0d11b29d5038e031df3703b4a848f482ce3",
-    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/51483783764",
-    "published_commit": "fbcc837b60b8cadefb23eaa89b31d299aadc93c3",
-    "verification": "Actual deployed run51483783764/job159102533478 succeeded:17 harness rejection tests,142 MCP tests,actual17tool protocol. Actual project publication marker,expected parent,sole runtime path,exact bytes/Git blob verified. Domain partial remains separate from passing behavior checks.",
+    "inspected_revision": "03b66ce0281d64c8a3f94c9a2967054800faca58",
+    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/51498861625",
+    "published_commit": "2e0d3080fc5cae5de2f0a8247f595a7ba3903a87",
+    "verification": "Fresh run51498861625/job159152274136 logs verified17harness+142MCP tests+actual17tool protocol and actual project publication marker;expected parent,sole runtime path and exact blob match fresh source.",
     "new_execution_this_invocation": false,
     "runtime_report_stale": false
   },
@@ -119,8 +121,8 @@
   },
   "evidence": {
     "prospective_review": {
-      "checked_at": "2026-12-24T02:31:18.318729+00:00",
-      "main_revision": "99767db8d6d28d0fd4344ad8ebfdc37615658e10",
+      "checked_at": "2026-12-24T03:34:02.577977+00:00",
+      "main_revision": "2e0d3080fc5cae5de2f0a8247f595a7ba3903a87",
       "proposal_revision": "8e495a9785e771cddabebd4797b5d65569d9c809",
       "patch": "pr-integration.patch",
       "applies_cleanly": true,
@@ -130,17 +132,19 @@
         "price",
         "storage"
       ],
-      "publication": "Isolated prospective review tree only;no branch update,approval or merge.64MiB policy remains subject to review.",
+      "publication": "Validated product/test/docs snapshot published on existing review branch;no approval or merge.64MiB policy remains subject to review.",
       "files": {
         "server.py": "c512583151bcc940e4b26f913e26ae3c3f9da062af53b4ca378dea0cfaef86db",
         "README.md": "c31b749251423d91a595f2df986d20a044bc35e597b6e30aaca10884dcef6851",
         "tests/test_cache_budget.py": "94867b84994de37d6aa4ec1874c5a105c4ba60310665509f8cf5583af00396de",
         "CACHE_BUDGET_REVIEW.md": "4f15cc26a4291f1dd23e00002177a30e6d0956d1e59c9c430607082df5e782cb"
-      }
+      },
+      "published_head": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
+      "remote_product_tree_verified": true
     },
     "storage_independent_match": true,
     "queue_raw_verification": {
-      "checked_at": "2026-12-24T02:30:20.163201+00:00",
+      "checked_at": "2026-12-24T03:29:28.986186+00:00",
       "snapshots": [
         {
           "report": "GIS_Report_November2026",
@@ -172,7 +176,14 @@
     },
     "terms": "ERCOT data terms apply separately from code license.",
     "dependencies": "No new dependency or capability.",
-    "fresh_source_baseline": "84Gitblobs verified against current authoritative GitHub trees."
+    "fresh_source_baseline": "84Gitblobs verified against current authoritative GitHub trees.",
+    "review_branch_publication": {
+      "head": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
+      "files_updated": 17,
+      "entire_product_tree_matches_validated_snapshot": true,
+      "PR_state": "open/unmerged",
+      "approval": "not given"
+    }
   },
   "unresolved_gaps": [
     "Queue engineering publication blocked;public domain heartbeat remains stale.",
@@ -181,5 +192,5 @@
     "Interactive mobile/cross-browser hosting QA unfinished.",
     "Cache-budget proposal remains open/unmerged and requires review."
   ],
-  "next_task": "Recover fresh main and proposal head;prepare a review-branch synchronization using the validated148test main-based cache patch only through a permitted verified write route. Preserve new public listing gates;rerun affected checks if either head changes. Do not approve or merge the64MiB accounting policy. Queue patch/history/heartbeat publication remains blocked pending a permitted verified route."
+  "next_task": "Recover fresh main and review headef70586daa5a96ccd5b420154ac6746e42216eb6;update PR1 description with published148test snapshot and exact verification scope,then obtain required independent review of64MiB accounting policy. Do not approve or merge. Queue patch/history/heartbeat publication requires a permitted verified write route;do not retry recorded URL-policy denial."
 }

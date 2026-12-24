@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-24T04:34:03.454992+00:00",
+  "checked_at": "2026-12-24T05:32:49.748571+00:00",
   "status": "partial",
-  "inspected_revision": "cd6e0decd94538e73250020081bcb12a08838173",
+  "inspected_revision": "ff49fa0d03a2fbafaba841fd800ef58201b9e0db",
   "checks": {
-    "mcp_tests": 142,
+    "mcp_tests": 145,
     "queue_tests": 34,
     "actual_MCP_tools": 17,
     "live_adapters": [
@@ -16,61 +16,14 @@
       "wind_forecast",
       "storage"
     ],
-    "live_listing": "Two returned GIS documents exactly match independently fetched raw listing metadata.",
-    "outage_attempts": {
-      "first": "ActualMCP isError after listing;underlying message not retained by existing smoke script.",
-      "second": "ActualMCP succeeded:192validated rows,5returned. Independent bounded raw listing confirms public CSV variants. First cause unknown.",
-      "attempts": 2
-    },
-    "refresh_scripts": "Both passed;423Public-audience/422explicitPublic records;11 dashboard feeds;map404excluded.",
-    "queue_reconciliation": "Three CLI pairs and independent raw workbook IDs/signedMW/milestones verified;no absence-to-cancellation or synchronization-to-COD inference.",
-    "hosting": "Four hosted HTTP asset bytes match source;not interactive/mobile browser QA.",
-    "node_checks": "Syntax and DOM rendering regression passed.",
-    "prospective_review": {
-      "checked_at": "2026-12-24T04:34:03.454992+00:00",
-      "main_revision": "cd6e0decd94538e73250020081bcb12a08838173",
-      "proposal_revision": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
-      "patch": "pr-integration.patch",
-      "fresh_recovered_tree_verified": true,
-      "tests": 148,
-      "actual_MCP_tools": 17,
-      "bounded_live_checks": [
-        "price",
-        "storage"
-      ],
-      "publication": "Prior published snapshot recovered against all65fresh Gitblobs;148tests/protocol/two live calls rerun. PR description corrected this invocation;no code update,approval or merge.",
-      "files": {
-        "server.py": "c512583151bcc940e4b26f913e26ae3c3f9da062af53b4ca378dea0cfaef86db",
-        "README.md": "c31b749251423d91a595f2df986d20a044bc35e597b6e30aaca10884dcef6851",
-        "tests/test_cache_budget.py": "94867b84994de37d6aa4ec1874c5a105c4ba60310665509f8cf5583af00396de",
-        "CACHE_BUDGET_REVIEW.md": "4f15cc26a4291f1dd23e00002177a30e6d0956d1e59c9c430607082df5e782cb"
-      },
-      "published_head": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
-      "remote_product_tree_verified": true
-    }
+    "diagnostic_regressions": "Two failures reproduced before repair;three synthetic MCP-result regressions passed after repair. Error detail capped512chars,controls removed,empty-text fallback,stale success evidence replaced,success provenance preserved. These are synthetic transport checks,not live integration evidence.",
+    "live_outage": "Actual modified smoke check passed192validated rows/5returned. No repair claimed for prior upstream failure.",
+    "refresh_scripts": "Both passed:423Public-audience/422explicitPublic records,11dashboardJSON,map404excluded;no meaningful source-data changes.",
+    "independent_checks": "Original storage PDF/listing hashes and GIS metadata match actual MCP;raw Queue snapshots and3CLI reconciliations passed.",
+    "hosting": "Four hosted HTTP assets match source;not new interactive/mobile browser QA.",
+    "node": "Syntax and DOM regression passed."
   },
   "source_freshness": {
-    "catalog_records": 423,
-    "explicit_public_classification": 422,
-    "refresh_fetches": [
-      {
-        "source_url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
-        "fetch_started_at_utc": "2026-12-24T04:30:13.438689+00:00",
-        "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
-        "bytes": 20449099,
-        "retrieved_at_utc": "2026-12-24T04:30:19.579782+00:00"
-      },
-      {
-        "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-        "fetch_started_at_utc": "2026-12-24T04:30:21.193157+00:00",
-        "sha256": "cc86aa238067e58cc38dda3466298e0940a2b34ae0ef3651528394eae441e981",
-        "bytes": 103834,
-        "retrieved_at_utc": "2026-12-24T04:30:21.695580+00:00",
-        "source_time_fields": {
-          "lastUpdated": "2026-12-23 22:25:00-0600"
-        }
-      }
-    ],
     "queue": {
       "current": {
         "report": "GIS_Report_November2026",
@@ -89,126 +42,120 @@
     "unique_INRs": 1745,
     "signed_MW": "449262.12",
     "measurement_at": null,
+    "catalog_records": 423,
+    "explicitPublic": 422,
+    "refresh_fetches": [
+      {
+        "source_url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
+        "fetch_started_at_utc": "2026-12-24T05:28:40.585653+00:00",
+        "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
+        "bytes": 20449099,
+        "retrieved_at_utc": "2026-12-24T05:28:46.990169+00:00"
+      },
+      {
+        "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
+        "fetch_started_at_utc": "2026-12-24T05:28:49.750350+00:00",
+        "sha256": "c493bb607943b82709a372f18acd756e0f1bf7a5fa2c3640af875870211fc1db",
+        "bytes": 103619,
+        "retrieved_at_utc": "2026-12-24T05:28:49.916351+00:00",
+        "source_time_fields": {
+          "lastUpdated": "2026-12-23 23:25:00-0600"
+        }
+      }
+    ],
+    "price": {
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314218093",
+      "published_at": "2026-12-23T23:17:01-06:00",
+      "retrieved_at_utc": "2026-12-24T05:28:55.160008+00:00",
+      "sha256": "4f9f44b0a665741cadad7e573fb49b04746f4f0cc3dd445073fe7972bb6f61d9"
+    },
+    "outage": {
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314213867",
+      "published_at": "2026-12-23T23:00:48-06:00",
+      "retrieved_at_utc": "2026-12-24T05:28:54.912806+00:00",
+      "sha256": "4f296a5fc0c2ff3dc34dabe5fcfa7d5182762b8705343f85f8457ccc37e43cdd",
+      "measurement_at": null
+    },
+    "cost": {
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305375654",
+      "published_at": "2026-12-01T14:23:56-06:00",
+      "retrieved_at_utc": "2026-12-24T05:28:55.089756+00:00",
+      "sha256": "a3767c1302cdcccc34ac897b5d9127d9d58562627dbd499e0b8f28a121e5ad09",
+      "measurement_at": null
+    },
+    "wind": {
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314219739",
+      "published_at": "2026-12-23T23:25:30-06:00",
+      "retrieved_at_utc": "2026-12-24T05:28:55.103961+00:00",
+      "sha256": "e22b5e1c4244b8a5234b568c37eb54f637859e0d702d52e8979aa7036994fcf6",
+      "measurement_at": null
+    },
+    "solar": {
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314219690",
+      "published_at": "2026-12-23T23:25:07-06:00",
+      "retrieved_at_utc": "2026-12-24T05:29:04.440641+00:00",
+      "sha256": "b46b41c465165de547ca3328ab3f357e637ce410acd158fd81f7425b931ae3f5",
+      "measurement_at": null
+    },
+    "solar_forecast": {
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314220711",
+      "published_at": "2026-12-23T23:27:00-06:00",
+      "retrieved_at_utc": "2026-12-24T05:29:04.437590+00:00",
+      "sha256": "3235b24362d378cbe807c4ae98b9bd57b00ee2ecb563a6fb1a77f5234dc15b4a",
+      "measurement_at": null
+    },
+    "wind_forecast": {
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314220383",
+      "published_at": "2026-12-23T23:27:00-06:00",
+      "retrieved_at_utc": "2026-12-24T05:29:04.433539+00:00",
+      "sha256": "39da727506dfbf6f845cabc48db2456c2a670ccbb3a5399bdc074098268bbb05",
+      "measurement_at": null
+    },
     "storage": {
       "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313977181",
       "published_at": "2026-12-23T08:49:27-06:00",
-      "retrieved_at_utc": "2026-12-24T04:30:48.528444+00:00",
+      "retrieved_at_utc": "2026-12-24T05:29:01.666851+00:00",
       "sha256": "acb82409f333ae147ff389516e99c911ecb111928d5e87ae302f43dfceef9b94",
-      "bytes": 161556,
-      "report_date": null,
       "measurement_at": null,
+      "report_date": null,
       "parse_status": "unparsed"
-    },
-    "listing_independent_fetch": {
-      "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
-      "fetch_started_at_utc": "2026-12-24T04:30:28.270158+00:00",
-      "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc",
-      "bytes": 82954,
-      "retrieved_at_utc": "2026-12-24T04:30:34.529360+00:00",
-      "source_time_fields": {}
     }
   },
   "github_actions": {
-    "checked_at": "2026-12-24T03:16:41.139382+00:00",
+    "checked_at": "2026-12-24T05:31:46.441254+00:00",
     "status": "partial",
-    "inspected_revision": "03b66ce0281d64c8a3f94c9a2967054800faca58",
-    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/51498861625",
-    "published_commit": "2e0d3080fc5cae5de2f0a8247f595a7ba3903a87",
-    "verification": "Fresh run51498861625/job159152274136 logs verified17harness+142MCP tests+actual17tool protocol and actual project publication marker;expected parent,sole runtime path and exact blob match fresh source.",
-    "new_execution_this_invocation": false,
+    "inspected_revision": "35faf401f23405731386294844ae10219f9a1e35",
+    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/51518396714",
+    "published_commit": "ff49fa0d03a2fbafaba841fd800ef58201b9e0db",
+    "verification": "Actual deployed run51518396714/job159216121065 passed17harness+145MCP tests+actual17tool protocol;actual project publication marker,expected parent,sole runtime path and exact blob verified.",
+    "new_execution_this_invocation": true,
     "runtime_report_stale": false
   },
   "publication": {
-    "engineering": "MCP heartbeat candidate;separate verified receipt retained after publication.",
+    "engineering": "Two diagnostic/test files published;exact remote bytes verified. Main heartbeat candidate;separate receipt follows.",
     "connector": "Known403unresolved;no repeated identical denied mutation.",
     "cli": "gh auth status unauthenticated.",
-    "source_data": "No meaningful changes;timestamp-only verification ledger excluded.",
-    "PR_description": "Corrected stale143test/oldhead claims to current148test published review snapshot;API verified head/open/unmerged state."
+    "source_data": "Timestamp-only verification ledger excluded;histories unchanged.",
+    "runtime": "Workflow-owned;new deployed runtime publication independently verified."
   },
   "evidence": {
-    "prospective_review": {
-      "checked_at": "2026-12-24T04:34:03.454992+00:00",
-      "main_revision": "cd6e0decd94538e73250020081bcb12a08838173",
-      "proposal_revision": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
-      "patch": "pr-integration.patch",
-      "fresh_recovered_tree_verified": true,
-      "tests": 148,
-      "actual_MCP_tools": 17,
-      "bounded_live_checks": [
-        "price",
-        "storage"
-      ],
-      "publication": "Prior published snapshot recovered against all65fresh Gitblobs;148tests/protocol/two live calls rerun. PR description corrected this invocation;no code update,approval or merge.",
-      "files": {
-        "server.py": "c512583151bcc940e4b26f913e26ae3c3f9da062af53b4ca378dea0cfaef86db",
-        "README.md": "c31b749251423d91a595f2df986d20a044bc35e597b6e30aaca10884dcef6851",
-        "tests/test_cache_budget.py": "94867b84994de37d6aa4ec1874c5a105c4ba60310665509f8cf5583af00396de",
-        "CACHE_BUDGET_REVIEW.md": "4f15cc26a4291f1dd23e00002177a30e6d0956d1e59c9c430607082df5e782cb"
-      },
-      "published_head": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
-      "remote_product_tree_verified": true
-    },
-    "storage_independent_match": true,
-    "queue_raw_verification": {
-      "checked_at": "2026-12-24T04:32:40.379246+00:00",
-      "snapshots": [
-        {
-          "report": "GIS_Report_November2026",
-          "published": "2026-12-01T14:18:56-06:00",
-          "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
-          "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
-          "unique_INRs": 1745,
-          "signed_MW": "449262.12",
-          "negative_capacity_rows": 4,
-          "zero_capacity_rows": 76,
-          "observed_1900_placeholder_dates": 0,
-          "all_raw_identifier_capacity_pairs_match": true,
-          "scope": "Independent retained raw workbook pass;no new download beyond actual refresh. Large Gen only;milestones do not establish commercial operation."
-        },
-        {
-          "report": "GIS_Report_October2026",
-          "published": "2026-11-02T15:02:48-06:00",
-          "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
-          "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
-          "unique_INRs": 1734,
-          "signed_MW": "445492.94",
-          "negative_capacity_rows": 4,
-          "zero_capacity_rows": 74,
-          "observed_1900_placeholder_dates": 0,
-          "all_raw_identifier_capacity_pairs_match": true,
-          "scope": "Independent retained raw workbook pass;no new download beyond actual refresh. Large Gen only;milestones do not establish commercial operation."
-        }
-      ]
-    },
-    "PR_description_verification": {
-      "verified_at": "2026-12-24T04:32:31.796Z",
-      "url": "https://github.com/sp33dracerx/ercot-mcp/pull/1",
-      "head": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
-      "state": "open",
-      "merged": false,
-      "body": "The cache limits entry count but does not account for parsed result size. This proposal adds a 64 MiB estimated retained-result budget alongside the 32-entry/60-second policy. It evicts oldest admissions to make room; a valid oversized response is returned normally without retention. Source timestamps, forecast labels, public access gates and explicit upstream errors retain their meaning.\r\n\r\nThe budget remains a policy choice requiring independent review before merging. Standard-library sys.getsizeof accounting uses per-entry identity deduplication and excludes keys, transient/returned copies and allocator/process overhead. It is not a process RSS limit. CACHE_BUDGET_REVIEW.md records alternatives and limits. No new dependency.\r\n\r\nPublished review snapshot: ef70586daa5a96ccd5b420154ac6746e42216eb6. Seventeen updated source, test and provenance-note files were fetched back and matched the validated main-based candidate byte for byte. The complete product/test/documentation tree also matched, excluding operational status files and the timestamp-only verification ledger. This updates the product snapshot without claiming a merge of main ancestry. Current public listing gates and storage provenance support are retained.\r\n\r\nValidation on 2026-12-24 UTC: the recovered published branch passed 148 tests (142 current main tests plus six cache-budget cases) and actual stdio initialize/discovery/status/error checks with 17 tools. Bounded actual MCP price and storage-provenance calls were checked separately; storage remains explicitly unparsed. Mocked transport tests are separate from live validation. These are engineering checks, not a claim that Actions executed the 148-test review branch. Main Actions run 51498861625 separately passed 17 harness tests, 142 MCP tests and the actual 17-tool protocol check, with verified runtime-status publication.\r\n\r\nThe proposal remains open and unmerged. No approval is given for the 64 MiB policy. Authenticated report calls and token renewal remain unverified.\r\n\r\nSources: https://www.ercot.com/api/1/services/read/dashboards/generation-outages.json and https://docs.python.org/3.12/library/sys.html#sys.getsizeof . ERCOT data/access terms apply separately from the code license.",
-      "updated_at": "2026-12-24T04:32:20Z",
-      "scope": "Description updated only;no code,approval,merge,reviewer or permission change."
-    },
+    "fix_commit": "35faf401f23405731386294844ae10219f9a1e35",
+    "files": [
+      "tests/live_outage_smoke.py",
+      "tests/test_outage_smoke.py"
+    ],
+    "failure_path": "Synthetic CallToolResult isError cases;not upstream validation.",
     "terms": "ERCOT data terms apply separately from code license.",
-    "dependencies": "No new dependency or capability.",
-    "fresh_source_baseline": "84main and65review Gitblobs verified against current authoritative GitHub trees.",
-    "review_branch_publication": {
-      "head": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
-      "files_updated_this_run": 0,
-      "prior_files_updated": 17,
-      "entire_product_tree_matches_validated_snapshot": true,
-      "PR_state": "open/unmerged",
-      "approval": "not given"
-    }
+    "dependencies": "No new dependency or MCP capability.",
+    "review": "PR1 open/unmerged at ef70586;prior148test review validation has original times and does not cover new diagnostics."
   },
   "unresolved_gaps": [
-    "Queue engineering publication blocked;public domain heartbeat remains stale.",
-    "Authenticated API report calls/token renewal unverified;no configured credentials.",
+    "Queue engineering publishing blocked;public domain checkpoint stale.",
+    "Authenticated report calls/token renewal unverified;no configured credentials.",
     "Locational map404excluded;external primary-source research guides are not working connectors.",
     "Interactive mobile/cross-browser hosting QA unfinished.",
-    "Cache-budget proposal remains open/unmerged and requires independent review;PR description corrected and verified.",
-    "First outage call failed without retained actual error text;second actual call passed. Cause unknown;diagnostic gap retained as next task."
+    "64MiB cache-budget proposal requires independent review and incorporation of new diagnostic regressions.",
+    "Prior upstream outage failure cause remains unknown;diagnostic gap repaired,not the upstream service."
   ],
-  "next_task": "Improve the optional live outage smoke check to retain a bounded actual MCP tool-error message when isError is true;verify the failure path with a synthetic MCP error and the success path without conflating mocked and live evidence. Preserve192row outage interpretation. Cache-budget64MiB policy still requires independent review;do not approve or merge. Queue publishing remains blocked pending a permitted verified route."
+  "next_task": "Recover fresh main and review head ef70586daa5a96ccd5b420154ac6746e42216eb6;integrate the two published outage-smoke diagnostic files into an isolated review tree,run expected151tests and actual17tool protocol before updating the review branch. Preserve current public gates.64MiB policy remains subject to independent review;do not approve or merge. Queue publishing requires a permitted verified write route;do not retry recorded URL-policy denial."
 }

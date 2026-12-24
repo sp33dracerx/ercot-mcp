@@ -263,17 +263,19 @@ async def get_settlement_point_prices(doc_id: str = '', limit: int = 100) -> dic
 
 
 @mcp.tool()
-async def get_resource_outage_capacity(doc_id: str = '', limit: int = 100) -> dict:
+async def get_resource_outage_capacity(doc_id: StrictStr = '', limit: StrictInt = 100) -> dict:
     """Read public NP3-233-CD Outage Scheduler CSV/ZIP capacity strings in MW.
 
     Select the latest CSV among the 100 newest public entries, or a listed DocID.
     These are scheduled outage/derate records, not observed telemetry. Preserve
     Date/HourEnding without inferred UTC times or a fixed 168-row assumption.
+    Limits must be strict integers; explicit DocIDs must be ASCII numeric strings.
+    Invalid input fails before public listing or download access.
     """
-    if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 1000:
+    if type(limit) is not int or not 1 <= limit <= 1000:
         raise ValueError('limit must be an integer 1..1000')
-    if doc_id and (not doc_id.isascii() or not doc_id.isdigit()):
-        raise ValueError('doc_id must be numeric; arbitrary URLs are not accepted')
+    if not isinstance(doc_id, str) or (doc_id and (not doc_id.isascii() or not doc_id.isdigit())):
+        raise ValueError('doc_id must be an ASCII numeric string; arbitrary URLs are not accepted')
     if not any(str(r.get('report_type_id')) == '13103' and r.get('classification') == 'Public'
                and r.get('audience') == 'Public' for r in CATALOG):
         raise ValueError('Outage report must have public audience and classification in the saved catalog')

@@ -1,13 +1,12 @@
 {
-  "checked_at": "2026-12-24T06:37:07.635993+00:00",
+  "checked_at": "2026-12-24T07:29:48.815102+00:00",
   "status": "partial",
-  "inspected_revision": "b3cfa2b2a0f3b8010fe54060fa323248221a5eb2",
+  "inspected_revision": "f7822d30fdfed82d16ffc7cff05464766119d6da",
   "checks": {
-    "mcp_tests": 145,
+    "mcp_tests": 149,
     "queue_tests": 34,
-    "review_tests": 151,
     "actual_MCP_tools": 17,
-    "main_live_adapters": [
+    "live_adapters": [
       "price",
       "outage",
       "cost",
@@ -17,12 +16,12 @@
       "wind_forecast",
       "storage"
     ],
-    "review_live_outage": "Actual17tool protocol and bounded outage call passed192validated rows/5returned.",
-    "refreshes": "Both scripts passed;423Public-audience/422explicitPublic records,11dashboardJSON,map404excluded,no meaningful data change.",
-    "independent_sources": "Original storage PDF/listing hashes and GIS metadata match actual MCP;raw Queue snapshots and3CLI reconciliations passed.",
-    "hosting": "Four hostedHTTPasset bytes match source;no new interactive/mobilebrowser QA.",
-    "node": "Syntax andDOMregression passed.",
-    "review_publication": "Two existing main diagnostic files published to review branch;entire remote tree and both fetched file bytes match151test candidate. PRdescription updated andAPIverified;open/unmerged,no approval."
+    "input_regressions": "Four test methods reproduced8failures and1error before repair;all4passed after repair. Direct and actual SDK calls with mocked listing verify invalid types fail before source access;valid types preserve public listing. Synthetic tests are not live integration evidence.",
+    "actual_protocol": "Expanded actual stdio MCP invalid-type calls passed,including boolean,float,numeric-string limits and nonstring document IDs.",
+    "refresh_scripts": "Both passed:423Public-audience/422explicitPublic records,11dashboardJSON,map404excluded;no meaningful source-data changes.",
+    "independent_checks": "Original storage PDF/listing hashes and GIS metadata match actual MCP;raw Queue snapshots and3CLI reconciliations passed.",
+    "hosting": "Four hosted HTTP assets match source;not new interactive/mobile browser QA.",
+    "node": "Syntax and DOM regression passed."
   },
   "source_freshness": {
     "queue": {
@@ -48,74 +47,74 @@
     "refresh_fetches": [
       {
         "source_url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
-        "fetch_started_at_utc": "2026-12-24T06:32:14.912083+00:00",
+        "fetch_started_at_utc": "2026-12-24T07:22:49.379036+00:00",
         "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
         "bytes": 20449099,
-        "retrieved_at_utc": "2026-12-24T06:32:24.048116+00:00"
+        "retrieved_at_utc": "2026-12-24T07:22:57.448347+00:00"
       },
       {
         "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-        "fetch_started_at_utc": "2026-12-24T06:32:25.099994+00:00",
-        "sha256": "8ea414d4b1765504426bb7a795809af02b7e4775001e43b6e1828c84c44c8cc3",
-        "bytes": 108585,
-        "retrieved_at_utc": "2026-12-24T06:32:25.301685+00:00",
+        "fetch_started_at_utc": "2026-12-24T07:22:59.573043+00:00",
+        "sha256": "51bf64980facb5e120228d12dce27e6b798343ca3616fa0a5eece671335bcb62",
+        "bytes": 108417,
+        "retrieved_at_utc": "2026-12-24T07:22:59.697848+00:00",
         "source_time_fields": {
-          "lastUpdated": "2026-12-24 00:30:00-0600"
+          "lastUpdated": "2026-12-24 01:20:00-0600"
         }
       }
     ],
     "price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314233585",
-      "published_at": "2026-12-24T00:17:02-06:00",
-      "retrieved_at_utc": "2026-12-24T06:32:23.198454+00:00",
-      "sha256": "784d7f5eea150eb18eba2677b6f2f331baa390a0be4218fbaaaa0548a4afd94c"
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314248736",
+      "published_at": "2026-12-24T01:17:04-06:00",
+      "retrieved_at_utc": "2026-12-24T07:23:00.660703+00:00",
+      "sha256": "e95a73e2dbe8e0d65b5a0073bebdf8cf8a7a60575dc5571f1ff92bd74859f88b"
     },
     "outage": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314228750",
-      "published_at": "2026-12-24T00:00:47-06:00",
-      "retrieved_at_utc": "2026-12-24T06:32:29.613512+00:00",
-      "sha256": "f6f490e784f25d19b2d9dc1cd9d0afa20ac3022a48f2af2e8fb84c234076f882",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314244358",
+      "published_at": "2026-12-24T01:00:48-06:00",
+      "retrieved_at_utc": "2026-12-24T07:23:09.272937+00:00",
+      "sha256": "50a0a6e603960688e1964c95efd5db67790962a9a22d6bf56b64d1c6e6ca9c59",
       "measurement_at": null
     },
     "cost": {
       "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305375654",
       "published_at": "2026-12-01T14:23:56-06:00",
-      "retrieved_at_utc": "2026-12-24T06:32:29.747262+00:00",
+      "retrieved_at_utc": "2026-12-24T07:23:09.127634+00:00",
       "sha256": "a3767c1302cdcccc34ac897b5d9127d9d58562627dbd499e0b8f28a121e5ad09",
       "measurement_at": null
     },
     "wind": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314236507",
-      "published_at": "2026-12-24T00:30:25-06:00",
-      "retrieved_at_utc": "2026-12-24T06:32:29.697846+00:00",
-      "sha256": "bb46a9dfaa5ebae19c54d76754d82c8757de38b297bd3911031febe2b75e44d8",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314249430",
+      "published_at": "2026-12-24T01:20:26-06:00",
+      "retrieved_at_utc": "2026-12-24T07:23:09.229714+00:00",
+      "sha256": "0df282c1210147d177d248c963b90b0aecc478a58dea508425a15ca3d3a18997",
       "measurement_at": null
     },
     "solar": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314236384",
-      "published_at": "2026-12-24T00:30:06-06:00",
-      "retrieved_at_utc": "2026-12-24T06:32:33.559654+00:00",
-      "sha256": "bb99266de74901a9799a6d759fcd2f92760699316a2e304dada621ec19555127",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314249007",
+      "published_at": "2026-12-24T01:20:08-06:00",
+      "retrieved_at_utc": "2026-12-24T07:23:15.065848+00:00",
+      "sha256": "795107bde63ec1302af2616dad6aa81032df841ce89a73e52b10ba914a877ea6",
       "measurement_at": null
     },
     "solar_forecast": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314236182",
-      "published_at": "2026-12-24T00:27:00-06:00",
-      "retrieved_at_utc": "2026-12-24T06:32:41.485853+00:00",
-      "sha256": "977b479829f94b98588823c0526f539bde46f437926f0023bbf9863ce3c35043",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314249904",
+      "published_at": "2026-12-24T01:22:00-06:00",
+      "retrieved_at_utc": "2026-12-24T07:23:21.368592+00:00",
+      "sha256": "3241bfdf5f788ead3a7c415cf8eb25a3e15e1956083fe73a76ec40114986d2ce",
       "measurement_at": null
     },
     "wind_forecast": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314236184",
-      "published_at": "2026-12-24T00:27:00-06:00",
-      "retrieved_at_utc": "2026-12-24T06:32:41.503335+00:00",
-      "sha256": "8a14ec50d03f448fec72f51ce0ce7b82735d5dda878eb40212627bcd5bed3ab7",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314249584",
+      "published_at": "2026-12-24T01:22:00-06:00",
+      "retrieved_at_utc": "2026-12-24T07:23:21.460666+00:00",
+      "sha256": "d2d35b3ac9fc1f6d28e45edd2b12a18bf8634221cbb78482e365e91fdf662f3e",
       "measurement_at": null
     },
     "storage": {
       "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313977181",
       "published_at": "2026-12-23T08:49:27-06:00",
-      "retrieved_at_utc": "2026-12-24T06:32:36.358815+00:00",
+      "retrieved_at_utc": "2026-12-24T07:23:15.357449+00:00",
       "sha256": "acb82409f333ae147ff389516e99c911ecb111928d5e87ae302f43dfceef9b94",
       "measurement_at": null,
       "report_date": null,
@@ -123,40 +122,55 @@
     }
   },
   "github_actions": {
-    "checked_at": "2026-12-24T05:31:46.441254+00:00",
+    "checked_at": "2026-12-24T07:28:13.899355+00:00",
     "status": "partial",
-    "inspected_revision": "35faf401f23405731386294844ae10219f9a1e35",
-    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/51518396714",
-    "published_commit": "ff49fa0d03a2fbafaba841fd800ef58201b9e0db",
-    "verification": "Actual deployed run51518396714/job159216121065 passed17harness+145MCP tests+actual17tool protocol;actual project publication marker,expected parent,sole runtime path and exact blob verified.",
-    "new_execution_this_invocation": false,
+    "inspected_revision": "e9edaac61b634929eb5f8d76ab19dbbce296efc2",
+    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/51536073989",
+    "published_commit": "f7822d30fdfed82d16ffc7cff05464766119d6da",
+    "verification": "Deployed run51536073989/job159273560729 passed17harness and149MCP tests plus actual17tool protocol;actual project publication marker,expected parent,sole runtime path and exact blob verified.",
+    "new_execution_this_invocation": true,
     "runtime_report_stale": false
   },
   "publication": {
-    "engineering": "Reviewbranch diagnostic update andPRdescription published/verified;main heartbeat candidate,receipt separate.",
+    "engineering": "Strict outage input fix and two regression files published;exact remote bytes verified. Main heartbeat candidate;separate receipt follows.",
     "connector": "Known403unresolved;no repeated identical denied mutation.",
     "cli": "gh auth status unauthenticated.",
-    "source_data": "Timestamp-only source verification ledger excluded;histories unchanged.",
-    "runtime": "Workflow-owned;fresh public blob matches retained deployed publication proof with original times. No new execution claimed."
+    "source_data": "Timestamp-only verification ledger excluded;histories unchanged.",
+    "runtime": "Workflow-owned;new main149-test and concurrent Queue24-test deployed runtime publications independently verified. Domain data refreshes remain engineering work."
   },
   "evidence": {
-    "review_head": "c51ddb9b8917f5d6da33d889a8bf7e01333d2f8c",
-    "review_parent": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
-    "exact_remote_tree_verified": true,
-    "exact_changed_remote_bytes_verified": true,
-    "PR_state": "open/unmerged",
-    "dependencies": "No new dependency or capability.",
+    "fix_commits": [
+      "1d5aeb6c90c51a9174a4184bac187cd5cd5dcc64",
+      "e9edaac61b634929eb5f8d76ab19dbbce296efc2"
+    ],
+    "files": [
+      "server.py",
+      "tests/protocol_smoke.py",
+      "tests/test_outage_inputs.py"
+    ],
+    "failure_path": "SDK coerced invalid limits before direct function guard;falsey nonstring document IDs passed direct gate. StrictInt/StrictStr plus explicit direct gates reject invalid types before listing/download.",
     "terms": "ERCOT data terms apply separately from code license.",
-    "main_baseline_blobs": 85,
-    "changes_this_run": "Two previously published main diagnostic files integrated into existing review branch;no main code or source-data changes."
+    "dependencies": "No new dependency or MCP capability.",
+    "review": "PR1 open/unmerged at c51ddb9b;prior151test review evidence has original times and does not cover the new input fix.",
+    "queue_runtime": {
+      "checked_at": "2026-12-24T07:24:54.050459+00:00",
+      "status": "partial",
+      "inspected_revision": "27e11beda7ae4bc479ee84e89dd8cb9f44d9c8e6",
+      "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/51535546607",
+      "published_commit": "82372d617d162ed772b43ca52224398fc7c67992",
+      "verification": "Concurrent scheduled deployed run51535546607/job159271824956 passed17harness tests,24public Queue tests and Node DOM checks;actual project publication marker,parent,sole runtime path and exact Git blob verified. Public domain checkpoint remains stale.",
+      "new_execution_this_invocation": true,
+      "runtime_report_stale": false,
+      "trigger": "Concurrent scheduled GitHub Actions execution;separate from engineering tests."
+    }
   },
   "unresolved_gaps": [
     "Queue engineering publishing blocked;public domain checkpoint stale.",
     "Authenticated report calls/token renewal unverified;no configured credentials.",
     "Locational map404excluded;external primary-source research guides are not working connectors.",
     "Interactive mobile/cross-browser hosting QA unfinished.",
-    "64MiB cache-budget proposal remains open/unmerged and requires independent review.",
-    "Prior upstream outage failure cause unknown;diagnostics repaired in main and now included in tested review snapshot."
+    "64MiB cache-budget proposal requires independent review and incorporation of strict outage input fix.",
+    "Prior upstream outage failure cause remains unknown;current bounded call passed."
   ],
-  "next_task": "Audit get_resource_outage_capacity input types at the actual MCP boundary using bounded non-network error cases;derive regressions for boolean/fractional limits and non-string DocIDs before changing behavior. Preserve public gates,signed MW and raw Date/HourEnding semantics. Cache-budget64MiB policy still requires independent review;do not approve or merge. Queue publishing remains blocked pending a permitted verified write route."
+  "next_task": "Recover fresh main and review head c51ddb9b8917f5d6da33d889a8bf7e01333d2f8c;integrate strict outage input fix and the two protocol/regression files in an isolated review tree,run expected155tests and actual17tool protocol before updating review branch. Preserve public gates.64MiB policy requires independent review;do not approve or merge. Queue publishing requires a permitted verified write route;do not retry recorded URL-policy denial."
 }

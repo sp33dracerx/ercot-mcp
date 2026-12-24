@@ -1,12 +1,13 @@
 {
-  "checked_at": "2026-12-24T05:32:49.748571+00:00",
+  "checked_at": "2026-12-24T06:37:07.635993+00:00",
   "status": "partial",
-  "inspected_revision": "ff49fa0d03a2fbafaba841fd800ef58201b9e0db",
+  "inspected_revision": "b3cfa2b2a0f3b8010fe54060fa323248221a5eb2",
   "checks": {
     "mcp_tests": 145,
     "queue_tests": 34,
+    "review_tests": 151,
     "actual_MCP_tools": 17,
-    "live_adapters": [
+    "main_live_adapters": [
       "price",
       "outage",
       "cost",
@@ -16,12 +17,12 @@
       "wind_forecast",
       "storage"
     ],
-    "diagnostic_regressions": "Two failures reproduced before repair;three synthetic MCP-result regressions passed after repair. Error detail capped512chars,controls removed,empty-text fallback,stale success evidence replaced,success provenance preserved. These are synthetic transport checks,not live integration evidence.",
-    "live_outage": "Actual modified smoke check passed192validated rows/5returned. No repair claimed for prior upstream failure.",
-    "refresh_scripts": "Both passed:423Public-audience/422explicitPublic records,11dashboardJSON,map404excluded;no meaningful source-data changes.",
-    "independent_checks": "Original storage PDF/listing hashes and GIS metadata match actual MCP;raw Queue snapshots and3CLI reconciliations passed.",
-    "hosting": "Four hosted HTTP assets match source;not new interactive/mobile browser QA.",
-    "node": "Syntax and DOM regression passed."
+    "review_live_outage": "Actual17tool protocol and bounded outage call passed192validated rows/5returned.",
+    "refreshes": "Both scripts passed;423Public-audience/422explicitPublic records,11dashboardJSON,map404excluded,no meaningful data change.",
+    "independent_sources": "Original storage PDF/listing hashes and GIS metadata match actual MCP;raw Queue snapshots and3CLI reconciliations passed.",
+    "hosting": "Four hostedHTTPasset bytes match source;no new interactive/mobilebrowser QA.",
+    "node": "Syntax andDOMregression passed.",
+    "review_publication": "Two existing main diagnostic files published to review branch;entire remote tree and both fetched file bytes match151test candidate. PRdescription updated andAPIverified;open/unmerged,no approval."
   },
   "source_freshness": {
     "queue": {
@@ -47,74 +48,74 @@
     "refresh_fetches": [
       {
         "source_url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
-        "fetch_started_at_utc": "2026-12-24T05:28:40.585653+00:00",
+        "fetch_started_at_utc": "2026-12-24T06:32:14.912083+00:00",
         "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
         "bytes": 20449099,
-        "retrieved_at_utc": "2026-12-24T05:28:46.990169+00:00"
+        "retrieved_at_utc": "2026-12-24T06:32:24.048116+00:00"
       },
       {
         "source_url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-        "fetch_started_at_utc": "2026-12-24T05:28:49.750350+00:00",
-        "sha256": "c493bb607943b82709a372f18acd756e0f1bf7a5fa2c3640af875870211fc1db",
-        "bytes": 103619,
-        "retrieved_at_utc": "2026-12-24T05:28:49.916351+00:00",
+        "fetch_started_at_utc": "2026-12-24T06:32:25.099994+00:00",
+        "sha256": "8ea414d4b1765504426bb7a795809af02b7e4775001e43b6e1828c84c44c8cc3",
+        "bytes": 108585,
+        "retrieved_at_utc": "2026-12-24T06:32:25.301685+00:00",
         "source_time_fields": {
-          "lastUpdated": "2026-12-23 23:25:00-0600"
+          "lastUpdated": "2026-12-24 00:30:00-0600"
         }
       }
     ],
     "price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314218093",
-      "published_at": "2026-12-23T23:17:01-06:00",
-      "retrieved_at_utc": "2026-12-24T05:28:55.160008+00:00",
-      "sha256": "4f9f44b0a665741cadad7e573fb49b04746f4f0cc3dd445073fe7972bb6f61d9"
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314233585",
+      "published_at": "2026-12-24T00:17:02-06:00",
+      "retrieved_at_utc": "2026-12-24T06:32:23.198454+00:00",
+      "sha256": "784d7f5eea150eb18eba2677b6f2f331baa390a0be4218fbaaaa0548a4afd94c"
     },
     "outage": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314213867",
-      "published_at": "2026-12-23T23:00:48-06:00",
-      "retrieved_at_utc": "2026-12-24T05:28:54.912806+00:00",
-      "sha256": "4f296a5fc0c2ff3dc34dabe5fcfa7d5182762b8705343f85f8457ccc37e43cdd",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314228750",
+      "published_at": "2026-12-24T00:00:47-06:00",
+      "retrieved_at_utc": "2026-12-24T06:32:29.613512+00:00",
+      "sha256": "f6f490e784f25d19b2d9dc1cd9d0afa20ac3022a48f2af2e8fb84c234076f882",
       "measurement_at": null
     },
     "cost": {
       "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305375654",
       "published_at": "2026-12-01T14:23:56-06:00",
-      "retrieved_at_utc": "2026-12-24T05:28:55.089756+00:00",
+      "retrieved_at_utc": "2026-12-24T06:32:29.747262+00:00",
       "sha256": "a3767c1302cdcccc34ac897b5d9127d9d58562627dbd499e0b8f28a121e5ad09",
       "measurement_at": null
     },
     "wind": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314219739",
-      "published_at": "2026-12-23T23:25:30-06:00",
-      "retrieved_at_utc": "2026-12-24T05:28:55.103961+00:00",
-      "sha256": "e22b5e1c4244b8a5234b568c37eb54f637859e0d702d52e8979aa7036994fcf6",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314236507",
+      "published_at": "2026-12-24T00:30:25-06:00",
+      "retrieved_at_utc": "2026-12-24T06:32:29.697846+00:00",
+      "sha256": "bb46a9dfaa5ebae19c54d76754d82c8757de38b297bd3911031febe2b75e44d8",
       "measurement_at": null
     },
     "solar": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314219690",
-      "published_at": "2026-12-23T23:25:07-06:00",
-      "retrieved_at_utc": "2026-12-24T05:29:04.440641+00:00",
-      "sha256": "b46b41c465165de547ca3328ab3f357e637ce410acd158fd81f7425b931ae3f5",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314236384",
+      "published_at": "2026-12-24T00:30:06-06:00",
+      "retrieved_at_utc": "2026-12-24T06:32:33.559654+00:00",
+      "sha256": "bb99266de74901a9799a6d759fcd2f92760699316a2e304dada621ec19555127",
       "measurement_at": null
     },
     "solar_forecast": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314220711",
-      "published_at": "2026-12-23T23:27:00-06:00",
-      "retrieved_at_utc": "2026-12-24T05:29:04.437590+00:00",
-      "sha256": "3235b24362d378cbe807c4ae98b9bd57b00ee2ecb563a6fb1a77f5234dc15b4a",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314236182",
+      "published_at": "2026-12-24T00:27:00-06:00",
+      "retrieved_at_utc": "2026-12-24T06:32:41.485853+00:00",
+      "sha256": "977b479829f94b98588823c0526f539bde46f437926f0023bbf9863ce3c35043",
       "measurement_at": null
     },
     "wind_forecast": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314220383",
-      "published_at": "2026-12-23T23:27:00-06:00",
-      "retrieved_at_utc": "2026-12-24T05:29:04.433539+00:00",
-      "sha256": "39da727506dfbf6f845cabc48db2456c2a670ccbb3a5399bdc074098268bbb05",
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314236184",
+      "published_at": "2026-12-24T00:27:00-06:00",
+      "retrieved_at_utc": "2026-12-24T06:32:41.503335+00:00",
+      "sha256": "8a14ec50d03f448fec72f51ce0ce7b82735d5dda878eb40212627bcd5bed3ab7",
       "measurement_at": null
     },
     "storage": {
       "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1313977181",
       "published_at": "2026-12-23T08:49:27-06:00",
-      "retrieved_at_utc": "2026-12-24T05:29:01.666851+00:00",
+      "retrieved_at_utc": "2026-12-24T06:32:36.358815+00:00",
       "sha256": "acb82409f333ae147ff389516e99c911ecb111928d5e87ae302f43dfceef9b94",
       "measurement_at": null,
       "report_date": null,
@@ -128,34 +129,34 @@
     "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/51518396714",
     "published_commit": "ff49fa0d03a2fbafaba841fd800ef58201b9e0db",
     "verification": "Actual deployed run51518396714/job159216121065 passed17harness+145MCP tests+actual17tool protocol;actual project publication marker,expected parent,sole runtime path and exact blob verified.",
-    "new_execution_this_invocation": true,
+    "new_execution_this_invocation": false,
     "runtime_report_stale": false
   },
   "publication": {
-    "engineering": "Two diagnostic/test files published;exact remote bytes verified. Main heartbeat candidate;separate receipt follows.",
+    "engineering": "Reviewbranch diagnostic update andPRdescription published/verified;main heartbeat candidate,receipt separate.",
     "connector": "Known403unresolved;no repeated identical denied mutation.",
     "cli": "gh auth status unauthenticated.",
-    "source_data": "Timestamp-only verification ledger excluded;histories unchanged.",
-    "runtime": "Workflow-owned;new deployed runtime publication independently verified."
+    "source_data": "Timestamp-only source verification ledger excluded;histories unchanged.",
+    "runtime": "Workflow-owned;fresh public blob matches retained deployed publication proof with original times. No new execution claimed."
   },
   "evidence": {
-    "fix_commit": "35faf401f23405731386294844ae10219f9a1e35",
-    "files": [
-      "tests/live_outage_smoke.py",
-      "tests/test_outage_smoke.py"
-    ],
-    "failure_path": "Synthetic CallToolResult isError cases;not upstream validation.",
+    "review_head": "c51ddb9b8917f5d6da33d889a8bf7e01333d2f8c",
+    "review_parent": "ef70586daa5a96ccd5b420154ac6746e42216eb6",
+    "exact_remote_tree_verified": true,
+    "exact_changed_remote_bytes_verified": true,
+    "PR_state": "open/unmerged",
+    "dependencies": "No new dependency or capability.",
     "terms": "ERCOT data terms apply separately from code license.",
-    "dependencies": "No new dependency or MCP capability.",
-    "review": "PR1 open/unmerged at ef70586;prior148test review validation has original times and does not cover new diagnostics."
+    "main_baseline_blobs": 85,
+    "changes_this_run": "Two previously published main diagnostic files integrated into existing review branch;no main code or source-data changes."
   },
   "unresolved_gaps": [
     "Queue engineering publishing blocked;public domain checkpoint stale.",
     "Authenticated report calls/token renewal unverified;no configured credentials.",
     "Locational map404excluded;external primary-source research guides are not working connectors.",
     "Interactive mobile/cross-browser hosting QA unfinished.",
-    "64MiB cache-budget proposal requires independent review and incorporation of new diagnostic regressions.",
-    "Prior upstream outage failure cause remains unknown;diagnostic gap repaired,not the upstream service."
+    "64MiB cache-budget proposal remains open/unmerged and requires independent review.",
+    "Prior upstream outage failure cause unknown;diagnostics repaired in main and now included in tested review snapshot."
   ],
-  "next_task": "Recover fresh main and review head ef70586daa5a96ccd5b420154ac6746e42216eb6;integrate the two published outage-smoke diagnostic files into an isolated review tree,run expected151tests and actual17tool protocol before updating the review branch. Preserve current public gates.64MiB policy remains subject to independent review;do not approve or merge. Queue publishing requires a permitted verified write route;do not retry recorded URL-policy denial."
+  "next_task": "Audit get_resource_outage_capacity input types at the actual MCP boundary using bounded non-network error cases;derive regressions for boolean/fractional limits and non-string DocIDs before changing behavior. Preserve public gates,signed MW and raw Date/HourEnding semantics. Cache-budget64MiB policy still requires independent review;do not approve or merge. Queue publishing remains blocked pending a permitted verified write route."
 }

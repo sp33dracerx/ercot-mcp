@@ -217,18 +217,20 @@ async def list_report_files(report_type_id: StrictInt, limit: StrictInt = 25) ->
 
 
 @mcp.tool()
-async def get_settlement_point_prices(doc_id: str = '', limit: int = 100) -> dict:
+async def get_settlement_point_prices(doc_id: StrictStr = '', limit: StrictInt = 100) -> dict:
     """Read bounded public NP6-905-CD CSV/ZIP price rows, without API keys.
 
     By default select the latest CSV among the 100 newest public file entries.
     An explicit DocID must be in that same recent, public listing. Values remain
     strings; delivery hour/interval/DST are not converted to inferred UTC times.
+    Limits must be strict integers; DocIDs must be empty or ASCII numeric strings.
+    Invalid input types fail before public listing or download access.
     This is source retrieval, not trading or dispatch advice.
     """
-    if isinstance(limit, bool) or not 1 <= limit <= 1000:
-        raise ValueError('limit must be 1..1000')
-    if doc_id and (not doc_id.isascii() or not doc_id.isdigit()):
-        raise ValueError('doc_id must be numeric; arbitrary URLs are not accepted')
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError('limit must be an integer 1..1000')
+    if not isinstance(doc_id, str) or (doc_id and (not doc_id.isascii() or not doc_id.isdigit())):
+        raise ValueError('doc_id must be an ASCII numeric string; arbitrary URLs are not accepted')
     listing = await list_report_files(12301, limit=100)
     candidates = [f for f in listing['data']['files']
                   if str(f.get('ReportTypeID')) == '12301'

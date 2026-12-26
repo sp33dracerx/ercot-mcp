@@ -18,6 +18,9 @@ async def main():
             assert bad.isError, bad
             invalid = await session.call_tool('get_settlement_point_prices', {'doc_id': '../secret'})
             assert invalid.isError, invalid
+            for arguments in [{'limit':True},{'limit':1.0},{'limit':1.5},{'limit':'5'},{'doc_id':0},{'doc_id':None},{'doc_id':False},{'doc_id':[]}]:
+                rejected=await session.call_tool('get_settlement_point_prices',arguments)
+                assert rejected.isError,rejected
             outage = await session.call_tool('get_resource_outage_capacity', {'doc_id': '../secret'})
             assert outage.isError, outage
             for arguments in [{'limit':True},{'limit':1.0},{'limit':1.5},{'limit':'5'},{'doc_id':0},{'doc_id':None},{'doc_id':False},{'doc_id':[]}]:

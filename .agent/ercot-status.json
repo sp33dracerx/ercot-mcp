@@ -1,282 +1,276 @@
 {
-  "checked_at": "2026-12-25T23:24:40.680611+00:00",
+  "checked_at": "2026-12-26T00:30:50.522801+00:00",
   "status": "partial",
-  "inspected_revision": "770bfdc30849a521bed18b7e0651a4acf789ebc4",
+  "inspected_revision": "5fae0f86cf4dd9accaca9b0940a6faace8739da9",
   "checks": {
-    "MCP_tests": 149,
-    "Queue_public_tests": 24,
-    "actual_MCP_tools": 17,
-    "Node_DOM": "passed",
-    "live_adapters": "Eight actual bounded upstream smoke checks passed after installing existing declared SOCKS dependency. Initial local dependency failures retained separately.",
-    "refresh_scripts": "Both actual refreshes passed;423public audience/422explicitPublic;11dashboard feeds;locationalmap404excluded;no meaningful catalog or Queue data change.",
-    "independent_queue": [
-      {
-        "side": "current",
-        "report": "GIS_Report_November2026",
-        "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
-        "unique_INRs": 1745,
-        "signed_MW": "449262.12",
-        "negative_rows": 4,
-        "zero_rows": 76,
-        "raw_pairs_match": true
-      },
-      {
-        "side": "previous",
-        "report": "GIS_Report_October2026",
-        "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
-        "unique_INRs": 1734,
-        "signed_MW": "445492.94",
-        "negative_rows": 4,
-        "zero_rows": 74,
-        "raw_pairs_match": true
-      }
-    ],
-    "review_candidate": "155tests and actual17tool protocol passed in isolated candidate;unpublished.",
-    "hosting": "Not rerun this invocation."
-  },
-  "source_freshness": {
-    "queue": [
-      {
-        "report": "GIS_Report_November2026",
-        "published": "2026-12-01T14:18:56-06:00",
-        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
-        "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3"
-      },
-      {
-        "report": "GIS_Report_October2026",
-        "published": "2026-11-02T15:02:48-06:00",
-        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
-        "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf"
-      }
-    ],
-    "population": "Large Gen sheet only; signed MW including zero and negative adjustments. Small Gen excluded.",
-    "independent_queue": [
-      {
-        "side": "current",
-        "report": "GIS_Report_November2026",
-        "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
-        "unique_INRs": 1745,
-        "signed_MW": "449262.12",
-        "negative_rows": 4,
-        "zero_rows": 76,
-        "raw_pairs_match": true
-      },
-      {
-        "side": "previous",
-        "report": "GIS_Report_October2026",
-        "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
-        "unique_INRs": 1734,
-        "signed_MW": "445492.94",
-        "negative_rows": 4,
-        "zero_rows": 74,
-        "raw_pairs_match": true
-      }
-    ],
-    "fetches": [
-      {
-        "url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
-        "started_at": "2026-12-25T23:23:01.753576+00:00",
-        "fetched_at": "2026-12-25T23:23:07.207588+00:00",
-        "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
-        "bytes": 20449099
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
-        "started_at": "2026-12-25T23:23:08.478185+00:00",
-        "fetched_at": "2026-12-25T23:23:08.613999+00:00",
-        "sha256": "a088b7ddedebab41a3c2d4c1a974feb0a7992366755b3b07d98bf66d828bd664",
-        "bytes": 105042
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/daily-prc.json",
-        "started_at": "2026-12-25T23:23:08.615032+00:00",
-        "fetched_at": "2026-12-25T23:23:08.748434+00:00",
-        "sha256": "183f80119ce47e9f747b14756fa02e1f4b1a476d66f810517de77b24d3d1d7b5",
-        "bytes": 693763
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/generation-outages.json",
-        "started_at": "2026-12-25T23:23:08.896571+00:00",
-        "fetched_at": "2026-12-25T23:23:11.272158+00:00",
-        "sha256": "79231300e9a0de8d36dfbd4c2cef5703f9b08e251924391e0427839fa6a43aea",
-        "bytes": 496124
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/fuel-mix.json",
-        "started_at": "2026-12-25T23:23:11.282239+00:00",
-        "fetched_at": "2026-12-25T23:23:11.399801+00:00",
-        "sha256": "1dc17791ceb2a87ac6225fc643b9c9a5d7b2a27b1e6661ff0279b70da26629a3",
-        "bytes": 189645
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/energy-storage-resources.json",
-        "started_at": "2026-12-25T23:23:11.405299+00:00",
-        "fetched_at": "2026-12-25T23:23:11.528847+00:00",
-        "sha256": "0ad1710bee4a685dd41ec9e001b5c6b7d124aa2bd0bd18292f61331c50eb01a3",
-        "bytes": 93089
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/combine-wind-solar.json",
-        "started_at": "2026-12-25T23:23:11.532428+00:00",
-        "fetched_at": "2026-12-25T23:23:11.604028+00:00",
-        "sha256": "dd59747e45cc58adaac63568008a63b04305ababad169504f7dcceb3baac7e07",
-        "bytes": 17539
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/system-wide-demand.json",
-        "started_at": "2026-12-25T23:23:11.605468+00:00",
-        "fetched_at": "2026-12-25T23:23:11.678697+00:00",
-        "sha256": "db50c830ab3f60405d8b6ee2c6388b985d48695c07671bbb902dbcebd22c9bcb",
-        "bytes": 14851
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/ancillary-services.json",
-        "started_at": "2026-12-25T23:23:11.678903+00:00",
-        "fetched_at": "2026-12-25T23:23:11.798657+00:00",
-        "sha256": "fbd06c85475174ea553fb530f1005cf5ab1a0263d70181ea3ef583934f618673",
-        "bytes": 216896
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/dc-tie-flows.json",
-        "started_at": "2026-12-25T23:23:11.800355+00:00",
-        "fetched_at": "2026-12-25T23:23:11.875630+00:00",
-        "sha256": "57de5cfece1ffe81fe34689335b8299acbb0bb5e51e9421aafdf113822d61dc7",
-        "bytes": 17219
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/weather-forecast.json",
-        "started_at": "2026-12-25T23:23:11.876296+00:00",
-        "fetched_at": "2026-12-25T23:23:11.948178+00:00",
-        "sha256": "9eb346e30ea58cc3cc2c2382d4f2921fc9c0c4cd36fabd7b6e6c2461c3ae4c2f",
-        "bytes": 2139
-      },
-      {
-        "url": "https://www.ercot.com/api/1/services/read/dashboards/system-wide-prices.json",
-        "started_at": "2026-12-25T23:23:11.948325+00:00",
-        "fetched_at": "2026-12-25T23:23:12.021584+00:00",
-        "sha256": "a5f8a7dfe9e979fe977b0f130d628634e49da19cdf24f151abc5f60fe4fe8361",
-        "bytes": 31407
-      },
-      {
-        "url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
-        "started_at": "2026-12-25T23:23:12.605244+00:00",
-        "fetched_at": "2026-12-25T23:23:17.990522+00:00",
-        "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc",
-        "bytes": 82954
-      },
-      {
-        "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
-        "started_at": "2026-12-25T23:23:18.005153+00:00",
-        "fetched_at": "2026-12-25T23:23:18.561329+00:00",
-        "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
-        "bytes": 668667
-      },
-      {
-        "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
-        "started_at": "2026-12-25T23:23:18.981996+00:00",
-        "fetched_at": "2026-12-25T23:23:19.525752+00:00",
-        "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
-        "bytes": 669942
-      }
-    ],
-    "measurement_at": null,
-    "price": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314907456",
-      "published_at": "2026-12-25T17:17:01-06:00",
-      "retrieved_at_utc": "2026-12-25T23:23:37.969737+00:00",
-      "sha256": "4b800e1c71fb7d51f7b5d9fd3973d04846745f32316e328ee3c19c0525fd6041"
+    "delta_recovery": "Current AGENTS,domain/runtime and entire main Git trees recovered;all reconstructed bytes match fresh Gitblobs. Main changes since prior checkpoint are operational only;Queue source tree unchanged.",
+    "review_tests": 155,
+    "actual_review_protocol_tools": 17,
+    "live_outage": "Actual MCP read passed192validated rows/5returned. Synthetic strict-input regressions remain separate.",
+    "review_publication": "Three source/test files published to existing review branch;all3remote bytes and entire remote tree equal tested candidate. Expected two-commit parent chain verified.",
+    "source_refresh_decision": "Full refreshes and eight live adapters passed at2026-12-25T23:23UTC in prior checkpoint,about1hour earlier. Source code/catalog/monthly history unchanged;no full source rescan justified by delta-first scope. No new catalog/GIS fetch or measurement freshness claimed.",
+    "prior_main_tests": {
+      "count": 149,
+      "last_verified": "2026-12-25T23:23UTC",
+      "rerun": false
     },
-    "outage": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314902747",
-      "published_at": "2026-12-25T17:00:48-06:00",
-      "retrieved_at_utc": "2026-12-25T23:23:37.707561+00:00",
-      "sha256": "c3bf22dddc5babada6d20b7001f1efdabca42a096e3e3a2d67ae89e5d1760d48",
-      "measurement_at": null
-    },
-    "cost": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305375654",
-      "published_at": "2026-12-01T14:23:56-06:00",
-      "retrieved_at_utc": "2026-12-25T23:23:31.784573+00:00",
-      "sha256": "a3767c1302cdcccc34ac897b5d9127d9d58562627dbd499e0b8f28a121e5ad09",
-      "measurement_at": null
-    },
-    "wind": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314907937",
-      "published_at": "2026-12-25T17:20:29-06:00",
-      "retrieved_at_utc": "2026-12-25T23:23:31.727984+00:00",
-      "sha256": "cff954f9b47e35f3bc5601acb24bde5ee4029003a5fb2c238fe0ebc9566bfefa",
-      "measurement_at": null
-    },
-    "solar": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314907798",
-      "published_at": "2026-12-25T17:20:07-06:00",
-      "retrieved_at_utc": "2026-12-25T23:23:42.441222+00:00",
-      "sha256": "5913d4fe4c1d28e8553ce45769db32a96ba7535a6ee07ca18b810093c28f2516",
-      "measurement_at": null
-    },
-    "forecast": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314908790",
-      "published_at": "2026-12-25T17:22:00-06:00",
-      "retrieved_at_utc": "2026-12-25T23:23:42.230458+00:00",
-      "sha256": "68132c7e48ecac06ce544280ffb182e97255413738d19d330d50454a3791f26f",
-      "measurement_at": null
-    },
-    "wind_forecast": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314908788",
-      "published_at": "2026-12-25T17:22:00-06:00",
-      "retrieved_at_utc": "2026-12-25T23:23:52.075586+00:00",
-      "sha256": "39ac7aec43c3aa3827a6d3b48e54212dba49868a843d4324d7b332e36b46488b",
-      "measurement_at": null
-    },
-    "storage": {
-      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314771227",
-      "published_at": "2026-12-25T08:51:35-06:00",
-      "retrieved_at_utc": "2026-12-25T23:23:42.783995+00:00",
-      "sha256": "71eb278c6a773ed4082ffb43137b623cc155b84e9e1556b73abf949dffab82e2",
-      "measurement_at": null,
-      "report_date": null,
-      "parse_status": "unparsed"
+    "prior_Queue_tests": {
+      "count": 24,
+      "last_verified": "2026-12-25T23:23UTC",
+      "rerun": false
     }
   },
+  "source_freshness": {
+    "retained_prior_evidence": {
+      "queue": [
+        {
+          "report": "GIS_Report_November2026",
+          "published": "2026-12-01T14:18:56-06:00",
+          "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
+          "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3"
+        },
+        {
+          "report": "GIS_Report_October2026",
+          "published": "2026-11-02T15:02:48-06:00",
+          "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
+          "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf"
+        }
+      ],
+      "population": "Large Gen sheet only; signed MW including zero and negative adjustments. Small Gen excluded.",
+      "independent_queue": [
+        {
+          "side": "current",
+          "report": "GIS_Report_November2026",
+          "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
+          "unique_INRs": 1745,
+          "signed_MW": "449262.12",
+          "negative_rows": 4,
+          "zero_rows": 76,
+          "raw_pairs_match": true
+        },
+        {
+          "side": "previous",
+          "report": "GIS_Report_October2026",
+          "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
+          "unique_INRs": 1734,
+          "signed_MW": "445492.94",
+          "negative_rows": 4,
+          "zero_rows": 74,
+          "raw_pairs_match": true
+        }
+      ],
+      "fetches": [
+        {
+          "url": "https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json",
+          "started_at": "2026-12-25T23:23:01.753576+00:00",
+          "fetched_at": "2026-12-25T23:23:07.207588+00:00",
+          "sha256": "6532dfd86ec983a676ddb98a08126c66a3ec23a9300bdf74d134b599cf0e57ea",
+          "bytes": 20449099
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json",
+          "started_at": "2026-12-25T23:23:08.478185+00:00",
+          "fetched_at": "2026-12-25T23:23:08.613999+00:00",
+          "sha256": "a088b7ddedebab41a3c2d4c1a974feb0a7992366755b3b07d98bf66d828bd664",
+          "bytes": 105042
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/daily-prc.json",
+          "started_at": "2026-12-25T23:23:08.615032+00:00",
+          "fetched_at": "2026-12-25T23:23:08.748434+00:00",
+          "sha256": "183f80119ce47e9f747b14756fa02e1f4b1a476d66f810517de77b24d3d1d7b5",
+          "bytes": 693763
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/generation-outages.json",
+          "started_at": "2026-12-25T23:23:08.896571+00:00",
+          "fetched_at": "2026-12-25T23:23:11.272158+00:00",
+          "sha256": "79231300e9a0de8d36dfbd4c2cef5703f9b08e251924391e0427839fa6a43aea",
+          "bytes": 496124
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/fuel-mix.json",
+          "started_at": "2026-12-25T23:23:11.282239+00:00",
+          "fetched_at": "2026-12-25T23:23:11.399801+00:00",
+          "sha256": "1dc17791ceb2a87ac6225fc643b9c9a5d7b2a27b1e6661ff0279b70da26629a3",
+          "bytes": 189645
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/energy-storage-resources.json",
+          "started_at": "2026-12-25T23:23:11.405299+00:00",
+          "fetched_at": "2026-12-25T23:23:11.528847+00:00",
+          "sha256": "0ad1710bee4a685dd41ec9e001b5c6b7d124aa2bd0bd18292f61331c50eb01a3",
+          "bytes": 93089
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/combine-wind-solar.json",
+          "started_at": "2026-12-25T23:23:11.532428+00:00",
+          "fetched_at": "2026-12-25T23:23:11.604028+00:00",
+          "sha256": "dd59747e45cc58adaac63568008a63b04305ababad169504f7dcceb3baac7e07",
+          "bytes": 17539
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/system-wide-demand.json",
+          "started_at": "2026-12-25T23:23:11.605468+00:00",
+          "fetched_at": "2026-12-25T23:23:11.678697+00:00",
+          "sha256": "db50c830ab3f60405d8b6ee2c6388b985d48695c07671bbb902dbcebd22c9bcb",
+          "bytes": 14851
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/ancillary-services.json",
+          "started_at": "2026-12-25T23:23:11.678903+00:00",
+          "fetched_at": "2026-12-25T23:23:11.798657+00:00",
+          "sha256": "fbd06c85475174ea553fb530f1005cf5ab1a0263d70181ea3ef583934f618673",
+          "bytes": 216896
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/dc-tie-flows.json",
+          "started_at": "2026-12-25T23:23:11.800355+00:00",
+          "fetched_at": "2026-12-25T23:23:11.875630+00:00",
+          "sha256": "57de5cfece1ffe81fe34689335b8299acbb0bb5e51e9421aafdf113822d61dc7",
+          "bytes": 17219
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/weather-forecast.json",
+          "started_at": "2026-12-25T23:23:11.876296+00:00",
+          "fetched_at": "2026-12-25T23:23:11.948178+00:00",
+          "sha256": "9eb346e30ea58cc3cc2c2382d4f2921fc9c0c4cd36fabd7b6e6c2461c3ae4c2f",
+          "bytes": 2139
+        },
+        {
+          "url": "https://www.ercot.com/api/1/services/read/dashboards/system-wide-prices.json",
+          "started_at": "2026-12-25T23:23:11.948325+00:00",
+          "fetched_at": "2026-12-25T23:23:12.021584+00:00",
+          "sha256": "a5f8a7dfe9e979fe977b0f130d628634e49da19cdf24f151abc5f60fe4fe8361",
+          "bytes": 31407
+        },
+        {
+          "url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
+          "started_at": "2026-12-25T23:23:12.605244+00:00",
+          "fetched_at": "2026-12-25T23:23:17.990522+00:00",
+          "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc",
+          "bytes": 82954
+        },
+        {
+          "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
+          "started_at": "2026-12-25T23:23:18.005153+00:00",
+          "fetched_at": "2026-12-25T23:23:18.561329+00:00",
+          "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
+          "bytes": 668667
+        },
+        {
+          "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
+          "started_at": "2026-12-25T23:23:18.981996+00:00",
+          "fetched_at": "2026-12-25T23:23:19.525752+00:00",
+          "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
+          "bytes": 669942
+        }
+      ],
+      "measurement_at": null,
+      "price": {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314907456",
+        "published_at": "2026-12-25T17:17:01-06:00",
+        "retrieved_at_utc": "2026-12-25T23:23:37.969737+00:00",
+        "sha256": "4b800e1c71fb7d51f7b5d9fd3973d04846745f32316e328ee3c19c0525fd6041"
+      },
+      "outage": {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314902747",
+        "published_at": "2026-12-25T17:00:48-06:00",
+        "retrieved_at_utc": "2026-12-25T23:23:37.707561+00:00",
+        "sha256": "c3bf22dddc5babada6d20b7001f1efdabca42a096e3e3a2d67ae89e5d1760d48",
+        "measurement_at": null
+      },
+      "cost": {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305375654",
+        "published_at": "2026-12-01T14:23:56-06:00",
+        "retrieved_at_utc": "2026-12-25T23:23:31.784573+00:00",
+        "sha256": "a3767c1302cdcccc34ac897b5d9127d9d58562627dbd499e0b8f28a121e5ad09",
+        "measurement_at": null
+      },
+      "wind": {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314907937",
+        "published_at": "2026-12-25T17:20:29-06:00",
+        "retrieved_at_utc": "2026-12-25T23:23:31.727984+00:00",
+        "sha256": "cff954f9b47e35f3bc5601acb24bde5ee4029003a5fb2c238fe0ebc9566bfefa",
+        "measurement_at": null
+      },
+      "solar": {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314907798",
+        "published_at": "2026-12-25T17:20:07-06:00",
+        "retrieved_at_utc": "2026-12-25T23:23:42.441222+00:00",
+        "sha256": "5913d4fe4c1d28e8553ce45769db32a96ba7535a6ee07ca18b810093c28f2516",
+        "measurement_at": null
+      },
+      "forecast": {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314908790",
+        "published_at": "2026-12-25T17:22:00-06:00",
+        "retrieved_at_utc": "2026-12-25T23:23:42.230458+00:00",
+        "sha256": "68132c7e48ecac06ce544280ffb182e97255413738d19d330d50454a3791f26f",
+        "measurement_at": null
+      },
+      "wind_forecast": {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314908788",
+        "published_at": "2026-12-25T17:22:00-06:00",
+        "retrieved_at_utc": "2026-12-25T23:23:52.075586+00:00",
+        "sha256": "39ac7aec43c3aa3827a6d3b48e54212dba49868a843d4324d7b332e36b46488b",
+        "measurement_at": null
+      },
+      "storage": {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314771227",
+        "published_at": "2026-12-25T08:51:35-06:00",
+        "retrieved_at_utc": "2026-12-25T23:23:42.783995+00:00",
+        "sha256": "71eb278c6a773ed4082ffb43137b623cc155b84e9e1556b73abf949dffab82e2",
+        "measurement_at": null,
+        "report_date": null,
+        "parse_status": "unparsed"
+      }
+    },
+    "retained_check_time": "2026-12-25T23:24:40.680611+00:00",
+    "new_outage": {
+      "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1314917953",
+      "catalog_source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13103",
+      "retrieved_at_utc": "2026-12-26T00:28:00.447862+00:00",
+      "published_at": "2026-12-25T18:00:48-06:00",
+      "sha256": "c1365a85f03214d6d4daeada2637c8f151850ddd713d7c2ec4df2c73402efc8f",
+      "measurement_at": null
+    },
+    "note": "Original publication/fetch/measurement times retained;heartbeat time is not upstream freshness."
+  },
   "github_actions": {
-    "checked_at": "2026-12-25T19:51:14.324575+00:00",
-    "inspected_revision": "b47014befb5f45b1b8bc6d148091d54980bd5bde",
-    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/51839154666",
+    "checked_at": "2026-12-26T00:00:23.480169+00:00",
     "status": "partial",
-    "publication_commit": "770bfdc30849a521bed18b7e0651a4acf789ebc4",
-    "verified_log_and_exact_blob": true,
+    "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/51867744163",
+    "inspected_revision": "cbb614daf42a37f2a2e658871759c0e828755d22",
     "new_dispatch": false,
-    "runtime_stale": true
+    "expected_staleness_between_engineering_runs": true
   },
   "publication": {
-    "engineering": "Main heartbeat candidate;exact receipt follows.",
-    "connector": "Known403notresolved;no identical denied mutation repeated.",
+    "engineering": "MCP heartbeat candidate;receipt verified separately.",
+    "review_head": "ef3ed8c33b2d2afb75f1c162c39e0577da973aa5",
+    "review_root_commit": "47a2e5544ad17fb9519521f098c8982d861f2264",
+    "connector": "Known403unresolved;no repeated identical denied write.",
     "cli": "Unauthenticated this invocation.",
-    "source_data": "Only verification timestamp churn;excluded from publication. Histories unchanged.",
-    "runtime": "Workflow-owned file untouched."
+    "runtime": "Workflow-owned files untouched. Recent main Actions149tests/protocol/17harness and publication marker inspected;Queue prior run evidence retained.",
+    "source_data": "No source/data changes;no timestamp-only ledger churn."
   },
   "evidence": {
-    "recovery": "86files fetched at current authoritative heads and Gitblob verified. AGENTS and coordinator recovered.",
-    "review_head": "c51ddb9b8917f5d6da33d889a8bf7e01333d2f8c",
-    "review_candidate": "Only main outage function and two regression files integrated. Prior cache policy preserved;155offline tests and actual protocol passed;not independent policy approval.",
-    "access": "ERCOT Public audience/classification and per-document security gates preserved;data terms separate from code license.",
-    "dependencies": "Existing declared requirements installed;no repository dependency change.",
-    "issues": "Queue issue1 requests fresh checkpoint;PR1 remains open/unmerged.",
-    "historical_identity": "Existing Git account history unchanged;no new personal credits."
+    "acceptance": "Fresh proposal head unchanged before publication;recovered exact isolated patch;155tests,actual17tool protocol and bounded live outage passed;remote entire tree and source bytes verified.",
+    "access_and_terms": "Public audience/classification and document security gates preserved;ERCOT data terms separate from code license.",
+    "dependencies": "No changes.",
+    "privacy": "No new personal credits;existing account history unchanged.",
+    "review": "PR1 must remain open/unmerged;64MiB policy awaits independent review."
   },
   "unresolved_gaps": [
-    "Queue publication blocked and public checkpoint stale.",
-    "Authenticated calls/token renewal unverified.",
-    "Mobile/second-engine hosting QA unfinished.",
-    "External regulatory/plant/weather sources remain guides.",
-    "64MiB policy requires independent review;tested integration unpublished.",
-    "Prior private Queue reconciliation/history package not rematerialized this invocation;preserve its saved archive."
+    "Queue publishing remains blocked;public domain checkpoint stale.",
+    "Independent cache-budget policy review pending.",
+    "Authenticated API calls and token renewal unverified.",
+    "Mobile/cross-browser hosting QA unfinished.",
+    "External sources remain research guides."
   ],
   "lessons": [
-    "Install existing declared transport extras before interpreting local client failures as upstream failures.",
-    "Refresh instrumentation uses bounded_get for pack and fetch for Queue;initial helper key failure repaired.",
-    "Separate149main tests,155private review tests and deployed Actions runs.",
-    "Fresh checked_at does not change source publication or measurement dates."
+    "Use delta recovery and preserve original source times rather than rerunning unchanged full checks.",
+    "Verify entire review tree including operational files so narrow integration preserves reviewed policy and concurrent work.",
+    "Expected domain checkpoint staleness between lower-frequency engineering runs is not an AI failure;deterministic runtime cadence unchanged."
   ],
-  "next_task": "Recover fresh main and review c51ddb9b8917f5d6da33d889a8bf7e01333d2f8c;verify review-integration.patch from private checkpoint against exact proposal baseline,then publish server.py and two regression files on review branch with expected parent. Candidate passed155tests and actual17tool protocol this invocation. Update PR1 validation text;do not approve or merge64MiB policy. Preserve prior Queue private history/tool checkpoint;publication requires a permitted verified route."
+  "next_task": "Recover current heads and PR1 at ef3ed8c33b2d2afb75f1c162c39e0577da973aa5;await independent review of64MiB cache policy without self-approval/merge. At next due source check run both refresh scripts,compare content and retain histories if GIS rolls. Preserve Queue private tool/history archive and publish its current heartbeat only through a permitted verified write route;do not retry recorded URL-policy denial."
 }

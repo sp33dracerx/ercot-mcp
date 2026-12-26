@@ -20,6 +20,9 @@ async def main():
             assert invalid.isError, invalid
             outage = await session.call_tool('get_resource_outage_capacity', {'doc_id': '../secret'})
             assert outage.isError, outage
+            for arguments in [{'limit':True},{'limit':1.0},{'limit':1.5},{'limit':'5'},{'doc_id':0},{'doc_id':None},{'doc_id':False},{'doc_id':[]}]:
+                rejected=await session.call_tool('get_resource_outage_capacity',arguments)
+                assert rejected.isError,rejected
             cost = await session.call_tool('get_transmission_interconnection_costs', {'doc_id': '../secret'})
             assert cost.isError, cost
             invalid_limit = await session.call_tool('get_transmission_interconnection_costs', {'limit': True})

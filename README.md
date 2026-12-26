@@ -12,7 +12,7 @@ New tools: `search_data_catalog`, `list_dashboard_feeds`, `get_dashboard`, `list
 
 ## Public settlement-price file reader
 
-`get_settlement_point_prices(doc_id="", limit=100)` reads the latest public CSV variant of report NP6-905-CD (type 12301). It checks the public catalog first, downloads only a listed DocID, then validates plain UTF-8 CSV or a ZIP containing one CSV. An explicit ID must appear among the 100 newest public entries. No API credentials are needed.
+`get_settlement_point_prices(doc_id="", limit=100)` reads the latest public CSV variant of report NP6-905-CD (type 12301). It checks the public catalog first, downloads only a listed DocID, then validates plain UTF-8 CSV or a ZIP containing one CSV. An explicit ID must appear among the 100 newest public entries. Limits require strict integers from 1 to 1,000; DocIDs require an empty string or ASCII numeric string. Invalid types are rejected before listing or download access. No API credentials are needed.
 
 The response includes source/catalog URLs, retrieval and publication times, SHA-256, archive member, total/returned row counts and a truncation flag. All delivery fields, point metadata and price strings are preserved, including negative prices. DeliveryHour, DeliveryInterval and DSTFlag remain source values; they are not inferred UTC times. Consult ERCOT's specification for price units. No trading, dispatch or monetary calculations are performed.
 

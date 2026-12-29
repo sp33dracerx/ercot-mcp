@@ -143,6 +143,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and changes, [SECURITY.md](SECU
 
 Optional live validation (performs two public network reads): `python tests/live_price_smoke.py`. Use `--evidence /path/to/evidence.json` to save provenance and counts. This is separate from mocked unit tests.
 
+### Cache budget review
+
+This branch proposes an estimated 64 MiB retained-result budget in addition to
+the 32-entry cache. See [CACHE_BUDGET_REVIEW.md](CACHE_BUDGET_REVIEW.md) for
+measurements, alternatives, admission behavior and accounting limitations.
+The policy remains subject to review before merging.
 Optional live outage validation (two public reads): `python tests/live_outage_smoke.py --evidence /path/to/evidence.json`. It runs an actual MCP call and remains separate from offline fixtures.
 
 Optional real upstream cost validation: `python tests/live_cost_smoke.py --evidence /path/to/evidence.json`. It checks actual MCP discovery, a bounded public call and an explicit input error; mocked tests are not live evidence.

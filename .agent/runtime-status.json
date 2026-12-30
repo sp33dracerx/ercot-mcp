@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T00:39:53.919634+00:00",
+  "checked_at": "2026-12-30T07:55:23.673528+00:00",
   "checks": [
     {
       "name": "readme",
@@ -30,7 +30,7 @@
   "consecutive_failed_checks": 0,
   "domain_checkpoints": [
     {
-      "age_seconds": 44226.579068,
+      "age_seconds": 70356.332962,
       "domain": "ercot",
       "fresh": false,
       "status": "partial"
@@ -42,8 +42,8 @@
     "publish": "verify_in_workflow_log",
     "verify": "partial"
   },
-  "inspected_revision": "25e452dd9657d1691ea75c7b2793052c31bd014d",
-  "last_passing_checks_revision": "25e452dd9657d1691ea75c7b2793052c31bd014d",
+  "inspected_revision": "ad2c162ab1104a9b5281ad0a56de84083ab969e1",
+  "last_passing_checks_revision": "ad2c162ab1104a9b5281ad0a56de84083ab969e1",
   "lessons": [
     "A recent heartbeat does not establish source freshness or product correctness.",
     "Missing, stale or blocked domain checkpoints cannot produce a healthy status."
@@ -55,9 +55,9 @@
   },
   "next_task": "Repair failed checks, then recover missing/stale domain checkpoints.",
   "owner": "ercot",
-  "previous_checked_at": "2026-12-29T18:51:07.676519+00:00",
+  "previous_checked_at": "2026-12-30T00:39:53.919634+00:00",
   "repository": "sp33dracerx/ercot-mcp",
   "schema_version": 1,
   "status": "partial",
-  "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/52647661774"
+  "workflow_run": "https://github.com/sp33dracerx/ercot-mcp/actions/runs/52706998025"
 }
